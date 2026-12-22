@@ -32,22 +32,22 @@ HARD_BLOCKS = {"alt_drive", "electronic", "reels"}
 HARD_TAGS = {"rave", "metal", "drive", "explicit_mild", "oleynik"}
 CALM_FALLBACK_BLOCKS = {"bg", "singalong", "slow", "newyear"}
 
-# Active dance wave sequence (01:00 - 03:30) — never two identical blocks in a row!
+# Active dance wave sequence (01:00 - 03:30) — alternating RU / EN / MIX blocks!
 DANCE_WAVES = [
-    ("school_90s", "popurri"),
-    ("alt_drive", "dance"),
-    ("wild_angel", "dance"),
-    ("ru_rock", "full"),
-    ("electronic", "dance"),
-    ("modern", "dance"),
-    ("singalong", "full"),
-    ("eurodance", "popurri"),
-    ("ru_rock", "dance"),
-    ("reels", "reels"),
-    ("modern", "dance"),
-    ("alt_drive", "dance"),
-    ("school_90s", "popurri"),
-    ("slow", "full"),
+    ("school_90s", "popurri"),   # RU
+    ("alt_drive", "dance"),      # EN
+    ("ru_rock", "full"),         # RU
+    ("wild_angel", "dance"),     # EN
+    ("singalong", "full"),       # RU
+    ("electronic", "dance"),     # EN
+    ("modern", "dance"),         # MIX
+    ("eurodance", "popurri"),    # EN/RU
+    ("ru_rock", "dance"),        # RU
+    ("modern", "dance"),         # MIX
+    ("school_90s", "popurri"),   # RU
+    ("reels", "reels"),          # MIX
+    ("alt_drive", "dance"),      # EN
+    ("slow", "full"),            # MIX
 ]
 
 
@@ -277,7 +277,11 @@ class AutoDJState:
             return True
         return False
 
-    def _pick_auto_track(self, exclude_ids: set[str]) -> tuple[dict[str, Any] | None, str | None]:
+    def _pick_auto_track(
+        self,
+        exclude_ids: set[str],
+        recent_langs: list[str] | None = None,
+    ) -> tuple[dict[str, Any] | None, str | None]:
         if not self.library:
             return None, None
 
@@ -293,8 +297,13 @@ class AutoDJState:
             wave_mode = preset.get("suggested_mode")
 
         now_ts = time.time()
-        min_repeat_sec = 1800.0  # Never repeat any track within 30 minutes!
-        played_set = set(self.played_ids) | exclude_ids
+        replay_window_sec = 12 * 3600.0  # Auto-forget after 12h so next day (Jan 1) plays fresh!
+        min_repeat_sec = 1800.0  # Hard 30-min floor even on tiny pools
+        played_recently = {
+            tid for tid, ts in self.played_timestamps.items()
+            if (now_ts - ts) < replay_window_sec
+        }
+        played_set = played_recently | exclude_ids
         banned_set = set(self.settings.get("banned_ids", []))
         recent_artists = {
             (self.library.get(pid) or {}).get("artist", "").lower()
@@ -307,11 +316,10 @@ class AutoDJState:
             tid = t["id"]
             if tid in exclude_ids or tid in banned_set:
                 return False
-            if "max_once" in t.get("tags", []) and tid in self.played_ids:
+            if "max_once" in t.get("tags", []) and tid in played_recently:
                 return False
             if strict_calm and calm_guard and self._is_hard_track(t):
                 return False
-            # Hard 30-minute anti-repeat cooldown
             last_ts = self.played_timestamps.get(tid, 0.0)
             if last_ts and (now_ts - last_ts) < min_repeat_sec:
                 return False
@@ -319,18 +327,19 @@ class AutoDJState:
                 return False
             return True
 
-        # 1. Try pulling from pre-shuffled decks for target_blocks (preserves full shuffled order!)
+        # Strict max-2-in-a-row language balance (tracks both played & upcoming slots!)
+        langs_tail = recent_langs if recent_langs is not None else self.last_langs
         want_other_lang = None
-        if len(self.last_langs) >= 2 and self.last_langs[-1] == self.last_langs[-2]:
-            want_other_lang = "en" if self.last_langs[-1] == "ru" else "ru"
+        if len(langs_tail) >= 2 and langs_tail[-1] == langs_tail[-2]:
+            want_other_lang = "en" if langs_tail[-1] == "ru" else "ru"
 
-        for blk in target_blocks:
-            deck = self.block_decks.get(blk)
-            if not deck:
-                self.rebuild_shuffled_decks()
-                deck = self.block_decks.get(blk, [])
-            # Prefer artist-diverse & language-balanced track from top of shuffled deck
-            for strict_prefs in (True, False):
+        # 1. Try pulling from pre-shuffled decks for target_blocks
+        for strict_prefs in (True, False):
+            for blk in target_blocks:
+                deck = self.block_decks.get(blk)
+                if not deck:
+                    self.rebuild_shuffled_decks()
+                    deck = self.block_decks.get(blk, [])
                 for idx, tid in enumerate(list(deck)):
                     t = self.library.get(tid)
                     if not t or not is_valid(t, allow_played=False, strict_calm=True):
@@ -352,7 +361,6 @@ class AutoDJState:
         )
         candidates = [t for t in fallback_pool if is_valid(t, allow_played=False, strict_calm=True)]
         if not candidates:
-            # Allow older (>30 min ago) tracks if unplayed exhausted
             candidates = [t for t in fallback_pool if is_valid(t, allow_played=True, strict_calm=True)]
         if not candidates:
             candidates = [t for t in all_tracks if t["id"] not in banned_set and t["id"] not in exclude_ids] or all_tracks
@@ -384,16 +392,18 @@ class AutoDJState:
         for q in self.priority_queue:
             exclude.add(q["track_id"])
 
+        langs_window = list(self.last_langs[-2:]) + [it.get("lang", "en") for it in self.upcoming_auto[-2:]]
         guard = 0
         while len(self.upcoming_auto) < min(count, max(1, len(self.library) - 1)) and guard < count * 2:
             guard += 1
-            chosen, wave_mode = self._pick_auto_track(exclude)
+            chosen, wave_mode = self._pick_auto_track(exclude, recent_langs=langs_window[-2:])
             if not chosen:
                 break
             eff_mode = self._resolve_mode(chosen, wave_mode)
             item = self._build_queue_item(chosen, mode_override=eff_mode, is_priority=False)
             self.upcoming_auto.append(item)
             exclude.add(chosen["id"])
+            langs_window.append(chosen.get("lang", "en"))
 
         return self.upcoming_auto
 
