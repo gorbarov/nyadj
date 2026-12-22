@@ -488,7 +488,7 @@ async def admin_approve_review_suggestion(
         raise HTTPException(status_code=404, detail="Предложение не найдено")
 
     from .importer import _slugify
-    tid = f"rev_{_slugify(f'{sug[\"artist\"]}_{sug[\"title\"]}')}"
+    tid = "rev_" + _slugify(f"{sug['artist']}_{sug['title']}")
     track = state.library.get(tid)
     if not track:
         query_or_url = sug.get("url") or f"{sug['artist']} - {sug['title']} official audio"
