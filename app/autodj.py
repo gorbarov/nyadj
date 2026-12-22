@@ -639,6 +639,41 @@ class AutoDJState:
             self.reroll_next()
         return is_banned
 
+    def batch_ban_group(self, group_tag: str, ban: bool) -> int:
+        """Ban or unban all tracks belonging to an imported playlist tag."""
+        banned = set(self.settings.get("banned_ids", []))
+        affected = 0
+        all_tracks = {**self.seed_tracks, **self.library}
+        for tid, t in all_tracks.items():
+            if group_tag in (t.get("tags") or []):
+                if ban:
+                    banned.add(tid)
+                else:
+                    banned.discard(tid)
+                affected += 1
+        self.settings["banned_ids"] = sorted(banned)
+        save_settings(self.settings)
+        if ban and self.next_item and not self.next_item.get("is_priority") and self.next_item["track_id"] in banned:
+            self.reroll_next()
+        return affected
+
+    def get_imported_groups_summary(self) -> list[dict[str, Any]]:
+        groups_meta = list(self.settings.get("imported_groups") or [])
+        banned = set(self.settings.get("banned_ids", []))
+        all_tracks = {**self.seed_tracks, **self.library}
+        out = []
+        for g in groups_meta:
+            tag = g.get("tag", "")
+            matched = [tid for tid, t in all_tracks.items() if tag in (t.get("tags") or [])]
+            banned_cnt = sum(1 for tid in matched if tid in banned)
+            out.append({
+                "tag": tag,
+                "label": g.get("label", tag),
+                "total": len(matched),
+                "banned": banned_cnt,
+            })
+        return out
+
     def add_track_permanently(self, track: dict[str, Any], block: str) -> None:
         track["block"] = block if block in self.blocks_meta else "singalong"
         self.add_track_to_library(track)

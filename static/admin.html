@@ -267,6 +267,19 @@
     <!-- TAB 4: LIBRARY & BAN MANAGER -->
     <div class="tab-panel" id="tab-library">
       <div class="card">
+        <div class="sec-title">📥 Импорт плейлиста (Яндекс Музыка / YouTube Music)</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <input class="input" id="impUrl" placeholder="Ссылка на публичный плейлист Я.Музыки или YouTube..." />
+          <div style="display:flex; gap:8px;">
+            <input class="input" id="impLabel" placeholder="Метка (напр. От директора)" />
+            <button class="btn gold" onclick="startImport()" style="white-space:nowrap;">📥 Импорт</button>
+          </div>
+        </div>
+        <div id="impProgress" style="font-size:12px; color:#38bdf8; margin-top:8px;"></div>
+        <div id="impGroups" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
         <div class="sec-title">Список треков (просмотр, очередь, бан)</div>
         <div style="display:flex; gap:8px; margin-bottom:10px;">
           <select class="input" id="libBlock" onchange="loadLibrary()" style="max-width:52%;">
@@ -356,7 +369,10 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(`tab-${name}`).classList.add('active');
       document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add('active');
-      if (name === 'library') loadLibrary();
+      if (name === 'library') {
+        loadLibrary();
+        loadImportStatus();
+      }
     }
 
     const volRange = document.getElementById('volRange');
@@ -707,6 +723,93 @@
     async function banLib(id) {
       await cmd('toggle_ban', id);
       loadLibrary();
+      loadImportStatus();
+    }
+
+    let _impPoll = null;
+    async function startImport() {
+      const url = document.getElementById('impUrl').value.trim();
+      const label = document.getElementById('impLabel').value.trim();
+      if (!url) { notify('Вставь ссылку на плейлист!'); return; }
+      notify('⏳ Читаю плейлист...');
+      const r = await fetch('/api/admin/import-playlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
+        body: JSON.stringify({ url, label, block: 'singalong', limit: 60 }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        notify('❌ ' + (data.detail || 'Не удалось прочитать ссылку'));
+        return;
+      }
+      document.getElementById('impUrl').value = '';
+      document.getElementById('impLabel').value = '';
+      notify(`✅ Началась загрузка ${data.job.total} треков!`);
+      loadImportStatus();
+    }
+
+    async function loadImportStatus() {
+      const r = await fetch('/api/admin/import-status', { headers: { 'X-Pin': pin } });
+      if (!r.ok) return;
+      const data = await r.json();
+      const prog = document.getElementById('impProgress');
+      const job = data.job;
+      if (job && job.status === 'running') {
+        prog.textContent = `⏳ Импорт «${job.label}»: ${job.done}/${job.total} (добавлено ${job.added}) — ${job.current}`;
+        clearTimeout(_impPoll);
+        _impPoll = setTimeout(loadImportStatus, 3000);
+      } else if (job && job.status === 'done') {
+        prog.textContent = `✅ Импорт «${job.label}» завершён: добавлено ${job.added}, уже были ${job.skipped}, ошибок ${job.failed}`;
+      } else {
+        prog.textContent = '';
+      }
+
+      const gBox = document.getElementById('impGroups');
+      const groups = data.groups || [];
+      if (!groups.length) {
+        gBox.innerHTML = '';
+        return;
+      }
+      gBox.innerHTML = '<div class="sec-title" style="margin:4px 0 2px;">🏷 Импортированные группы (пакетный бан)</div>' +
+        groups.map(g => `
+          <div class="item-row">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-weight:800;">🏷 ${esc(g.label)}</div>
+              <div style="font-size:12px; color:#94a3b8;">${g.total} треков${g.banned ? ` • 🚫 ${g.banned} в бане` : ''}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn sm" onclick="filterByGroup('${esc(g.tag)}','${esc(g.label)}')">👁 Открыть</button>
+              <button class="btn sm" style="background:rgba(239,68,68,0.28);" onclick="batchBan('${esc(g.tag)}', true)">🚫 Бан всех</button>
+              <button class="btn sm green" onclick="batchBan('${esc(g.tag)}', false)">✅ Разбан всех</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function filterByGroup(tag, label) {
+      const sel = document.getElementById('libBlock');
+      if (![...sel.options].some(o => o.value === tag)) {
+        const opt = document.createElement('option');
+        opt.value = tag;
+        opt.textContent = `🏷 ${label}`;
+        sel.appendChild(opt);
+      }
+      sel.value = tag;
+      loadLibrary();
+    }
+
+    async function batchBan(tag, ban) {
+      const r = await fetch('/api/admin/import-group/ban', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
+        body: JSON.stringify({ group_tag: tag, ban }),
+      });
+      if (r.ok) {
+        const d = await r.json();
+        notify(ban ? `🚫 Забанено треков: ${d.affected}` : `✅ Разбанено треков: ${d.affected}`);
+        loadImportStatus();
+        loadLibrary();
+      }
     }
 
     function esc(s) {

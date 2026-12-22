@@ -17,7 +17,10 @@ from pydantic import BaseModel
 from .autodj import AutoDJState
 from .config import DATA_DIR, MEDIA_DIR, STATIC_DIR, get_local_ip, save_settings
 from .downloader import prepare_on_demand_track, search_youtube
+from .importer import PlaylistImportManager
 import json
+
+import_mgr = PlaylistImportManager()
 
 REVIEW_PATH = DATA_DIR / "review_votes.json"
 
@@ -714,6 +717,7 @@ async def admin_list_library(
             "title": t["title"],
             "block": t.get("block", "singalong"),
             "lang": t.get("lang", "ru"),
+            "tags": list(t.get("tags") or []),
             "downloaded": tid in state.library,
             "banned": tid in banned,
             "played": tid in played,
@@ -727,17 +731,22 @@ async def admin_list_library(
                 "title": t["title"],
                 "block": t.get("block", "request"),
                 "lang": t.get("lang", "ru"),
+                "tags": list(t.get("tags") or []),
                 "downloaded": True,
                 "banned": tid in banned,
                 "played": tid in played,
                 "url": None,
             }
+        else:
+            merged[tid]["tags"] = list(set(merged[tid]["tags"]) | set(t.get("tags") or []))
 
     items = list(merged.values())
     if block == "banned":
         items = [x for x in items if x["banned"]]
     elif block == "downloaded":
         items = [x for x in items if x["downloaded"]]
+    elif block.startswith("import:"):
+        items = [x for x in items if block in x.get("tags", [])]
     elif block and block != "all":
         items = [x for x in items if x["block"] == block]
 
@@ -766,6 +775,52 @@ async def admin_library_add(body: LibraryAddIn, x_pin: str | None = Header(None)
     state.add_track_permanently(track, body.block)
     await hub.broadcast_state()
     return {"ok": True, "track": track}
+
+
+class ImportPlaylistIn(BaseModel):
+    url: str
+    label: str = ""
+    block: str = "singalong"
+    limit: int = 60
+
+
+class BatchBanIn(BaseModel):
+    group_tag: str
+    ban: bool = True
+
+
+@app.post("/api/admin/import-playlist")
+async def admin_import_playlist(body: ImportPlaylistIn, x_pin: str | None = Header(None)) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    try:
+        job = await import_mgr.start_import(
+            state=state,
+            hub=hub,
+            url=body.url,
+            label=body.label,
+            block=body.block,
+            limit=body.limit,
+        )
+        return {"ok": True, "job": job}
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.get("/api/admin/import-status")
+async def admin_import_status(x_pin: str | None = Header(None)) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    return {
+        "job": import_mgr.active_job,
+        "groups": state.get_imported_groups_summary(),
+    }
+
+
+@app.post("/api/admin/import-group/ban")
+async def admin_batch_ban(body: BatchBanIn, x_pin: str | None = Header(None)) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    count = state.batch_ban_group(body.group_tag, body.ban)
+    await hub.broadcast_state()
+    return {"ok": True, "affected": count}
 
 
 class ApproveIn(BaseModel):
