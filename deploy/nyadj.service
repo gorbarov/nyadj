@@ -1,0 +1,22 @@
+[Unit]
+Description=NY AutoDJ (ny.gorbarov.ru)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nyadj/current
+Environment=HOST=127.0.0.1
+Environment=PORT=4061
+Environment=NYADJ_DATA_DIR=/var/lib/nyadj
+Environment=PUBLIC_BASE_URL=https://ny.gorbarov.ru
+EnvironmentFile=-/var/lib/nyadj/nyadj.env
+ExecStart=/opt/nyadj/venv/bin/uvicorn app.server:app --host 127.0.0.1 --port 4061 --proxy-headers --forwarded-allow-ips=127.0.0.1 --log-level warning
+Restart=always
+RestartSec=3
+MemoryMax=320M
+MemoryHigh=260M
+TasksMax=64
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

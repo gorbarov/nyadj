@@ -1,0 +1,7458 @@
+{
+  "blocks": {
+    "bg": {
+      "name": "Приятный фон (20:00–22:00)",
+      "emoji": "🍽",
+      "default_mode": "full"
+    },
+    "newyear": {
+      "name": "Новогоднее (23:30–01:00)",
+      "emoji": "🎄",
+      "default_mode": "full"
+    },
+    "wild_angel": {
+      "name": "О, «Дикий ангел» и латино",
+      "emoji": "💃",
+      "default_mode": "dance"
+    },
+    "school_90s": {
+      "name": "Школьная дискотека 90-х/00-х",
+      "emoji": "🕺",
+      "default_mode": "popurri"
+    },
+    "eurodance": {
+      "name": "Евродэнс и родители в деле",
+      "emoji": "🪩",
+      "default_mode": "dance"
+    },
+    "ru_rock": {
+      "name": "Русский рок хором",
+      "emoji": "🎸",
+      "default_mode": "dance"
+    },
+    "alt_drive": {
+      "name": "Поехали! (Альтернатива и драйв)",
+      "emoji": "🔥",
+      "default_mode": "dance"
+    },
+    "electronic": {
+      "name": "Электроника и клуб 2000–2010-х",
+      "emoji": "⚡",
+      "default_mode": "dance"
+    },
+    "singalong": {
+      "name": "Внезапно все знают слова",
+      "emoji": "🎤",
+      "default_mode": "full"
+    },
+    "modern": {
+      "name": "Посвежее (для 18–25 и танцпола)",
+      "emoji": "✨",
+      "default_mode": "dance"
+    },
+    "reels": {
+      "name": "Из рилсов и музыкальный юмор",
+      "emoji": "🤪",
+      "default_mode": "reels"
+    },
+    "slow": {
+      "name": "Обнялись (Медляки и передышка)",
+      "emoji": "❤️",
+      "default_mode": "full"
+    }
+  },
+  "tracks": [
+    {
+      "id": "jamiroquai_virtual_insanity",
+      "artist": "Jamiroquai",
+      "title": "Virtual Insanity",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "funk",
+        "groove"
+      ],
+      "search_query": "Jamiroquai - Virtual Insanity official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "jamiroquai_cosmic_girl",
+      "artist": "Jamiroquai",
+      "title": "Cosmic Girl",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "funk",
+        "groove"
+      ],
+      "search_query": "Jamiroquai - Cosmic Girl official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "sting_englishman_in_new_york",
+      "artist": "Sting",
+      "title": "Englishman In New York",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "chill"
+      ],
+      "search_query": "Sting - Englishman In New York official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "sting_desert_rose",
+      "artist": "Sting",
+      "title": "Desert Rose",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "groove"
+      ],
+      "search_query": "Sting - Desert Rose official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "maroon_5_sunday_morning",
+      "artist": "Maroon 5",
+      "title": "Sunday Morning",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "pop",
+        "chill"
+      ],
+      "search_query": "Maroon 5 - Sunday Morning official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "maroon_5_this_love",
+      "artist": "Maroon 5",
+      "title": "This Love",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "pop",
+        "warmup"
+      ],
+      "search_query": "Maroon 5 - This Love official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "maroon_5_moves_like_jagger",
+      "artist": "Maroon 5",
+      "title": "Moves Like Jagger",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "pop",
+        "warmup"
+      ],
+      "search_query": "Maroon 5 - Moves Like Jagger official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "george_michael_freedom_90",
+      "artist": "George Michael",
+      "title": "Freedom! '90",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "warmup"
+      ],
+      "search_query": "George Michael - Freedom! '90 official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "george_michael_faith",
+      "artist": "George Michael",
+      "title": "Faith",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "warmup"
+      ],
+      "search_query": "George Michael - Faith official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "sade_smooth_operator",
+      "artist": "Sade",
+      "title": "Smooth Operator",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "lounge",
+        "classic"
+      ],
+      "search_query": "Sade - Smooth Operator official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "amy_winehouse_valerie",
+      "artist": "Amy Winehouse",
+      "title": "Valerie",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "soul",
+        "warmup"
+      ],
+      "search_query": "Amy Winehouse - Valerie official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "michael_bubl_feeling_good",
+      "artist": "Michael Bublé",
+      "title": "Feeling Good",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "jazz",
+        "classy"
+      ],
+      "search_query": "Michael Bublé - Feeling Good official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "frank_sinatra_fly_me_to_the_moon",
+      "artist": "Frank Sinatra",
+      "title": "Fly Me To The Moon",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "jazz",
+        "classy"
+      ],
+      "search_query": "Frank Sinatra - Fly Me To The Moon official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ray_charles_hit_the_road_jack",
+      "artist": "Ray Charles",
+      "title": "Hit the Road Jack",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "jazz",
+        "fun"
+      ],
+      "search_query": "Ray Charles - Hit the Road Jack official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "stevie_wonder_superstition",
+      "artist": "Stevie Wonder",
+      "title": "Superstition",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "funk",
+        "classic"
+      ],
+      "search_query": "Stevie Wonder - Superstition official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "daft_punk_instant_crush",
+      "artist": "Daft Punk",
+      "title": "Instant Crush",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "chill",
+        "synth"
+      ],
+      "search_query": "Daft Punk - Instant Crush official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "moby_porcelain",
+      "artist": "Moby",
+      "title": "Porcelain",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "chill",
+        "electronic"
+      ],
+      "search_query": "Moby - Porcelain official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "coldplay_viva_la_vida",
+      "artist": "Coldplay",
+      "title": "Viva La Vida",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "indie",
+        "hit"
+      ],
+      "search_query": "Coldplay - Viva La Vida official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bruno_mars_treasure",
+      "artist": "Bruno Mars",
+      "title": "Treasure",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "funk",
+        "warmup"
+      ],
+      "search_query": "Bruno Mars - Treasure official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "pharrell_williams_happy",
+      "artist": "Pharrell Williams",
+      "title": "Happy",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "pop",
+        "warmup"
+      ],
+      "search_query": "Pharrell Williams - Happy official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "therr_maitz_make_it_last",
+      "artist": "Therr Maitz",
+      "title": "Make It Last",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "indie",
+        "chill"
+      ],
+      "search_query": "Therr Maitz - Make It Last official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "leonid_agutin_hop_hey_lala_ley",
+      "artist": "Леонид Агутин",
+      "title": "Хоп хей лала-лей",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "warmup",
+        "classic"
+      ],
+      "search_query": "Леонид Агутин - Хоп хей лала-лей official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "leonid_agutin_bosonogiy_malchik",
+      "artist": "Леонид Агутин",
+      "title": "Босоногий мальчик",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "warmup",
+        "classic"
+      ],
+      "search_query": "Леонид Агутин - Босоногий мальчик official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "leonid_agutin_ostrov",
+      "artist": "Леонид Агутин",
+      "title": "Остров",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "chill",
+        "classic"
+      ],
+      "search_query": "Леонид Агутин - Остров official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bravo_vasya",
+      "artist": "Браво",
+      "title": "Вася",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "retro",
+        "warmup"
+      ],
+      "search_query": "Браво - Вася official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bravo_etot_gorod",
+      "artist": "Браво",
+      "title": "Этот город",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "retro",
+        "warmup"
+      ],
+      "search_query": "Браво - Этот город official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bravo_lyubite_devushki",
+      "artist": "Браво",
+      "title": "Любите, девушки",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "retro",
+        "warmup"
+      ],
+      "search_query": "Браво - Любите, девушки official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "valeriy_syutkin_7000_nad_zemley",
+      "artist": "Валерий Сюткин",
+      "title": "7000 над землёй",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "retro",
+        "classy"
+      ],
+      "search_query": "Валерий Сюткин - 7000 над землёй official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "moralnyy_kodeks_do_svidaniya_mama",
+      "artist": "Моральный кодекс",
+      "title": "До свидания, мама",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "rock",
+        "chill"
+      ],
+      "search_query": "Моральный кодекс - До свидания, мама official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "sekret_privet",
+      "artist": "Секрет",
+      "title": "Привет",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "retro",
+        "singalong"
+      ],
+      "search_query": "Секрет - Привет official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "yuriy_antonov_mechta_sbyvaetsya",
+      "artist": "Юрий Антонов",
+      "title": "Мечта сбывается",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "retro",
+        "parents"
+      ],
+      "search_query": "Юрий Антонов - Мечта сбывается official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ivan_dorn_stytsamen",
+      "artist": "Иван Дорн",
+      "title": "Стыцамэн",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "groove",
+        "warmup"
+      ],
+      "search_query": "Иван Дорн - Стыцамэн official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ivan_dorn_bigudi",
+      "artist": "Иван Дорн",
+      "title": "Бигуди",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "groove",
+        "warmup"
+      ],
+      "search_query": "Иван Дорн - Бигуди official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "elka_na_bolshom_vozdushnom_share",
+      "artist": "Ёлка",
+      "title": "На большом воздушном шаре",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "pop",
+        "chill"
+      ],
+      "search_query": "Ёлка - На большом воздушном шаре official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "uma2rman_prostitsya",
+      "artist": "Uma2rman",
+      "title": "Проститься",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "poprock",
+        "chill"
+      ],
+      "search_query": "Uma2rman - Проститься official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gradusy_golaya",
+      "artist": "Градусы",
+      "title": "Голая",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "pop",
+        "warmup"
+      ],
+      "search_query": "Градусы - Голая official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "diskoteka_avariya_novogodnyaya",
+      "artist": "Дискотека Авария",
+      "title": "Новогодняя",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "midnight"
+      ],
+      "search_query": "Дискотека Авария - Новогодняя official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "abba_happy_new_year",
+      "artist": "ABBA",
+      "title": "Happy New Year",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "classic"
+      ],
+      "search_query": "ABBA - Happy New Year official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "wham_last_christmas",
+      "artist": "Wham!",
+      "title": "Last Christmas",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "classic"
+      ],
+      "search_query": "Wham! - Last Christmas official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mariah_carey_all_i_want_for_christmas_is_you",
+      "artist": "Mariah Carey",
+      "title": "All I Want for Christmas Is You",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "dance"
+      ],
+      "search_query": "Mariah Carey - All I Want for Christmas Is You official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "frank_sinatra_let_it_snow_let_it_snow_let_it_snow",
+      "artist": "Frank Sinatra",
+      "title": "Let It Snow! Let It Snow! Let It Snow!",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "bg"
+      ],
+      "search_query": "Frank Sinatra - Let It Snow! Let It Snow! Let It Snow! official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "dean_martin_let_it_snow_let_it_snow_let_it_snow",
+      "artist": "Dean Martin",
+      "title": "Let It Snow! Let It Snow! Let It Snow!",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "bg"
+      ],
+      "search_query": "Dean Martin - Let It Snow! Let It Snow! Let It Snow! official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bobby_helms_jingle_bell_rock",
+      "artist": "Bobby Helms",
+      "title": "Jingle Bell Rock",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "fun"
+      ],
+      "search_query": "Bobby Helms - Jingle Bell Rock official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "brenda_lee_rockin_around_the_christmas_tree",
+      "artist": "Brenda Lee",
+      "title": "Rockin' Around The Christmas Tree",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "fun"
+      ],
+      "search_query": "Brenda Lee - Rockin' Around The Christmas Tree official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "chris_rea_driving_home_for_christmas",
+      "artist": "Chris Rea",
+      "title": "Driving Home for Christmas",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "chill"
+      ],
+      "search_query": "Chris Rea - Driving Home for Christmas official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "train_shake_up_christmas",
+      "artist": "Train",
+      "title": "Shake Up Christmas",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "pop",
+        "happy"
+      ],
+      "search_query": "Train - Shake Up Christmas official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "sia_snowman",
+      "artist": "Sia",
+      "title": "Snowman",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "modern",
+        "winter"
+      ],
+      "search_query": "Sia - Snowman official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "george_michael_december_song",
+      "artist": "George Michael",
+      "title": "December Song",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "chill"
+      ],
+      "search_query": "George Michael - December Song official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mumiy_troll_s_novym_godom_kroshka",
+      "artist": "Мумий Тролль",
+      "title": "С Новым годом, крошка!",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "rock",
+        "hit"
+      ],
+      "search_query": "Мумий Тролль - С Новым годом, крошка! official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "blestyaschie_novogodnyaya_pesnya",
+      "artist": "Блестящие",
+      "title": "Новогодняя песня",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "pop"
+      ],
+      "search_query": "Блестящие - Новогодняя песня official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "verka_serdyuchka_novogodnyaya",
+      "artist": "Верка Сердючка",
+      "title": "Новогодняя",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "ugar",
+        "max_once"
+      ],
+      "search_query": "Верка Сердючка - Новогодняя official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nina_brodskaya_zvenit_yanvarskaya_vyuga",
+      "artist": "Нина Бродская",
+      "title": "Звенит январская вьюга",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "soviet",
+        "karaoke"
+      ],
+      "search_query": "Нина Бродская - Звенит январская вьюга official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "larisa_dolina_tri_belyh_konya",
+      "artist": "Лариса Долина",
+      "title": "Три белых коня",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "soviet",
+        "karaoke"
+      ],
+      "search_query": "Лариса Долина - Три белых коня official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "olga_rozhdestvenskaya_snezhinka_poka_chasy_12_byut",
+      "artist": "Ольга Рождественская",
+      "title": "Снежинка (Пока часы 12 бьют)",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "soviet",
+        "karaoke"
+      ],
+      "search_query": "Ольга Рождественская - Снежинка (Пока часы 12 бьют) official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "eduard_hil_zima_potolok_ledyanoy",
+      "artist": "Эдуард Хиль",
+      "title": "Зима (Потолок ледяной)",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "soviet",
+        "fun"
+      ],
+      "search_query": "Эдуард Хиль - Зима (Потолок ледяной) official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyudmila_gurchenko_pyat_minut",
+      "artist": "Людмила Гурченко",
+      "title": "Пять минут",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "soviet",
+        "midnight"
+      ],
+      "search_query": "Людмила Гурченко - Пять минут official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zhanna_aguzarova_a_sneg_idet",
+      "artist": "Жанна Агузарова",
+      "title": "А снег идёт",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "retro",
+        "winter"
+      ],
+      "search_query": "Жанна Агузарова - А снег идёт official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "glyuk_oza_sneg_idet",
+      "artist": "Глюк'oZa",
+      "title": "Снег идёт",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "winter"
+      ],
+      "search_query": "Глюк'oZa - Снег идёт official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "valentina_tolkunova_kaby_ne_bylo_zimy",
+      "artist": "Валентина Толкунова",
+      "title": "Кабы не было зимы",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "soviet",
+        "fun"
+      ],
+      "search_query": "Валентина Толкунова - Кабы не было зимы official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "steklovata_novyy_god",
+      "artist": "Стекловата",
+      "title": "Новый год",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "fun"
+      ],
+      "search_query": "Стекловата - Новый год official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "coldplay_christmas_lights",
+      "artist": "Coldplay",
+      "title": "Christmas Lights",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "indie",
+        "bg"
+      ],
+      "search_query": "Coldplay - Christmas Lights official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "the_killers_don_t_shoot_me_santa",
+      "artist": "The Killers",
+      "title": "Don't Shoot Me Santa",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "indie",
+        "rock"
+      ],
+      "search_query": "The Killers - Don't Shoot Me Santa official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "michael_bubl_it_s_beginning_to_look_a_lot_like_christmas",
+      "artist": "Michael Bublé",
+      "title": "It's Beginning to Look a Lot Like Christmas",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "jazz",
+        "bg"
+      ],
+      "search_query": "Michael Bublé - It's Beginning to Look a Lot Like Christmas official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "michael_bubl_santa_claus_is_comin_to_town",
+      "artist": "Michael Bublé",
+      "title": "Santa Claus Is Comin' to Town",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "jazz",
+        "fun"
+      ],
+      "search_query": "Michael Bublé - Santa Claus Is Comin' to Town official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ariana_grande_santa_tell_me",
+      "artist": "Ariana Grande",
+      "title": "Santa Tell Me",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "pop",
+        "modern"
+      ],
+      "search_query": "Ariana Grande - Santa Tell Me official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kelly_clarkson_underneath_the_tree",
+      "artist": "Kelly Clarkson",
+      "title": "Underneath the Tree",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "pop",
+        "hit"
+      ],
+      "search_query": "Kelly Clarkson - Underneath the Tree official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "elton_john_step_into_christmas",
+      "artist": "Elton John",
+      "title": "Step Into Christmas",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "rock"
+      ],
+      "search_query": "Elton John - Step Into Christmas official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "paul_mccartney_wonderful_christmastime",
+      "artist": "Paul McCartney",
+      "title": "Wonderful Christmastime",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "synth",
+        "80s"
+      ],
+      "search_query": "Paul McCartney - Wonderful Christmastime official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "trans_siberian_orchestra_christmas_eve_sarajevo_12_24",
+      "artist": "Trans-Siberian Orchestra",
+      "title": "Christmas Eve / Sarajevo 12/24",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rock",
+        "epic"
+      ],
+      "search_query": "Trans-Siberian Orchestra - Christmas Eve / Sarajevo 12/24 official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "pentatonix_carol_of_the_bells",
+      "artist": "Pentatonix",
+      "title": "Carol of the Bells",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "epic",
+        "modern"
+      ],
+      "search_query": "Pentatonix - Carol of the Bells official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "basshunter_jingle_bells",
+      "artist": "Basshunter",
+      "title": "Jingle Bells",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "electronic",
+        "rave"
+      ],
+      "search_query": "Basshunter - Jingle Bells official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ivan_dorn_novyy_god",
+      "artist": "Иван Дорн",
+      "title": "Новый год",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "groove",
+        "modern"
+      ],
+      "search_query": "Иван Дорн - Новый год official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "natalia_oreiro_cambio_dolor",
+      "artist": "Natalia Oreiro",
+      "title": "Cambio Dolor",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "nostalgia",
+        "karaoke"
+      ],
+      "search_query": "Natalia Oreiro - Cambio Dolor official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "natalia_oreiro_me_muero_de_amor",
+      "artist": "Natalia Oreiro",
+      "title": "Me Muero de Amor",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "nostalgia"
+      ],
+      "search_query": "Natalia Oreiro - Me Muero de Amor official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ricky_martin_livin_la_vida_loca",
+      "artist": "Ricky Martin",
+      "title": "Livin' la Vida Loca",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Ricky Martin - Livin' la Vida Loca official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ricky_martin_mar_a",
+      "artist": "Ricky Martin",
+      "title": "María",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "latin"
+      ],
+      "search_query": "Ricky Martin - María official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ricky_martin_la_copa_de_la_vida",
+      "artist": "Ricky Martin",
+      "title": "La Copa de la Vida",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "party"
+      ],
+      "search_query": "Ricky Martin - La Copa de la Vida official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "las_ketchup_the_ketchup_song_aserej",
+      "artist": "Las Ketchup",
+      "title": "The Ketchup Song (Aserejé)",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "fun"
+      ],
+      "search_query": "Las Ketchup - The Ketchup Song (Aserejé) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "shakira_whenever_wherever",
+      "artist": "Shakira",
+      "title": "Whenever, Wherever",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "hit"
+      ],
+      "search_query": "Shakira - Whenever, Wherever official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "shakira_hips_don_t_lie",
+      "artist": "Shakira",
+      "title": "Hips Don't Lie",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "hit"
+      ],
+      "search_query": "Shakira - Hips Don't Lie official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "shakira_waka_waka_this_time_for_africa",
+      "artist": "Shakira",
+      "title": "Waka Waka (This Time for Africa)",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "party"
+      ],
+      "search_query": "Shakira - Waka Waka (This Time for Africa) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "enrique_iglesias_bailamos",
+      "artist": "Enrique Iglesias",
+      "title": "Bailamos",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "latin"
+      ],
+      "search_query": "Enrique Iglesias - Bailamos official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "enrique_iglesias_bailando",
+      "artist": "Enrique Iglesias",
+      "title": "Bailando",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "latin"
+      ],
+      "search_query": "Enrique Iglesias - Bailando official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "lou_bega_mambo_no_5",
+      "artist": "Lou Bega",
+      "title": "Mambo No. 5",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "fun"
+      ],
+      "search_query": "Lou Bega - Mambo No. 5 official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "los_del_r_o_macarena",
+      "artist": "Los del Río",
+      "title": "Macarena",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "fun"
+      ],
+      "search_query": "Los del Río - Macarena official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kaoma_lambada",
+      "artist": "Kaoma",
+      "title": "Lambada",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "classic"
+      ],
+      "search_query": "Kaoma - Lambada official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gipsy_kings_bambol_o",
+      "artist": "Gipsy Kings",
+      "title": "Bamboléo",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "latin"
+      ],
+      "search_query": "Gipsy Kings - Bamboléo official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "daddy_yankee_gasolina",
+      "artist": "Daddy Yankee",
+      "title": "Gasolina",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "drive"
+      ],
+      "search_query": "Daddy Yankee - Gasolina official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "luis_fonsi_despacito",
+      "artist": "Luis Fonsi",
+      "title": "Despacito",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "hit"
+      ],
+      "search_query": "Luis Fonsi - Despacito official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "juanes_la_camisa_negra",
+      "artist": "Juanes",
+      "title": "La Camisa Negra",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "hit"
+      ],
+      "search_query": "Juanes - La Camisa Negra official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "jennifer_lopez_let_s_get_loud",
+      "artist": "Jennifer Lopez",
+      "title": "Let's Get Loud",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "party"
+      ],
+      "search_query": "Jennifer Lopez - Let's Get Loud official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "jennifer_lopez_on_the_floor",
+      "artist": "Jennifer Lopez",
+      "title": "On the Floor",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "club"
+      ],
+      "search_query": "Jennifer Lopez - On the Floor official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "tarkan_mar_k_kiss_kiss",
+      "artist": "Tarkan",
+      "title": "Şımarık (Kiss Kiss)",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "nostalgia",
+        "hit"
+      ],
+      "search_query": "Tarkan - Şımarık (Kiss Kiss) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "tarkan_dudu",
+      "artist": "Tarkan",
+      "title": "Dudu",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "nostalgia"
+      ],
+      "search_query": "Tarkan - Dudu official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "arash_boro_boro",
+      "artist": "Arash",
+      "title": "Boro Boro",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "party"
+      ],
+      "search_query": "Arash - Boro Boro official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "o_zone_dragostea_din_tei",
+      "artist": "O-Zone",
+      "title": "Dragostea Din Tei",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "hit",
+        "fun"
+      ],
+      "search_query": "O-Zone - Dragostea Din Tei official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "in_grid_tu_es_foutu",
+      "artist": "In-Grid",
+      "title": "Tu Es Foutu",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "nostalgia"
+      ],
+      "search_query": "In-Grid - Tu Es Foutu official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "panjabi_mc_mundian_to_bach_ke",
+      "artist": "Panjabi MC",
+      "title": "Mundian To Bach Ke",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "drive"
+      ],
+      "search_query": "Panjabi MC - Mundian To Bach Ke official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ruki_vverh_kroshka_moya",
+      "artist": "Руки Вверх!",
+      "title": "Крошка моя",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "karaoke",
+        "90s"
+      ],
+      "search_query": "Руки Вверх! - Крошка моя official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ruki_vverh_18_mne_uzhe",
+      "artist": "Руки Вверх!",
+      "title": "18 мне уже",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "karaoke",
+        "00s"
+      ],
+      "search_query": "Руки Вверх! - 18 мне уже official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ruki_vverh_on_tebya_tseluet",
+      "artist": "Руки Вверх!",
+      "title": "Он тебя целует",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "karaoke",
+        "00s"
+      ],
+      "search_query": "Руки Вверх! - Он тебя целует official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ruki_vverh_chuzhie_guby",
+      "artist": "Руки Вверх!",
+      "title": "Чужие губы",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Руки Вверх! - Чужие губы official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ruki_vverh_aleshka",
+      "artist": "Руки Вверх!",
+      "title": "Алёшка",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "karaoke",
+        "00s"
+      ],
+      "search_query": "Руки Вверх! - Алёшка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ruki_vverh_student",
+      "artist": "Руки Вверх!",
+      "title": "Студент",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Руки Вверх! - Студент official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "demo_solnyshko",
+      "artist": "Демо",
+      "title": "Солнышко",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Демо - Солнышко official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "virus_ty_menya_ne_ischi",
+      "artist": "Вирус!",
+      "title": "Ты меня не ищи",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Вирус! - Ты меня не ищи official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "virus_ruchki",
+      "artist": "Вирус!",
+      "title": "Ручки",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Вирус! - Ручки official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "virus_poproshu_tebya",
+      "artist": "Вирус!",
+      "title": "Попрошу тебя",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "00s"
+      ],
+      "search_query": "Вирус! - Попрошу тебя official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "hi_fi_ne_dano",
+      "artist": "Hi-Fi",
+      "title": "Не дано",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Hi-Fi - Не дано official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "hi_fi_sedmoy_lepestok",
+      "artist": "Hi-Fi",
+      "title": "Седьмой лепесток",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "00s"
+      ],
+      "search_query": "Hi-Fi - Седьмой лепесток official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "hi_fi_a_my_lyubili",
+      "artist": "Hi-Fi",
+      "title": "А мы любили",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "00s"
+      ],
+      "search_query": "Hi-Fi - А мы любили official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gosti_iz_buduschego_begi_ot_menya",
+      "artist": "Гости из будущего",
+      "title": "Беги от меня",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Гости из будущего - Беги от меня official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gosti_iz_buduschego_zima_v_serdtse",
+      "artist": "Гости из будущего",
+      "title": "Зима в сердце",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "00s"
+      ],
+      "search_query": "Гости из будущего - Зима в сердце official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "otpetye_moshenniki_lyubi_menya_lyubi",
+      "artist": "Отпетые мошенники",
+      "title": "Люби меня, люби",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Отпетые мошенники - Люби меня, люби official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "otpetye_moshenniki_devushki_byvayut_raznye",
+      "artist": "Отпетые мошенники",
+      "title": "Девушки бывают разные",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Отпетые мошенники - Девушки бывают разные official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "otpetye_moshenniki_vsyako_razno",
+      "artist": "Отпетые мошенники",
+      "title": "Всяко-разно",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Отпетые мошенники - Всяко-разно official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ivanushki_international_topolinyy_puh",
+      "artist": "Иванушки International",
+      "title": "Тополиный пух",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "karaoke",
+        "90s"
+      ],
+      "search_query": "Иванушки International - Тополиный пух official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ivanushki_international_tuchi",
+      "artist": "Иванушки International",
+      "title": "Тучи",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Иванушки International - Тучи official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ivanushki_international_kukla",
+      "artist": "Иванушки International",
+      "title": "Кукла",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Иванушки International - Кукла official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "blestyaschie_a_ya_vse_letala",
+      "artist": "Блестящие",
+      "title": "А я всё летала",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "00s"
+      ],
+      "search_query": "Блестящие - А я всё летала official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "blestyaschie_vostochnye_skazki",
+      "artist": "Блестящие",
+      "title": "Восточные сказки",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "00s"
+      ],
+      "search_query": "Блестящие - Восточные сказки official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kombinatsiya_buhgalter",
+      "artist": "Комбинация",
+      "title": "Бухгалтер",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "ugar",
+        "90s"
+      ],
+      "search_query": "Комбинация - Бухгалтер official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kombinatsiya_american_boy",
+      "artist": "Комбинация",
+      "title": "American Boy",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "hit",
+        "90s"
+      ],
+      "search_query": "Комбинация - American Boy official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kombinatsiya_dva_kusocheka_kolbaski",
+      "artist": "Комбинация",
+      "title": "Два кусочека колбаски",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "ugar",
+        "90s"
+      ],
+      "search_query": "Комбинация - Два кусочека колбаски official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "diskoteka_avariya_malinki",
+      "artist": "Дискотека Авария",
+      "title": "Малинки",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "00s"
+      ],
+      "search_query": "Дискотека Авария - Малинки official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "diskoteka_avariya_esli_hochesh_ostatsya",
+      "artist": "Дискотека Авария",
+      "title": "Если хочешь остаться",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Дискотека Авария - Если хочешь остаться official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "diskoteka_avariya_pey_pivo",
+      "artist": "Дискотека Авария",
+      "title": "Пей пиво",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "fun",
+        "90s"
+      ],
+      "search_query": "Дискотека Авария - Пей пиво official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "diskoteka_avariya_disko_superstar",
+      "artist": "Дискотека Авария",
+      "title": "Диско Суперстар",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "party",
+        "00s"
+      ],
+      "search_query": "Дискотека Авария - Диско Суперстар official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kar_men_london_gudbay",
+      "artist": "Кар-Мэн",
+      "title": "Лондон, гудбай!",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "retro"
+      ],
+      "search_query": "Кар-Мэн - Лондон, гудбай! official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kar_men_chao_bambino",
+      "artist": "Кар-Мэн",
+      "title": "Чао, Бамбино",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "retro"
+      ],
+      "search_query": "Кар-Мэн - Чао, Бамбино official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "laskovyy_may_belye_rozy",
+      "artist": "Ласковый май",
+      "title": "Белые розы",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "karaoke"
+      ],
+      "search_query": "Ласковый май - Белые розы official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "laskovyy_may_sedaya_noch",
+      "artist": "Ласковый май",
+      "title": "Седая ночь",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "karaoke"
+      ],
+      "search_query": "Ласковый май - Седая ночь official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "natali_veter_s_morya_dul",
+      "artist": "Натали",
+      "title": "Ветер с моря дул",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "karaoke"
+      ],
+      "search_query": "Натали - Ветер с моря дул official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "andrey_gubin_zima_holoda",
+      "artist": "Андрей Губин",
+      "title": "Зима-холода",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "winter"
+      ],
+      "search_query": "Андрей Губин - Зима-холода official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "andrey_gubin_malchik_brodyaga",
+      "artist": "Андрей Губин",
+      "title": "Мальчик-бродяга",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "nostalgia"
+      ],
+      "search_query": "Андрей Губин - Мальчик-бродяга official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "t_a_t_u_all_the_things_she_said",
+      "artist": "t.A.T.u.",
+      "title": "All The Things She Said",
+      "block": "school_90s",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "hit",
+        "drive"
+      ],
+      "search_query": "t.A.T.u. - All The Things She Said official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "t_a_t_u_not_gonna_get_us",
+      "artist": "t.A.T.u.",
+      "title": "Not Gonna Get Us",
+      "block": "school_90s",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "hit",
+        "drive"
+      ],
+      "search_query": "t.A.T.u. - Not Gonna Get Us official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "t_a_t_u_nas_ne_dogonyat",
+      "artist": "t.A.T.u.",
+      "title": "Нас не догонят",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "drive",
+        "karaoke"
+      ],
+      "search_query": "t.A.T.u. - Нас не догонят official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "t_a_t_u_ya_soshla_s_uma",
+      "artist": "t.A.T.u.",
+      "title": "Я сошла с ума",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "hit"
+      ],
+      "search_query": "t.A.T.u. - Я сошла с ума official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kraski_starshiy_brat",
+      "artist": "Краски",
+      "title": "Старший брат",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "nostalgia"
+      ],
+      "search_query": "Краски - Старший брат official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "propaganda_melom",
+      "artist": "Пропаганда",
+      "title": "Мелом",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "nostalgia"
+      ],
+      "search_query": "Пропаганда - Мелом official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "reflex_tantsy",
+      "artist": "Reflex",
+      "title": "Танцы",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "party"
+      ],
+      "search_query": "Reflex - Танцы official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "reflex_non_stop",
+      "artist": "Reflex",
+      "title": "Нон-стоп",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "party"
+      ],
+      "search_query": "Reflex - Нон-стоп official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "serebro_mama_lyuba",
+      "artist": "Серебро",
+      "title": "Мама Люба",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "party"
+      ],
+      "search_query": "Серебро - Мама Люба official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "serebro_mi_mi_mi",
+      "artist": "Серебро",
+      "title": "Mi Mi Mi",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "10s",
+        "fun"
+      ],
+      "search_query": "Серебро - Mi Mi Mi official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "faktor_2_krasavitsa",
+      "artist": "Фактор-2",
+      "title": "Красавица",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "karaoke"
+      ],
+      "search_query": "Фактор-2 - Красавица official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "na_na_faina",
+      "artist": "На-На",
+      "title": "Фаина",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "ugar"
+      ],
+      "search_query": "На-На - Фаина official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "linda_vorona",
+      "artist": "Линда",
+      "title": "Ворона",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "alt"
+      ],
+      "search_query": "Линда - Ворона official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "abba_gimme_gimme_gimme",
+      "artist": "ABBA",
+      "title": "Gimme! Gimme! Gimme!",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "disco",
+        "parents",
+        "hit"
+      ],
+      "search_query": "ABBA - Gimme! Gimme! Gimme! official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "abba_dancing_queen",
+      "artist": "ABBA",
+      "title": "Dancing Queen",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "disco",
+        "parents"
+      ],
+      "search_query": "ABBA - Dancing Queen official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "abba_mamma_mia",
+      "artist": "ABBA",
+      "title": "Mamma Mia",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "disco",
+        "parents"
+      ],
+      "search_query": "ABBA - Mamma Mia official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "boney_m_rasputin",
+      "artist": "Boney M.",
+      "title": "Rasputin",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "disco",
+        "parents",
+        "hit"
+      ],
+      "search_query": "Boney M. - Rasputin official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "boney_m_sunny",
+      "artist": "Boney M.",
+      "title": "Sunny",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "disco",
+        "parents"
+      ],
+      "search_query": "Boney M. - Sunny official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "boney_m_daddy_cool",
+      "artist": "Boney M.",
+      "title": "Daddy Cool",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "disco",
+        "parents"
+      ],
+      "search_query": "Boney M. - Daddy Cool official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "modern_talking_cheri_cheri_lady",
+      "artist": "Modern Talking",
+      "title": "Cheri Cheri Lady",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "parents"
+      ],
+      "search_query": "Modern Talking - Cheri Cheri Lady official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "modern_talking_you_re_my_heart_you_re_my_soul",
+      "artist": "Modern Talking",
+      "title": "You're My Heart, You're My Soul",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "parents"
+      ],
+      "search_query": "Modern Talking - You're My Heart, You're My Soul official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "modern_talking_brother_louie",
+      "artist": "Modern Talking",
+      "title": "Brother Louie",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "parents"
+      ],
+      "search_query": "Modern Talking - Brother Louie official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "c_c_catch_cause_you_are_young",
+      "artist": "C.C. Catch",
+      "title": "Cause You Are Young",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "parents"
+      ],
+      "search_query": "C.C. Catch - Cause You Are Young official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bad_boys_blue_you_re_a_woman",
+      "artist": "Bad Boys Blue",
+      "title": "You're a Woman",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "parents"
+      ],
+      "search_query": "Bad Boys Blue - You're a Woman official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ottawan_hands_up",
+      "artist": "Ottawan",
+      "title": "Hands Up",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "parents",
+        "party"
+      ],
+      "search_query": "Ottawan - Hands Up official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ricchi_e_poveri_sar_perch_ti_amo",
+      "artist": "Ricchi e Poveri",
+      "title": "Sarà perché ti amo",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "parents",
+        "italian"
+      ],
+      "search_query": "Ricchi e Poveri - Sarà perché ti amo official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "adriano_celentano_susanna",
+      "artist": "Adriano Celentano",
+      "title": "Susanna",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "parents",
+        "italian"
+      ],
+      "search_query": "Adriano Celentano - Susanna official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "adriano_celentano_il_tempo_se_ne_va",
+      "artist": "Adriano Celentano",
+      "title": "Il Tempo Se Ne Va",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "80s",
+        "parents"
+      ],
+      "search_query": "Adriano Celentano - Il Tempo Se Ne Va official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "a_ha_take_on_me",
+      "artist": "a-ha",
+      "title": "Take On Me",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "a-ha - Take On Me official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "depeche_mode_enjoy_the_silence",
+      "artist": "Depeche Mode",
+      "title": "Enjoy the Silence",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "classic"
+      ],
+      "search_query": "Depeche Mode - Enjoy the Silence official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "depeche_mode_personal_jesus",
+      "artist": "Depeche Mode",
+      "title": "Personal Jesus",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "classic"
+      ],
+      "search_query": "Depeche Mode - Personal Jesus official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "michael_jackson_billie_jean",
+      "artist": "Michael Jackson",
+      "title": "Billie Jean",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "classic",
+        "hit"
+      ],
+      "search_query": "Michael Jackson - Billie Jean official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "michael_jackson_smooth_criminal",
+      "artist": "Michael Jackson",
+      "title": "Smooth Criminal",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "drive"
+      ],
+      "search_query": "Michael Jackson - Smooth Criminal official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bee_gees_stayin_alive",
+      "artist": "Bee Gees",
+      "title": "Stayin' Alive",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "70s",
+        "disco",
+        "parents"
+      ],
+      "search_query": "Bee Gees - Stayin' Alive official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "earth_wind_fire_september",
+      "artist": "Earth, Wind & Fire",
+      "title": "September",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "70s",
+        "disco",
+        "happy"
+      ],
+      "search_query": "Earth, Wind & Fire - September official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "cher_believe",
+      "artist": "Cher",
+      "title": "Believe",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "hit"
+      ],
+      "search_query": "Cher - Believe official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "tina_turner_the_best",
+      "artist": "Tina Turner",
+      "title": "The Best",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "parents",
+        "classic"
+      ],
+      "search_query": "Tina Turner - The Best official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "roxette_the_look",
+      "artist": "Roxette",
+      "title": "The Look",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "poprock"
+      ],
+      "search_query": "Roxette - The Look official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "mirazh_muzyka_nas_svyazala",
+      "artist": "Мираж",
+      "title": "Музыка нас связала",
+      "block": "eurodance",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "parents",
+        "karaoke"
+      ],
+      "search_query": "Мираж - Музыка нас связала official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mirazh_nastupaet_noch",
+      "artist": "Мираж",
+      "title": "Наступает ночь",
+      "block": "eurodance",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "80s",
+        "parents"
+      ],
+      "search_query": "Мираж - Наступает ночь official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "tehnologiya_nazhmi_na_knopku",
+      "artist": "Технология",
+      "title": "Нажми на кнопку",
+      "block": "eurodance",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "synth"
+      ],
+      "search_query": "Технология - Нажми на кнопку official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "dr_alban_it_s_my_life",
+      "artist": "Dr. Alban",
+      "title": "It's My Life",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "Dr. Alban - It's My Life official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "haddaway_what_is_love",
+      "artist": "Haddaway",
+      "title": "What Is Love",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance",
+        "hit"
+      ],
+      "search_query": "Haddaway - What Is Love official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "mr_president_coco_jamboo",
+      "artist": "Mr. President",
+      "title": "Coco Jamboo",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "Mr. President - Coco Jamboo official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "la_bouche_be_my_lover",
+      "artist": "La Bouche",
+      "title": "Be My Lover",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "La Bouche - Be My Lover official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ace_of_base_all_that_she_wants",
+      "artist": "Ace of Base",
+      "title": "All That She Wants",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "Ace of Base - All That She Wants official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ace_of_base_happy_nation",
+      "artist": "Ace of Base",
+      "title": "Happy Nation",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "Ace of Base - Happy Nation official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "2_unlimited_no_limit",
+      "artist": "2 Unlimited",
+      "title": "No Limit",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "2 Unlimited - No Limit official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "snap_rhythm_is_a_dancer",
+      "artist": "Snap!",
+      "title": "Rhythm Is a Dancer",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "Snap! - Rhythm Is a Dancer official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "corona_the_rhythm_of_the_night",
+      "artist": "Corona",
+      "title": "The Rhythm of the Night",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "Corona - The Rhythm of the Night official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "culture_beat_mr_vain",
+      "artist": "Culture Beat",
+      "title": "Mr. Vain",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "Culture Beat - Mr. Vain official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "e_type_angels_crying",
+      "artist": "E-Type",
+      "title": "Angels Crying",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "E-Type - Angels Crying official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "eiffel_65_blue_da_ba_dee",
+      "artist": "Eiffel 65",
+      "title": "Blue (Da Ba Dee)",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance",
+        "hit"
+      ],
+      "search_query": "Eiffel 65 - Blue (Da Ba Dee) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "aqua_barbie_girl",
+      "artist": "Aqua",
+      "title": "Barbie Girl",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "fun"
+      ],
+      "search_query": "Aqua - Barbie Girl official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "scatman_john_scatman",
+      "artist": "Scatman John",
+      "title": "Scatman",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "fun"
+      ],
+      "search_query": "Scatman John - Scatman official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "vengaboys_boom_boom_boom_boom",
+      "artist": "Vengaboys",
+      "title": "Boom, Boom, Boom, Boom!!",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "eurodance"
+      ],
+      "search_query": "Vengaboys - Boom, Boom, Boom, Boom!! official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "army_of_lovers_crucified",
+      "artist": "Army of Lovers",
+      "title": "Crucified",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "90s",
+        "fun"
+      ],
+      "search_query": "Army of Lovers - Crucified official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "madonna_hung_up",
+      "artist": "Madonna",
+      "title": "Hung Up",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "disco"
+      ],
+      "search_query": "Madonna - Hung Up official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kylie_minogue_can_t_get_you_out_of_my_head",
+      "artist": "Kylie Minogue",
+      "title": "Can't Get You Out of My Head",
+      "block": "eurodance",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "pop"
+      ],
+      "search_query": "Kylie Minogue - Can't Get You Out of My Head official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "korol_i_shut_lesnik",
+      "artist": "Король и Шут",
+      "title": "Лесник",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "drive"
+      ],
+      "search_query": "Король и Шут - Лесник official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "korol_i_shut_kukla_kolduna",
+      "artist": "Король и Шут",
+      "title": "Кукла колдуна",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "drive"
+      ],
+      "search_query": "Король и Шут - Кукла колдуна official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "korol_i_shut_prygnu_so_skaly",
+      "artist": "Король и Шут",
+      "title": "Прыгну со скалы",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Король и Шут - Прыгну со скалы official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "korol_i_shut_eli_myaso_muzhiki",
+      "artist": "Король и Шут",
+      "title": "Ели мясо мужики",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "fun"
+      ],
+      "search_query": "Король и Шут - Ели мясо мужики official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "korol_i_shut_durak_i_molniya",
+      "artist": "Король и Шут",
+      "title": "Дурак и молния",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "drive",
+        "short"
+      ],
+      "search_query": "Король и Шут - Дурак и молния official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "korol_i_shut_mertvyy_anarhist",
+      "artist": "Король и Шут",
+      "title": "Мёртвый анархист",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "karaoke"
+      ],
+      "search_query": "Король и Шут - Мёртвый анархист official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "splin_orbit_bez_sahara",
+      "artist": "Сплин",
+      "title": "Орбит без сахара",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "drive"
+      ],
+      "search_query": "Сплин - Орбит без сахара official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "splin_vyhoda_net",
+      "artist": "Сплин",
+      "title": "Выхода нет",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Сплин - Выхода нет official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "splin_moe_serdtse",
+      "artist": "Сплин",
+      "title": "Моё сердце",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Сплин - Моё сердце official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "splin_liniya_zhizni",
+      "artist": "Сплин",
+      "title": "Линия жизни",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Сплин - Линия жизни official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bi_2_polkovniku_nikto_ne_pishet",
+      "artist": "Би-2",
+      "title": "Полковнику никто не пишет",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "signature"
+      ],
+      "search_query": "Би-2 - Полковнику никто не пишет official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bi_2_varvara",
+      "artist": "Би-2",
+      "title": "Варвара",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Би-2 - Варвара official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bi_2_serebro",
+      "artist": "Би-2",
+      "title": "Серебро",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Би-2 - Серебро official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bi_2_i_chicherina_moy_rok_n_roll",
+      "artist": "Би-2 и Чичерина",
+      "title": "Мой рок-н-ролл",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Би-2 и Чичерина - Мой рок-н-ролл official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zemfira_iskala",
+      "artist": "Земфира",
+      "title": "Искала",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Земфира - Искала official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zemfira_hochesh",
+      "artist": "Земфира",
+      "title": "Хочешь?",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Земфира - Хочешь? official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zemfira_arivederchi",
+      "artist": "Земфира",
+      "title": "Ариведерчи",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Земфира - Ариведерчи official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mumiy_troll_vladivostok_2000",
+      "artist": "Мумий Тролль",
+      "title": "Владивосток 2000",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Мумий Тролль - Владивосток 2000 official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mumiy_troll_utekay",
+      "artist": "Мумий Тролль",
+      "title": "Утекай",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Мумий Тролль - Утекай official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mumiy_troll_medveditsa",
+      "artist": "Мумий Тролль",
+      "title": "Медведица",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Мумий Тролль - Медведица official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "agata_kristi_kak_na_voyne",
+      "artist": "Агата Кристи",
+      "title": "Как на войне",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Агата Кристи - Как на войне official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "agata_kristi_skazochnaya_tayga",
+      "artist": "Агата Кристи",
+      "title": "Сказочная тайга",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Агата Кристи - Сказочная тайга official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "agata_kristi_kover_vertolet",
+      "artist": "Агата Кристи",
+      "title": "Ковёр-вертолёт",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Агата Кристи - Ковёр-вертолёт official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "leningrad_eksponat",
+      "artist": "Ленинград",
+      "title": "Экспонат",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "explicit_mild"
+      ],
+      "search_query": "Ленинград - Экспонат official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "leningrad_voyazh",
+      "artist": "Ленинград",
+      "title": "Вояж",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive",
+        "explicit_mild"
+      ],
+      "search_query": "Ленинград - Вояж official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "leningrad_www",
+      "artist": "Ленинград",
+      "title": "WWW",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Ленинград - WWW official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "leningrad_ryba_moey_mechty",
+      "artist": "Ленинград",
+      "title": "Рыба моей мечты",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "drive"
+      ],
+      "search_query": "Ленинград - Рыба моей мечты official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyapis_trubetskoy_voiny_sveta",
+      "artist": "Ляпис Трубецкой",
+      "title": "Воины света",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "drive"
+      ],
+      "search_query": "Ляпис Трубецкой - Воины света official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyapis_trubetskoy_kapital",
+      "artist": "Ляпис Трубецкой",
+      "title": "Капитал",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "drive"
+      ],
+      "search_query": "Ляпис Трубецкой - Капитал official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyapis_trubetskoy_au",
+      "artist": "Ляпис Трубецкой",
+      "title": "Ау",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Ляпис Трубецкой - Ау official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyapis_trubetskoy_ty_kinula",
+      "artist": "Ляпис Трубецкой",
+      "title": "Ты кинула",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke",
+        "90s"
+      ],
+      "search_query": "Ляпис Трубецкой - Ты кинула official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyapis_trubetskoy_v_plate_belom",
+      "artist": "Ляпис Трубецкой",
+      "title": "В платье белом",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Ляпис Трубецкой - В платье белом official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyapis_trubetskoy_yabloni",
+      "artist": "Ляпис Трубецкой",
+      "title": "Яблони",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Ляпис Трубецкой - Яблони official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyapis_trubetskoy_evpatoriya",
+      "artist": "Ляпис Трубецкой",
+      "title": "Евпатория",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "karaoke"
+      ],
+      "search_query": "Ляпис Трубецкой - Евпатория official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyapis_trubetskoy_ogonki",
+      "artist": "Ляпис Трубецкой",
+      "title": "Огоньки",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "party"
+      ],
+      "search_query": "Ляпис Трубецкой - Огоньки official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kino_gruppa_krovi",
+      "artist": "Кино",
+      "title": "Группа крови",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Кино - Группа крови official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kino_zvezda_po_imeni_solntse",
+      "artist": "Кино",
+      "title": "Звезда по имени Солнце",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Кино - Звезда по имени Солнце official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kino_pachka_sigaret",
+      "artist": "Кино",
+      "title": "Пачка сигарет",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Кино - Пачка сигарет official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "smyslovye_gallyutsinatsii_vechno_molodoy",
+      "artist": "Смысловые галлюцинации",
+      "title": "Вечно молодой",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Смысловые галлюцинации - Вечно молодой official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ddt_chto_takoe_osen",
+      "artist": "ДДТ",
+      "title": "Что такое осень",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "ДДТ - Что такое осень official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nautilus_pompilius_skovannye_odnoy_tsepyu",
+      "artist": "Наутилус Помпилиус",
+      "title": "Скованные одной цепью",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "classic"
+      ],
+      "search_query": "Наутилус Помпилиус - Скованные одной цепью official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nautilus_pompilius_progulki_po_vode",
+      "artist": "Наутилус Помпилиус",
+      "title": "Прогулки по воде",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Наутилус Помпилиус - Прогулки по воде official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nochnye_snaypery_31_vesna",
+      "artist": "Ночные Снайперы",
+      "title": "31 весна",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Ночные Снайперы - 31 весна official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "sektor_gaza_tuman",
+      "artist": "Сектор Газа",
+      "title": "Туман",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Сектор Газа - Туман official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "sektor_gaza_lirika",
+      "artist": "Сектор Газа",
+      "title": "Лирика",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Сектор Газа - Лирика official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "chizh_co_o_lyubvi",
+      "artist": "Чиж & Co",
+      "title": "О любви",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Чиж & Co - О любви official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kipelov_ya_svoboden",
+      "artist": "Кипелов",
+      "title": "Я свободен",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Кипелов - Я свободен official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zemfira_progulka",
+      "artist": "Земфира",
+      "title": "Прогулка",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive",
+        "karaoke"
+      ],
+      "search_query": "Земфира - Прогулка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zemfira_romashki",
+      "artist": "Земфира",
+      "title": "Ромашки",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Земфира - Ромашки official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "vopl_v_doplyasova_vesna",
+      "artist": "Воплі Відоплясова",
+      "title": "Весна",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive",
+        "karaoke"
+      ],
+      "search_query": "Воплі Відоплясова - Весна official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "vopl_v_doplyasova_tants",
+      "artist": "Воплі Відоплясова",
+      "title": "Танці",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Воплі Відоплясова - Танці official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "5_nizza_soldat",
+      "artist": "5'nizza",
+      "title": "Солдат",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "bg"
+      ],
+      "search_query": "5'nizza - Солдат official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "5_nizza_vesna",
+      "artist": "5'nizza",
+      "title": "Весна",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "bg"
+      ],
+      "search_query": "5'nizza - Весна official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "5_nizza_ty_kidal",
+      "artist": "5'nizza",
+      "title": "Ты кидал",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "groove"
+      ],
+      "search_query": "5'nizza - Ты кидал official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bumboks_vahteram",
+      "artist": "Бумбокс",
+      "title": "Вахтёрам",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Бумбокс - Вахтёрам official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bumboks_ta4to",
+      "artist": "Бумбокс",
+      "title": "Та4то",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "groove",
+        "hit"
+      ],
+      "search_query": "Бумбокс - Та4то official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nayk_borzov_loshadka",
+      "artist": "Найк Борзов",
+      "title": "Лошадка",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "fun"
+      ],
+      "search_query": "Найк Борзов - Лошадка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nayk_borzov_verhom_na_zvezde",
+      "artist": "Найк Борзов",
+      "title": "Верхом на звезде",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Найк Борзов - Верхом на звезде official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nogu_svelo_haru_mamburu",
+      "artist": "Ногу Свело!",
+      "title": "Хару Мамбуру",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "90s"
+      ],
+      "search_query": "Ногу Свело! - Хару Мамбуру official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "leprikonsy_hali_gali_paratruper",
+      "artist": "Леприконсы",
+      "title": "Хали-гали, паратрупер",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke",
+        "party"
+      ],
+      "search_query": "Леприконсы - Хали-гали, паратрупер official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "noize_mc_vydyhay",
+      "artist": "Noize MC",
+      "title": "Выдыхай",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Noize MC - Выдыхай official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "noize_mc_iz_okna",
+      "artist": "Noize MC",
+      "title": "Из окна",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "fun"
+      ],
+      "search_query": "Noize MC - Из окна official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "oxxxymiron_gorod_pod_podoshvoy",
+      "artist": "Oxxxymiron",
+      "title": "Город под подошвой",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive",
+        "rap"
+      ],
+      "search_query": "Oxxxymiron - Город под подошвой official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "oxxxymiron_gde_nas_net",
+      "artist": "Oxxxymiron",
+      "title": "Где нас нет",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "rap",
+        "karaoke"
+      ],
+      "search_query": "Oxxxymiron - Где нас нет official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kasta_vokrug_shum",
+      "artist": "Каста",
+      "title": "Вокруг шум",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "rap",
+        "party"
+      ],
+      "search_query": "Каста - Вокруг шум official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "blur_song_2",
+      "artist": "Blur",
+      "title": "Song 2",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "drive",
+        "short"
+      ],
+      "search_query": "Blur - Song 2 official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "system_of_a_down_chop_suey",
+      "artist": "System of a Down",
+      "title": "Chop Suey!",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive",
+        "metal"
+      ],
+      "search_query": "System of a Down - Chop Suey! official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "system_of_a_down_toxicity",
+      "artist": "System of a Down",
+      "title": "Toxicity",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "metal"
+      ],
+      "search_query": "System of a Down - Toxicity official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "system_of_a_down_aerials",
+      "artist": "System of a Down",
+      "title": "Aerials",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "metal"
+      ],
+      "search_query": "System of a Down - Aerials official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "linkin_park_numb",
+      "artist": "Linkin Park",
+      "title": "Numb",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "2007"
+      ],
+      "search_query": "Linkin Park - Numb official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "linkin_park_in_the_end",
+      "artist": "Linkin Park",
+      "title": "In the End",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke",
+        "2007"
+      ],
+      "search_query": "Linkin Park - In the End official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "linkin_park_faint",
+      "artist": "Linkin Park",
+      "title": "Faint",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "2007"
+      ],
+      "search_query": "Linkin Park - Faint official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "limp_bizkit_rollin_air_raid_vehicle",
+      "artist": "Limp Bizkit",
+      "title": "Rollin' (Air Raid Vehicle)",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "2007"
+      ],
+      "search_query": "Limp Bizkit - Rollin' (Air Raid Vehicle) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "limp_bizkit_take_a_look_around",
+      "artist": "Limp Bizkit",
+      "title": "Take a Look Around",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "2007"
+      ],
+      "search_query": "Limp Bizkit - Take a Look Around official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_offspring_pretty_fly_for_a_white_guy",
+      "artist": "The Offspring",
+      "title": "Pretty Fly (For a White Guy)",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "fun",
+        "drive"
+      ],
+      "search_query": "The Offspring - Pretty Fly (For a White Guy) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_offspring_the_kids_aren_t_alright",
+      "artist": "The Offspring",
+      "title": "The Kids Aren't Alright",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive"
+      ],
+      "search_query": "The Offspring - The Kids Aren't Alright official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_offspring_why_don_t_you_get_a_job",
+      "artist": "The Offspring",
+      "title": "Why Don't You Get a Job?",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "drive"
+      ],
+      "search_query": "The Offspring - Why Don't You Get a Job? official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "papa_roach_last_resort",
+      "artist": "Papa Roach",
+      "title": "Last Resort",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "2007"
+      ],
+      "search_query": "Papa Roach - Last Resort official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "evanescence_bring_me_to_life",
+      "artist": "Evanescence",
+      "title": "Bring Me to Life",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "2007",
+        "karaoke"
+      ],
+      "search_query": "Evanescence - Bring Me to Life official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "rammstein_du_hast",
+      "artist": "Rammstein",
+      "title": "Du Hast",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Rammstein - Du Hast official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "rammstein_sonne",
+      "artist": "Rammstein",
+      "title": "Sonne",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Rammstein - Sonne official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "rammstein_ich_will",
+      "artist": "Rammstein",
+      "title": "Ich Will",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive"
+      ],
+      "search_query": "Rammstein - Ich Will official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "nirvana_smells_like_teen_spirit",
+      "artist": "Nirvana",
+      "title": "Smells Like Teen Spirit",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "classic",
+        "drive"
+      ],
+      "search_query": "Nirvana - Smells Like Teen Spirit official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "queen_don_t_stop_me_now",
+      "artist": "Queen",
+      "title": "Don't Stop Me Now",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "happy"
+      ],
+      "search_query": "Queen - Don't Stop Me Now official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "queen_we_will_rock_you",
+      "artist": "Queen",
+      "title": "We Will Rock You",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "short"
+      ],
+      "search_query": "Queen - We Will Rock You official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "queen_another_one_bites_the_dust",
+      "artist": "Queen",
+      "title": "Another One Bites the Dust",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "groove"
+      ],
+      "search_query": "Queen - Another One Bites the Dust official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bon_jovi_it_s_my_life",
+      "artist": "Bon Jovi",
+      "title": "It's My Life",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "drive"
+      ],
+      "search_query": "Bon Jovi - It's My Life official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ac_dc_highway_to_hell",
+      "artist": "AC/DC",
+      "title": "Highway to Hell",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "drive"
+      ],
+      "search_query": "AC/DC - Highway to Hell official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ac_dc_thunderstruck",
+      "artist": "AC/DC",
+      "title": "Thunderstruck",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "drive"
+      ],
+      "search_query": "AC/DC - Thunderstruck official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kiss_i_was_made_for_lovin_you",
+      "artist": "KISS",
+      "title": "I Was Made for Lovin' You",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "disco_rock"
+      ],
+      "search_query": "KISS - I Was Made for Lovin' You official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "europe_the_final_countdown",
+      "artist": "Europe",
+      "title": "The Final Countdown",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "hit"
+      ],
+      "search_query": "Europe - The Final Countdown official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "survivor_eye_of_the_tiger",
+      "artist": "Survivor",
+      "title": "Eye of the Tiger",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "80s",
+        "drive"
+      ],
+      "search_query": "Survivor - Eye of the Tiger official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bloodhound_gang_the_bad_touch",
+      "artist": "Bloodhound Gang",
+      "title": "The Bad Touch",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "00s"
+      ],
+      "search_query": "Bloodhound Gang - The Bad Touch official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gorillaz_feel_good_inc",
+      "artist": "Gorillaz",
+      "title": "Feel Good Inc.",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "groove"
+      ],
+      "search_query": "Gorillaz - Feel Good Inc. official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gorillaz_clint_eastwood",
+      "artist": "Gorillaz",
+      "title": "Clint Eastwood",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "groove"
+      ],
+      "search_query": "Gorillaz - Clint Eastwood official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "franz_ferdinand_take_me_out",
+      "artist": "Franz Ferdinand",
+      "title": "Take Me Out",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "indie",
+        "drive"
+      ],
+      "search_query": "Franz Ferdinand - Take Me Out official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_white_stripes_seven_nation_army",
+      "artist": "The White Stripes",
+      "title": "Seven Nation Army",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "The White Stripes - Seven Nation Army official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "red_hot_chili_peppers_can_t_stop",
+      "artist": "Red Hot Chili Peppers",
+      "title": "Can't Stop",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Red Hot Chili Peppers - Can't Stop official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "red_hot_chili_peppers_californication",
+      "artist": "Red Hot Chili Peppers",
+      "title": "Californication",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Red Hot Chili Peppers - Californication official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "green_day_american_idiot",
+      "artist": "Green Day",
+      "title": "American Idiot",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "punk",
+        "drive"
+      ],
+      "search_query": "Green Day - American Idiot official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "blink_182_all_the_small_things",
+      "artist": "Blink-182",
+      "title": "All the Small Things",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "punk",
+        "fun"
+      ],
+      "search_query": "Blink-182 - All the Small Things official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_killers_mr_brightside",
+      "artist": "The Killers",
+      "title": "Mr. Brightside",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "indie",
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "The Killers - Mr. Brightside official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "muse_supermassive_black_hole",
+      "artist": "Muse",
+      "title": "Supermassive Black Hole",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rock",
+        "groove"
+      ],
+      "search_query": "Muse - Supermassive Black Hole official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_cranberries_zombie",
+      "artist": "The Cranberries",
+      "title": "Zombie",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "karaoke"
+      ],
+      "search_query": "The Cranberries - Zombie official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "guano_apes_open_your_eyes",
+      "artist": "Guano Apes",
+      "title": "Open Your Eyes",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "drive",
+        "2007"
+      ],
+      "search_query": "Guano Apes - Open Your Eyes official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "metallica_enter_sandman",
+      "artist": "Metallica",
+      "title": "Enter Sandman",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "drive"
+      ],
+      "search_query": "Metallica - Enter Sandman official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "guns_n_roses_sweet_child_o_mine",
+      "artist": "Guns N' Roses",
+      "title": "Sweet Child O' Mine",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "rock"
+      ],
+      "search_query": "Guns N' Roses - Sweet Child O' Mine official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bloodhound_gang_fire_water_burn",
+      "artist": "Bloodhound Gang",
+      "title": "Fire Water Burn",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "fun",
+        "drive"
+      ],
+      "search_query": "Bloodhound Gang - Fire Water Burn official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bloodhound_gang_foxtrot_uniform_charlie_kilo",
+      "artist": "Bloodhound Gang",
+      "title": "Foxtrot Uniform Charlie Kilo",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "drive"
+      ],
+      "search_query": "Bloodhound Gang - Foxtrot Uniform Charlie Kilo official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gorillaz_dare",
+      "artist": "Gorillaz",
+      "title": "DARE",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "groove",
+        "electronic"
+      ],
+      "search_query": "Gorillaz - DARE official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gorillaz_19_2000_soulchild_remix",
+      "artist": "Gorillaz",
+      "title": "19-2000 (Soulchild Remix)",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "groove"
+      ],
+      "search_query": "Gorillaz - 19-2000 (Soulchild Remix) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "arctic_monkeys_do_i_wanna_know",
+      "artist": "Arctic Monkeys",
+      "title": "Do I Wanna Know?",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "indie"
+      ],
+      "search_query": "Arctic Monkeys - Do I Wanna Know? official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kasabian_fire",
+      "artist": "Kasabian",
+      "title": "Fire",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Kasabian - Fire official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "no_doubt_it_s_my_life",
+      "artist": "No Doubt",
+      "title": "It's My Life",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "poprock"
+      ],
+      "search_query": "No Doubt - It's My Life official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "no_doubt_don_t_speak",
+      "artist": "No Doubt",
+      "title": "Don't Speak",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "No Doubt - Don't Speak official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "pendulum_propane_nightmares",
+      "artist": "Pendulum",
+      "title": "Propane Nightmares",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "dnb",
+        "drive"
+      ],
+      "search_query": "Pendulum - Propane Nightmares official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_prodigy_breathe",
+      "artist": "The Prodigy",
+      "title": "Breathe",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "rave",
+        "drive"
+      ],
+      "search_query": "The Prodigy - Breathe official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_prodigy_firestarter",
+      "artist": "The Prodigy",
+      "title": "Firestarter",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rave",
+        "drive"
+      ],
+      "search_query": "The Prodigy - Firestarter official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_prodigy_omen",
+      "artist": "The Prodigy",
+      "title": "Omen",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rave",
+        "drive"
+      ],
+      "search_query": "The Prodigy - Omen official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_prodigy_voodoo_people_pendulum_remix",
+      "artist": "The Prodigy",
+      "title": "Voodoo People (Pendulum Remix)",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rave",
+        "drive"
+      ],
+      "search_query": "The Prodigy - Voodoo People (Pendulum Remix) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_prodigy_out_of_space",
+      "artist": "The Prodigy",
+      "title": "Out of Space",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rave",
+        "classic"
+      ],
+      "search_query": "The Prodigy - Out of Space official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "scooter_how_much_is_the_fish",
+      "artist": "Scooter",
+      "title": "How Much Is The Fish?",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "rave",
+        "oleynik"
+      ],
+      "search_query": "Scooter - How Much Is The Fish? official audio",
+      "karaoke": false,
+      "easter_egg": "oleynik"
+    },
+    {
+      "id": "scooter_fire",
+      "artist": "Scooter",
+      "title": "Fire",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rave",
+        "oleynik"
+      ],
+      "search_query": "Scooter - Fire official audio",
+      "karaoke": false,
+      "easter_egg": "oleynik"
+    },
+    {
+      "id": "scooter_maria_i_like_it_loud",
+      "artist": "Scooter",
+      "title": "Maria (I Like It Loud)",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rave",
+        "oleynik"
+      ],
+      "search_query": "Scooter - Maria (I Like It Loud) official audio",
+      "karaoke": false,
+      "easter_egg": "oleynik"
+    },
+    {
+      "id": "fatboy_slim_right_here_right_now",
+      "artist": "Fatboy Slim",
+      "title": "Right Here, Right Now",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "electronic"
+      ],
+      "search_query": "Fatboy Slim - Right Here, Right Now official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "fatboy_slim_the_rockafeller_skank",
+      "artist": "Fatboy Slim",
+      "title": "The Rockafeller Skank",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "electronic"
+      ],
+      "search_query": "Fatboy Slim - The Rockafeller Skank official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "fatboy_slim_praise_you",
+      "artist": "Fatboy Slim",
+      "title": "Praise You",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "happy",
+        "electronic"
+      ],
+      "search_query": "Fatboy Slim - Praise You official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_chemical_brothers_galvanize",
+      "artist": "The Chemical Brothers",
+      "title": "Galvanize",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "groove",
+        "electronic"
+      ],
+      "search_query": "The Chemical Brothers - Galvanize official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_chemical_brothers_hey_boy_hey_girl",
+      "artist": "The Chemical Brothers",
+      "title": "Hey Boy Hey Girl",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rave",
+        "electronic"
+      ],
+      "search_query": "The Chemical Brothers - Hey Boy Hey Girl official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "benny_benassi_satisfaction",
+      "artist": "Benny Benassi",
+      "title": "Satisfaction",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "club"
+      ],
+      "search_query": "Benny Benassi - Satisfaction official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "faithless_insomnia",
+      "artist": "Faithless",
+      "title": "Insomnia",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "club"
+      ],
+      "search_query": "Faithless - Insomnia official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "pendulum_witchcraft",
+      "artist": "Pendulum",
+      "title": "Witchcraft",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "dnb",
+        "drive"
+      ],
+      "search_query": "Pendulum - Witchcraft official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "pendulum_tarantula",
+      "artist": "Pendulum",
+      "title": "Tarantula",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "dnb",
+        "drive"
+      ],
+      "search_query": "Pendulum - Tarantula official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "daft_punk_one_more_time",
+      "artist": "Daft Punk",
+      "title": "One More Time",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "classic",
+        "party"
+      ],
+      "search_query": "Daft Punk - One More Time official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "daft_punk_get_lucky",
+      "artist": "Daft Punk",
+      "title": "Get Lucky",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "groove"
+      ],
+      "search_query": "Daft Punk - Get Lucky official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "daft_punk_around_the_world",
+      "artist": "Daft Punk",
+      "title": "Around the World",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "classic",
+        "electronic"
+      ],
+      "search_query": "Daft Punk - Around the World official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "modjo_lady_hear_me_tonight",
+      "artist": "Modjo",
+      "title": "Lady (Hear Me Tonight)",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "house"
+      ],
+      "search_query": "Modjo - Lady (Hear Me Tonight) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "eric_prydz_call_on_me",
+      "artist": "Eric Prydz",
+      "title": "Call on Me",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "00s",
+        "house"
+      ],
+      "search_query": "Eric Prydz - Call on Me official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bob_sinclar_world_hold_on",
+      "artist": "Bob Sinclar",
+      "title": "World, Hold On",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "house"
+      ],
+      "search_query": "Bob Sinclar - World, Hold On official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "david_guetta_feat_sia_titanium",
+      "artist": "David Guetta feat. Sia",
+      "title": "Titanium",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "club",
+        "karaoke"
+      ],
+      "search_query": "David Guetta feat. Sia - Titanium official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "david_guetta_feat_kid_cudi_memories",
+      "artist": "David Guetta feat. Kid Cudi",
+      "title": "Memories",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "club"
+      ],
+      "search_query": "David Guetta feat. Kid Cudi - Memories official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "avicii_levels",
+      "artist": "Avicii",
+      "title": "Levels",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "club"
+      ],
+      "search_query": "Avicii - Levels official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "avicii_wake_me_up",
+      "artist": "Avicii",
+      "title": "Wake Me Up",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Avicii - Wake Me Up official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "swedish_house_mafia_don_t_you_worry_child",
+      "artist": "Swedish House Mafia",
+      "title": "Don't You Worry Child",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "club",
+        "karaoke"
+      ],
+      "search_query": "Swedish House Mafia - Don't You Worry Child official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "calvin_harris_summer",
+      "artist": "Calvin Harris",
+      "title": "Summer",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "club",
+        "happy"
+      ],
+      "search_query": "Calvin Harris - Summer official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "calvin_harris_dua_lipa_one_kiss",
+      "artist": "Calvin Harris & Dua Lipa",
+      "title": "One Kiss",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "club",
+        "modern"
+      ],
+      "search_query": "Calvin Harris & Dua Lipa - One Kiss official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "lmfao_party_rock_anthem",
+      "artist": "LMFAO",
+      "title": "Party Rock Anthem",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "party"
+      ],
+      "search_query": "LMFAO - Party Rock Anthem official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "lmfao_sexy_and_i_know_it",
+      "artist": "LMFAO",
+      "title": "Sexy and I Know It",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "2012",
+        "fun"
+      ],
+      "search_query": "LMFAO - Sexy and I Know It official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "pitbull_feat_ne_yo_give_me_everything",
+      "artist": "Pitbull feat. Ne-Yo",
+      "title": "Give Me Everything",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "club"
+      ],
+      "search_query": "Pitbull feat. Ne-Yo - Give Me Everything official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "pitbull_feat_kesha_timber",
+      "artist": "Pitbull feat. Kesha",
+      "title": "Timber",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "party"
+      ],
+      "search_query": "Pitbull feat. Kesha - Timber official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "flo_rida_low",
+      "artist": "Flo Rida",
+      "title": "Low",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "club"
+      ],
+      "search_query": "Flo Rida - Low official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "black_eyed_peas_i_gotta_feeling",
+      "artist": "Black Eyed Peas",
+      "title": "I Gotta Feeling",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "party",
+        "hit"
+      ],
+      "search_query": "Black Eyed Peas - I Gotta Feeling official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "black_eyed_peas_pump_it",
+      "artist": "Black Eyed Peas",
+      "title": "Pump It",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "party",
+        "drive"
+      ],
+      "search_query": "Black Eyed Peas - Pump It official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bomfunk_mc_s_freestyler",
+      "artist": "Bomfunk MC's",
+      "title": "Freestyler",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "hit"
+      ],
+      "search_query": "Bomfunk MC's - Freestyler official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "rihanna_feat_calvin_harris_we_found_love",
+      "artist": "Rihanna feat. Calvin Harris",
+      "title": "We Found Love",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "2012",
+        "club"
+      ],
+      "search_query": "Rihanna feat. Calvin Harris - We Found Love official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "lady_gaga_poker_face",
+      "artist": "Lady Gaga",
+      "title": "Poker Face",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "pop"
+      ],
+      "search_query": "Lady Gaga - Poker Face official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "lady_gaga_bad_romance",
+      "artist": "Lady Gaga",
+      "title": "Bad Romance",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "hit"
+      ],
+      "search_query": "Lady Gaga - Bad Romance official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "mark_ronson_feat_bruno_mars_uptown_funk",
+      "artist": "Mark Ronson feat. Bruno Mars",
+      "title": "Uptown Funk",
+      "block": "electronic",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "party"
+      ],
+      "search_query": "Mark Ronson feat. Bruno Mars - Uptown Funk official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "leonid_agutin_i_vladimir_presnyakov_aeroporty",
+      "artist": "Леонид Агутин и Владимир Пресняков",
+      "title": "Аэропорты",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Леонид Агутин и Владимир Пресняков - Аэропорты official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zhuki_batareyka",
+      "artist": "Жуки",
+      "title": "Батарейка",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Жуки - Батарейка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zhuki_tankist",
+      "artist": "Жуки",
+      "title": "Танкист",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "karaoke"
+      ],
+      "search_query": "Жуки - Танкист official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "maksim_znaesh_li_ty",
+      "artist": "МакSим",
+      "title": "Знаешь ли ты",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "МакSим - Знаешь ли ты official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "maksim_trudnyy_vozrast",
+      "artist": "МакSим",
+      "title": "Трудный возраст",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "karaoke"
+      ],
+      "search_query": "МакSим - Трудный возраст official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zveri_rayony_kvartaly",
+      "artist": "Звери",
+      "title": "Районы-кварталы",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "drive"
+      ],
+      "search_query": "Звери - Районы-кварталы official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zveri_do_skoroy_vstrechi",
+      "artist": "Звери",
+      "title": "До скорой встречи",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Звери - До скорой встречи official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zveri_prosto_takaya_silnaya_lyubov",
+      "artist": "Звери",
+      "title": "Просто такая сильная любовь",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Звери - Просто такая сильная любовь official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "valeriy_meladze_salyut_vera",
+      "artist": "Валерий Меладзе",
+      "title": "Салют, Вера!",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Валерий Меладзе - Салют, Вера! official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "valeriy_meladze_krasivo",
+      "artist": "Валерий Меладзе",
+      "title": "Красиво",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Валерий Меладзе - Красиво official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "valeriy_meladze_tekila_lyubov",
+      "artist": "Валерий Меладзе",
+      "title": "Текила-любовь",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Валерий Меладзе - Текила-любовь official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "valeriy_meladze_sera",
+      "artist": "Валерий Меладзе",
+      "title": "Сэра",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Валерий Меладзе - Сэра official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "tantsy_minus_gorod",
+      "artist": "Танцы Минус",
+      "title": "Город",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Танцы Минус - Город official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "tantsy_minus_polovinka",
+      "artist": "Танцы Минус",
+      "title": "Половинка",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Танцы Минус - Половинка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "chayf_argentina_yamayka_5_0",
+      "artist": "Чайф",
+      "title": "Аргентина-Ямайка 5:0",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Чайф - Аргентина-Ямайка 5:0 official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "chayf_oranzhevoe_nastroenie",
+      "artist": "Чайф",
+      "title": "Оранжевое настроение",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "Чайф - Оранжевое настроение official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "via_gra_i_valeriy_meladze_prityazhenya_bolshe_net",
+      "artist": "ВИА Гра и Валерий Меладзе",
+      "title": "Притяженья больше нет",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke"
+      ],
+      "search_query": "ВИА Гра и Валерий Меладзе - Притяженья больше нет official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "via_gra_brillianty",
+      "artist": "ВИА Гра",
+      "title": "Бриллианты",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "pop"
+      ],
+      "search_query": "ВИА Гра - Бриллианты official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "shura_ty_ne_ver_slezam",
+      "artist": "Шура",
+      "title": "Ты не верь слезам",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "karaoke"
+      ],
+      "search_query": "Шура - Ты не верь слезам official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "shura_otshumeli_letnie_dozhdi",
+      "artist": "Шура",
+      "title": "Отшумели летние дожди",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "karaoke"
+      ],
+      "search_query": "Шура - Отшумели летние дожди official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bratya_grim_resnitsy",
+      "artist": "Братья Грим",
+      "title": "Ресницы",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "karaoke"
+      ],
+      "search_query": "Братья Грим - Ресницы official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "uma2rman_praskovya",
+      "artist": "Uma2rman",
+      "title": "Прасковья",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "karaoke"
+      ],
+      "search_query": "Uma2rman - Прасковья official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nyusha_voyu_na_lunu",
+      "artist": "Нюша",
+      "title": "Вою на луну",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "karaoke"
+      ],
+      "search_query": "Нюша - Вою на луну official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "elka_provans",
+      "artist": "Ёлка",
+      "title": "Прованс",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "karaoke"
+      ],
+      "search_query": "Ёлка - Прованс official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "iowa_ulybaysya",
+      "artist": "IOWA",
+      "title": "Улыбайся",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "happy"
+      ],
+      "search_query": "IOWA - Улыбайся official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "iowa_marshrutka",
+      "artist": "IOWA",
+      "title": "Маршрутка",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "10s",
+        "karaoke"
+      ],
+      "search_query": "IOWA - Маршрутка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "band_eros_kolambiya_pikcherz_ne_predstavlyaet",
+      "artist": "Банд'Эрос",
+      "title": "Коламбия Пикчерз не представляет",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "fun"
+      ],
+      "search_query": "Банд'Эрос - Коламбия Пикчерз не представляет official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "igor_nikolaev_vypem_za_lyubov",
+      "artist": "Игорь Николаев",
+      "title": "Выпьем за любовь",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "feast",
+        "karaoke"
+      ],
+      "search_query": "Игорь Николаев - Выпьем за любовь official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "polina_gagarina_spektakl_okonchen",
+      "artist": "Полина Гагарина",
+      "title": "Спектакль окончен",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "10s",
+        "karaoke"
+      ],
+      "search_query": "Полина Гагарина - Спектакль окончен official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "dima_bilan_nevozmozhnoe_vozmozhno",
+      "artist": "Дима Билан",
+      "title": "Невозможное возможно",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "karaoke"
+      ],
+      "search_query": "Дима Билан - Невозможное возможно official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "backstreet_boys_everybody_backstreet_s_back",
+      "artist": "Backstreet Boys",
+      "title": "Everybody (Backstreet's Back)",
+      "block": "singalong",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "90s",
+        "hit"
+      ],
+      "search_query": "Backstreet Boys - Everybody (Backstreet's Back) official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "backstreet_boys_i_want_it_that_way",
+      "artist": "Backstreet Boys",
+      "title": "I Want It That Way",
+      "block": "singalong",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "90s",
+        "karaoke"
+      ],
+      "search_query": "Backstreet Boys - I Want It That Way official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "robbie_williams_party_like_a_russian",
+      "artist": "Robbie Williams",
+      "title": "Party Like a Russian",
+      "block": "singalong",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "fun",
+        "hit"
+      ],
+      "search_query": "Robbie Williams - Party Like a Russian official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "robbie_williams_feel",
+      "artist": "Robbie Williams",
+      "title": "Feel",
+      "block": "singalong",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "00s",
+        "karaoke"
+      ],
+      "search_query": "Robbie Williams - Feel official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "bon_jovi_livin_on_a_prayer",
+      "artist": "Bon Jovi",
+      "title": "Livin' on a Prayer",
+      "block": "singalong",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "80s",
+        "karaoke"
+      ],
+      "search_query": "Bon Jovi - Livin' on a Prayer official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "oasis_wonderwall",
+      "artist": "Oasis",
+      "title": "Wonderwall",
+      "block": "singalong",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "90s",
+        "karaoke"
+      ],
+      "search_query": "Oasis - Wonderwall official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "outkast_hey_ya",
+      "artist": "Outkast",
+      "title": "Hey Ya!",
+      "block": "singalong",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "00s",
+        "party"
+      ],
+      "search_query": "Outkast - Hey Ya! official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zivert_life",
+      "artist": "Zivert",
+      "title": "Life",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "pop",
+        "youth"
+      ],
+      "search_query": "Zivert - Life official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "zivert_beverly_hills",
+      "artist": "Zivert",
+      "title": "Beverly Hills",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "pop",
+        "youth"
+      ],
+      "search_query": "Zivert - Beverly Hills official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "zivert_yatl",
+      "artist": "Zivert",
+      "title": "ЯТЛ",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "pop",
+        "youth"
+      ],
+      "search_query": "Zivert - ЯТЛ official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "cream_soda_nikakih_bolshe_vecherinok",
+      "artist": "Cream Soda",
+      "title": "Никаких больше вечеринок",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "party",
+        "youth"
+      ],
+      "search_query": "Cream Soda - Никаких больше вечеринок official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "cream_soda_plachu_na_tehno",
+      "artist": "Cream Soda",
+      "title": "Плачу на техно",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "electronic",
+        "youth"
+      ],
+      "search_query": "Cream Soda - Плачу на техно official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "monetochka_kazhdyy_raz",
+      "artist": "Монеточка",
+      "title": "Каждый раз",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "indie",
+        "youth",
+        "karaoke"
+      ],
+      "search_query": "Монеточка - Каждый раз official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "monetochka_nimfomanka",
+      "artist": "Монеточка",
+      "title": "Нимфоманка",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "indie",
+        "youth"
+      ],
+      "search_query": "Монеточка - Нимфоманка official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "xolidayboy_moya_huliganka",
+      "artist": "Xolidayboy",
+      "title": "Моя хулиганка",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "rock_pop",
+        "youth"
+      ],
+      "search_query": "Xolidayboy - Моя хулиганка official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "xolidayboy_pozhary",
+      "artist": "Xolidayboy",
+      "title": "Пожары",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "rock_pop",
+        "youth"
+      ],
+      "search_query": "Xolidayboy - Пожары official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "tri_dnya_dozhdya_otpuskay",
+      "artist": "Три дня дождя",
+      "title": "Отпускай",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "rock",
+        "youth"
+      ],
+      "search_query": "Три дня дождя - Отпускай official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "anna_asti_tsaritsa",
+      "artist": "Anna Asti",
+      "title": "Царица",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "karaoke",
+        "pop"
+      ],
+      "search_query": "Anna Asti - Царица official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "anna_asti_po_baram",
+      "artist": "Anna Asti",
+      "title": "По барам",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "pop"
+      ],
+      "search_query": "Anna Asti - По барам official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "jony_kometa",
+      "artist": "JONY",
+      "title": "Комета",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "pop",
+        "youth"
+      ],
+      "search_query": "JONY - Комета official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gayazov_brother_malinovaya_lada",
+      "artist": "GAYAZOV$ BROTHER$",
+      "title": "Малиновая Лада",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "party",
+        "youth"
+      ],
+      "search_query": "GAYAZOV$ BROTHER$ - Малиновая Лада official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "gayazov_brother_uvezite_menya_na_dip_haus",
+      "artist": "GAYAZOV$ BROTHER$",
+      "title": "Увезите меня на Дип-хаус",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "party",
+        "youth"
+      ],
+      "search_query": "GAYAZOV$ BROTHER$ - Увезите меня на Дип-хаус official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "dora_doradura",
+      "artist": "Дора",
+      "title": "Дорадура",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "youth",
+        "fun"
+      ],
+      "search_query": "Дора - Дорадура official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "niletto_lyubimka",
+      "artist": "NILETTO",
+      "title": "Любимка",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "youth"
+      ],
+      "search_query": "NILETTO - Любимка official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "dabro_yunost",
+      "artist": "Dabro",
+      "title": "Юность",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "youth"
+      ],
+      "search_query": "Dabro - Юность official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "maks_korzh_malinovyy_zakat",
+      "artist": "Макс Корж",
+      "title": "Малиновый закат",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "youth",
+        "karaoke"
+      ],
+      "search_query": "Макс Корж - Малиновый закат official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "maks_korzh_zhit_v_kayf",
+      "artist": "Макс Корж",
+      "title": "Жить в кайф",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "youth",
+        "party"
+      ],
+      "search_query": "Макс Корж - Жить в кайф official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "eldzhey_feduk_rozovoe_vino",
+      "artist": "Элджей & Feduk",
+      "title": "Розовое вино",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "youth"
+      ],
+      "search_query": "Элджей & Feduk - Розовое вино official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "habib_yagoda_malinka",
+      "artist": "Хабиб",
+      "title": "Ягода малинка",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "party",
+        "fun"
+      ],
+      "search_query": "Хабиб - Ягода малинка official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "tatyana_kurtukova_matushka",
+      "artist": "Татьяна Куртукова",
+      "title": "Матушка",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "viral",
+        "karaoke"
+      ],
+      "search_query": "Татьяна Куртукова - Матушка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zhenya_trofimov_i_komnata_kultury_poezda",
+      "artist": "Женя Трофимов и Комната культуры",
+      "title": "Поезда",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "karaoke",
+        "youth"
+      ],
+      "search_query": "Женя Трофимов и Комната культуры - Поезда official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nervy_kofe_moy_drug",
+      "artist": "Нервы",
+      "title": "Кофе мой друг",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "rock",
+        "youth"
+      ],
+      "search_query": "Нервы - Кофе мой друг official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "artik_asti_grustnyy_dens",
+      "artist": "Artik & Asti",
+      "title": "Грустный дэнс",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "pop"
+      ],
+      "search_query": "Artik & Asti - Грустный дэнс official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_weeknd_blinding_lights",
+      "artist": "The Weeknd",
+      "title": "Blinding Lights",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "synth",
+        "youth"
+      ],
+      "search_query": "The Weeknd - Blinding Lights official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_weeknd_save_your_tears",
+      "artist": "The Weeknd",
+      "title": "Save Your Tears",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "pop",
+        "youth"
+      ],
+      "search_query": "The Weeknd - Save Your Tears official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "dua_lipa_levitating",
+      "artist": "Dua Lipa",
+      "title": "Levitating",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "disco",
+        "youth"
+      ],
+      "search_query": "Dua Lipa - Levitating official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "dua_lipa_physical",
+      "artist": "Dua Lipa",
+      "title": "Physical",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "dance",
+        "youth"
+      ],
+      "search_query": "Dua Lipa - Physical official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "dua_lipa_don_t_start_now",
+      "artist": "Dua Lipa",
+      "title": "Don't Start Now",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "disco",
+        "youth"
+      ],
+      "search_query": "Dua Lipa - Don't Start Now official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "m_neskin_beggin",
+      "artist": "Måneskin",
+      "title": "Beggin'",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "rock",
+        "youth"
+      ],
+      "search_query": "Måneskin - Beggin' official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "m_neskin_i_wanna_be_your_slave",
+      "artist": "Måneskin",
+      "title": "I Wanna Be Your Slave",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "rock",
+        "youth"
+      ],
+      "search_query": "Måneskin - I Wanna Be Your Slave official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "billie_eilish_bad_guy",
+      "artist": "Billie Eilish",
+      "title": "bad guy",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "youth"
+      ],
+      "search_query": "Billie Eilish - bad guy official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "billie_eilish_birds_of_a_feather",
+      "artist": "Billie Eilish",
+      "title": "Birds of a Feather",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "youth"
+      ],
+      "search_query": "Billie Eilish - Birds of a Feather official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "harry_styles_as_it_was",
+      "artist": "Harry Styles",
+      "title": "As It Was",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "pop",
+        "youth"
+      ],
+      "search_query": "Harry Styles - As It Was official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "sabrina_carpenter_espresso",
+      "artist": "Sabrina Carpenter",
+      "title": "Espresso",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "pop",
+        "youth"
+      ],
+      "search_query": "Sabrina Carpenter - Espresso official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "charli_xcx_360",
+      "artist": "Charli XCX",
+      "title": "360",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "club",
+        "youth"
+      ],
+      "search_query": "Charli XCX - 360 official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ros_bruno_mars_apt",
+      "artist": "ROSÉ & Bruno Mars",
+      "title": "APT.",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "party",
+        "youth"
+      ],
+      "search_query": "ROSÉ & Bruno Mars - APT. official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "miley_cyrus_flowers",
+      "artist": "Miley Cyrus",
+      "title": "Flowers",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "pop"
+      ],
+      "search_query": "Miley Cyrus - Flowers official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "taylor_swift_shake_it_off",
+      "artist": "Taylor Swift",
+      "title": "Shake It Off",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "happy",
+        "party"
+      ],
+      "search_query": "Taylor Swift - Shake It Off official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "glass_animals_heat_waves",
+      "artist": "Glass Animals",
+      "title": "Heat Waves",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "indie",
+        "youth"
+      ],
+      "search_query": "Glass Animals - Heat Waves official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "imagine_dragons_believer",
+      "artist": "Imagine Dragons",
+      "title": "Believer",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "drive"
+      ],
+      "search_query": "Imagine Dragons - Believer official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "imagine_dragons_thunder",
+      "artist": "Imagine Dragons",
+      "title": "Thunder",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "pop"
+      ],
+      "search_query": "Imagine Dragons - Thunder official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "twenty_one_pilots_stressed_out",
+      "artist": "Twenty One Pilots",
+      "title": "Stressed Out",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "indie",
+        "youth"
+      ],
+      "search_query": "Twenty One Pilots - Stressed Out official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "stromae_alors_on_danse",
+      "artist": "Stromae",
+      "title": "Alors on danse",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "electronic"
+      ],
+      "search_query": "Stromae - Alors on danse official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "peggy_gou_it_goes_like_nanana",
+      "artist": "Peggy Gou",
+      "title": "(It Goes Like) Nanana",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "house",
+        "youth"
+      ],
+      "search_query": "Peggy Gou - (It Goes Like) Nanana official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "fred_again_delilah_pull_me_out_of_this",
+      "artist": "Fred again..",
+      "title": "Delilah (pull me out of this)",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "electronic",
+        "youth"
+      ],
+      "search_query": "Fred again.. - Delilah (pull me out of this) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "benson_boone_beautiful_things",
+      "artist": "Benson Boone",
+      "title": "Beautiful Things",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "youth"
+      ],
+      "search_query": "Benson Boone - Beautiful Things official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "jaxomy_x_agatino_romero_x_raffaella_carr_pedro",
+      "artist": "Jaxomy x Agatino Romero x Raffaella Carrà",
+      "title": "Pedro",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "viral",
+        "meme"
+      ],
+      "search_query": "Jaxomy x Agatino Romero x Raffaella Carrà - Pedro official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "the_immortals_techno_syndrome_mortal_kombat",
+      "artist": "The Immortals",
+      "title": "Techno Syndrome (Mortal Kombat)",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "rave"
+      ],
+      "search_query": "The Immortals - Techno Syndrome (Mortal Kombat) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "kalambur_derevnya_durakov_muzyka_iz_peredachi",
+      "artist": "Каламбур",
+      "title": "Деревня дураков (Музыка из передачи)",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "fun"
+      ],
+      "search_query": "Каламбур - Деревня дураков (Музыка из передачи) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "aleksey_shelygin_brigada_glavnaya_tema",
+      "artist": "Алексей Шелыгин",
+      "title": "Бригада (Главная тема)",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "nostalgia"
+      ],
+      "search_query": "Алексей Шелыгин - Бригада (Главная тема) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "crazy_frog_axel_f",
+      "artist": "Crazy Frog",
+      "title": "Axel F",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "00s"
+      ],
+      "search_query": "Crazy Frog - Axel F official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "psy_gangnam_style",
+      "artist": "PSY",
+      "title": "Gangnam Style",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "meme",
+        "party"
+      ],
+      "search_query": "PSY - Gangnam Style official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "rick_astley_never_gonna_give_you_up",
+      "artist": "Rick Astley",
+      "title": "Never Gonna Give You Up",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "80s"
+      ],
+      "search_query": "Rick Astley - Never Gonna Give You Up official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "darude_sandstorm",
+      "artist": "Darude",
+      "title": "Sandstorm",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "rave"
+      ],
+      "search_query": "Darude - Sandstorm official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bag_raiders_shooting_stars",
+      "artist": "Bag Raiders",
+      "title": "Shooting Stars",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "viral"
+      ],
+      "search_query": "Bag Raiders - Shooting Stars official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "vicetone_tony_igy_astronomia_coffin_dance",
+      "artist": "Vicetone & Tony Igy",
+      "title": "Astronomia (Coffin Dance)",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "viral"
+      ],
+      "search_query": "Vicetone & Tony Igy - Astronomia (Coffin Dance) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "sunstroke_project_run_away_epic_sax_guy",
+      "artist": "SunStroke Project",
+      "title": "Run Away (Epic Sax Guy)",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "fun"
+      ],
+      "search_query": "SunStroke Project - Run Away (Epic Sax Guy) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "baha_men_who_let_the_dogs_out",
+      "artist": "Baha Men",
+      "title": "Who Let the Dogs Out",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "fun"
+      ],
+      "search_query": "Baha Men - Who Let the Dogs Out official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "ylvis_the_fox_what_does_the_fox_say",
+      "artist": "Ylvis",
+      "title": "The Fox (What Does the Fox Say?)",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "fun"
+      ],
+      "search_query": "Ylvis - The Fox (What Does the Fox Say?) official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "little_big_skibidi",
+      "artist": "Little Big",
+      "title": "Skibidi",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "meme",
+        "party"
+      ],
+      "search_query": "Little Big - Skibidi official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "little_big_uno",
+      "artist": "Little Big",
+      "title": "Uno",
+      "block": "reels",
+      "lang": "en",
+      "default_mode": "popurri",
+      "tags": [
+        "party",
+        "fun"
+      ],
+      "search_query": "Little Big - Uno official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "katya_lel_moy_marmeladnyy",
+      "artist": "Катя Лель",
+      "title": "Мой мармеладный",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "viral",
+        "00s"
+      ],
+      "search_query": "Катя Лель - Мой мармеладный official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "andrey_mironov_ostrov_nevezeniya",
+      "artist": "Андрей Миронов",
+      "title": "Остров невезения",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "soviet",
+        "fun"
+      ],
+      "search_query": "Андрей Миронов - Остров невезения official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "valeriy_zolotuhin_razgovor_so_schastem_vdrug_kak_v_skazke",
+      "artist": "Валерий Золотухин",
+      "title": "Разговор со счастьем (Вдруг как в сказке)",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "soviet",
+        "karaoke",
+        "hit"
+      ],
+      "search_query": "Валерий Золотухин - Разговор со счастьем (Вдруг как в сказке) official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "yuriy_nikulin_pesnya_pro_zaytsev",
+      "artist": "Юрий Никулин",
+      "title": "Песня про зайцев",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "soviet",
+        "karaoke"
+      ],
+      "search_query": "Юрий Никулин - Песня про зайцев official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "oleg_anofriev_nichego_na_svete_luchshe_netu_bremenskie_muzykanty",
+      "artist": "Олег Анофриев",
+      "title": "Ничего на свете лучше нету (Бременские музыканты)",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "soviet",
+        "karaoke"
+      ],
+      "search_query": "Олег Анофриев - Ничего на свете лучше нету (Бременские музыканты) official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kuzya_univer_shnyaga_shnyazhnaya",
+      "artist": "Кузя (Универ)",
+      "title": "Шняга шняжная",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "reels",
+      "tags": [
+        "meme",
+        "fun"
+      ],
+      "search_query": "Кузя (Универ) - Шняга шняжная official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "smeshariki_ot_vinta",
+      "artist": "Смешарики",
+      "title": "От винта!",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "meme",
+        "drive"
+      ],
+      "search_query": "Смешарики - От винта! official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "rasa_pchelovod",
+      "artist": "RASA",
+      "title": "Пчеловод",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "popurri",
+      "tags": [
+        "viral",
+        "party"
+      ],
+      "search_query": "RASA - Пчеловод official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "klara_rumyanova_pesenka_mamontenka",
+      "artist": "Клара Румянова",
+      "title": "Песенка Мамонтёнка",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "afterparty",
+        "meme"
+      ],
+      "search_query": "Клара Румянова - Песенка Мамонтёнка official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "scorpions_still_loving_you",
+      "artist": "Scorpions",
+      "title": "Still Loving You",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "rock_ballad",
+        "classic"
+      ],
+      "search_query": "Scorpions - Still Loving You official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "scorpions_wind_of_change",
+      "artist": "Scorpions",
+      "title": "Wind of Change",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "rock_ballad",
+        "karaoke"
+      ],
+      "search_query": "Scorpions - Wind of Change official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "aerosmith_i_don_t_want_to_miss_a_thing",
+      "artist": "Aerosmith",
+      "title": "I Don't Want to Miss a Thing",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "rock_ballad",
+        "hit"
+      ],
+      "search_query": "Aerosmith - I Don't Want to Miss a Thing official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "metallica_nothing_else_matters",
+      "artist": "Metallica",
+      "title": "Nothing Else Matters",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "rock_ballad",
+        "classic"
+      ],
+      "search_query": "Metallica - Nothing Else Matters official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "savage_garden_truly_madly_deeply",
+      "artist": "Savage Garden",
+      "title": "Truly Madly Deeply",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "90s",
+        "romantic"
+      ],
+      "search_query": "Savage Garden - Truly Madly Deeply official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "chris_isaak_wicked_game",
+      "artist": "Chris Isaak",
+      "title": "Wicked Game",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "chill"
+      ],
+      "search_query": "Chris Isaak - Wicked Game official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "whitney_houston_i_will_always_love_you",
+      "artist": "Whitney Houston",
+      "title": "I Will Always Love You",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Whitney Houston - I Will Always Love You official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "celine_dion_my_heart_will_go_on",
+      "artist": "Celine Dion",
+      "title": "My Heart Will Go On",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "90s",
+        "karaoke"
+      ],
+      "search_query": "Celine Dion - My Heart Will Go On official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "sting_shape_of_my_heart",
+      "artist": "Sting",
+      "title": "Shape of My Heart",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "chill"
+      ],
+      "search_query": "Sting - Shape of My Heart official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "george_michael_careless_whisper",
+      "artist": "George Michael",
+      "title": "Careless Whisper",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "80s",
+        "classic"
+      ],
+      "search_query": "George Michael - Careless Whisper official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "roxette_listen_to_your_heart",
+      "artist": "Roxette",
+      "title": "Listen to Your Heart",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "80s",
+        "romantic"
+      ],
+      "search_query": "Roxette - Listen to Your Heart official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bryan_adams_everything_i_do_i_do_it_for_you",
+      "artist": "Bryan Adams",
+      "title": "(Everything I Do) I Do It for You",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "90s",
+        "romantic"
+      ],
+      "search_query": "Bryan Adams - (Everything I Do) I Do It for You official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "lara_fabian_je_t_aime",
+      "artist": "Lara Fabian",
+      "title": "Je t'aime",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "romantic",
+        "classic"
+      ],
+      "search_query": "Lara Fabian - Je t'aime official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "joe_cocker_you_can_leave_your_hat_on",
+      "artist": "Joe Cocker",
+      "title": "You Can Leave Your Hat On",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "groove"
+      ],
+      "search_query": "Joe Cocker - You Can Leave Your Hat On official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "lady_gaga_bruno_mars_die_with_a_smile",
+      "artist": "Lady Gaga & Bruno Mars",
+      "title": "Die With a Smile",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "modern",
+        "romantic"
+      ],
+      "search_query": "Lady Gaga & Bruno Mars - Die With a Smile official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "frank_sinatra_my_way",
+      "artist": "Frank Sinatra",
+      "title": "My Way",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "afterparty"
+      ],
+      "search_query": "Frank Sinatra - My Way official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "valeriy_meladze_nebesa",
+      "artist": "Валерий Меладзе",
+      "title": "Небеса",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "romantic",
+        "karaoke"
+      ],
+      "search_query": "Валерий Меладзе - Небеса official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "leonid_agutin_na_sirenevoy_lune",
+      "artist": "Леонид Агутин",
+      "title": "На сиреневой луне",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "romantic",
+        "classic"
+      ],
+      "search_query": "Леонид Агутин - На сиреневой луне official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "maksim_nezhnost",
+      "artist": "МакSим",
+      "title": "Нежность",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "00s",
+        "romantic"
+      ],
+      "search_query": "МакSим - Нежность official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "bi_2_moya_lyubov",
+      "artist": "Би-2",
+      "title": "Моя любовь",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "rock_ballad"
+      ],
+      "search_query": "Би-2 - Моя любовь official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "grigoriy_leps_samyy_luchshiy_den",
+      "artist": "Григорий Лепс",
+      "title": "Самый лучший день",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "karaoke",
+        "feast"
+      ],
+      "search_query": "Григорий Лепс - Самый лучший день official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "basta_sansara",
+      "artist": "Баста",
+      "title": "Сансара",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "karaoke",
+        "emotional"
+      ],
+      "search_query": "Баста - Сансара official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zemfira_beskonechnost",
+      "artist": "Земфира",
+      "title": "Бесконечность",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "rock_ballad"
+      ],
+      "search_query": "Земфира - Бесконечность official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "nikolay_noskov_eto_zdorovo",
+      "artist": "Николай Носков",
+      "title": "Это здорово",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "karaoke"
+      ],
+      "search_query": "Николай Носков - Это здорово official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "alsu_zimniy_son",
+      "artist": "Алсу",
+      "title": "Зимний сон",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "90s",
+        "winter",
+        "romantic"
+      ],
+      "search_query": "Алсу - Зимний сон official audio",
+      "karaoke": false,
+      "easter_egg": null
+    },
+    {
+      "id": "vladimir_kuzmin_skazka_v_moey_zhizni",
+      "artist": "Владимир Кузьмин",
+      "title": "Сказка в моей жизни",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "classic",
+        "romantic"
+      ],
+      "search_query": "Владимир Кузьмин - Сказка в моей жизни official audio",
+      "karaoke": false,
+      "easter_egg": null
+    }
+  ]
+}

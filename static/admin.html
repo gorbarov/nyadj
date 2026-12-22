@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Пульт диджея • Включи Би-2</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #141c33;
+      --card2: #1c2747;
+      --border: rgba(255,255,255,0.12);
+      --gold: #fbbf24;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --red: #ef4444;
+      --pink: #ec4899;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 15;
+      background: rgba(11,16,32,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .status-pill {
+      font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4);
+    }
+    .status-pill.manual { background: rgba(251,191,36,0.2); color: #fde68a; border-color: rgba(251,191,36,0.45); }
+    .container { max-width: 540px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px;
+    }
+    .now-artist { font-size: 15px; font-weight: 700; color: var(--gold); }
+    .now-title { font-size: 22px; font-weight: 900; margin: 4px 0 10px; line-height: 1.2; }
+    .bar {
+      position: relative; height: 24px; background: rgba(255,255,255,0.12);
+      border-radius: 999px; overflow: hidden; cursor: pointer; margin: 6px 0;
+    }
+    .bar > #progBar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); width: 0%; transition: width 0.2s linear; }
+    .bar > #progChorus { position: absolute; top: 0; bottom: 0; width: 4px; background: #10b981; box-shadow: 0 0 8px #10b981; display: none; z-index: 2; }
+    .bar > #progCut { position: absolute; top: 0; bottom: 0; width: 4px; background: #fbbf24; box-shadow: 0 0 8px #fbbf24; display: none; z-index: 2; }
+    .times { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      border-radius: 16px; padding: 15px 12px; font-size: 15px; font-weight: 800;
+      cursor: pointer; text-align: center; transition: transform 0.08s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn.primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); border: none; }
+    .btn.gold { background: linear-gradient(135deg, #f59e0b, #ea580c); border: none; color: #fff; }
+    .btn.green { background: linear-gradient(135deg, #10b981, #059669); border: none; }
+    .btn.pink { background: linear-gradient(135deg, #ec4899, #9333ea); border: none; }
+    .btn.active { border-color: var(--gold); background: rgba(251,191,36,0.22); color: #fde68a; }
+    .btn.toast-btn {
+      width: 100%; padding: 17px; font-size: 17px;
+      background: rgba(245,158,11,0.16); border: 2px solid rgba(251,191,36,0.5); color: #fde68a;
+    }
+    .btn.toast-btn.ducked {
+      background: linear-gradient(135deg, #f59e0b, #dc2626); color: #fff; border-color: #fde68a;
+    }
+    .btn.sm { padding: 10px 10px; font-size: 13px; border-radius: 12px; }
+
+    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mood-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sec-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; margin: 0 0 10px; }
+
+    .vol-row { display: flex; align-items: center; gap: 12px; }
+    input[type="range"] { flex: 1; accent-color: var(--gold); height: 28px; }
+
+    /* Tabs */
+    .tab-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      background: rgba(15,23,42,0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px; gap: 6px;
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 13px; font-weight: 700; padding: 8px 4px; border-radius: 12px;
+      cursor: pointer; position: relative;
+    }
+    .tab-btn.active { background: rgba(56,189,248,0.18); color: #fff; }
+    .badge-num {
+      position: absolute; top: 2px; right: 16%;
+      background: var(--red); color: #fff; font-size: 11px; font-weight: 900;
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.active { display: flex; }
+
+    .search-box { display: flex; gap: 8px; }
+    .input {
+      flex: 1; background: rgba(0,0,0,0.35); border: 1px solid var(--border);
+      color: #fff; padding: 13px 14px; border-radius: 14px; font-size: 16px; outline: none;
+    }
+    .item-row {
+      display: flex; flex-direction: column; gap: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    .item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .item-actions { display: flex; gap: 8px; }
+    .item-actions .btn { flex: 1; padding: 10px 8px; font-size: 13px; }
+
+    /* PIN lock */
+    .pin-overlay {
+      position: fixed; inset: 0; z-index: 50; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; gap: 16px;
+    }
+    .pin-overlay.hidden { display: none; }
+    .toast-msg {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      z-index: 60; background: #1e293b; border: 1px solid var(--gold); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <div class="pin-overlay" id="pinOverlay">
+    <div style="font-size:48px;">🎛🎄</div>
+    <h2 style="margin:0;">Пульт диджея «Включи Би-2»</h2>
+    <p style="margin:0; color:#94a3b8; text-align:center;">Введи PIN-код (по умолчанию <b>2027</b>)</p>
+    <input class="input" id="pinInput" type="password" inputmode="numeric" placeholder="PIN-код" style="flex:none; width:220px; text-align:center; font-size:24px; letter-spacing:6px;" />
+    <button class="btn gold" id="pinSubmit" style="width:220px;">Войти</button>
+    <div id="pinErr" style="color:#f87171; font-size:14px;"></div>
+  </div>
+
+  <div class="topbar">
+    <div>
+      <div style="font-weight:900; font-size:16px;">🎛 Включи Би-2</div>
+      <div style="font-size:12px; color:#94a3b8;" id="tvStatus">ТВ: проверяю...</div>
+    </div>
+    <div class="status-pill" id="pilotPill">АВТОПИЛОТ 🟢</div>
+  </div>
+
+  <div class="container">
+    <!-- TAB 1: DECK -->
+    <div class="tab-panel active" id="tab-deck">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="now-artist" id="nowArtist">—</div>
+          <div style="font-size:12px; color:#38bdf8; font-weight:700;" id="nowMode">—</div>
+        </div>
+        <div class="now-title" id="nowTitle">Ожидаем старт</div>
+        <div class="bar" id="progWrap" onclick="seekByBar(event)"><div id="progBar"></div><div id="progChorus"></div><div id="progCut"></div></div>
+        <div class="times">
+          <span id="tCur">0:00</span>
+          <span id="nextHint" style="color:#cbd5e1; max-width:52%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Далее: —</span>
+          <span id="tEnd">0:00</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:8px;">
+          <div style="display:flex; gap:6px;">
+            <button class="btn sm" style="padding:6px 9px; font-size:12px;" onclick="setCue('chorus')" title="Запомнить текущую секунду как начало припева">📍 Припев тут</button>
+            <button class="btn sm" style="padding:6px 9px; font-size:12px;" onclick="setCue('end')" title="Запомнить текущую секунду как точку сведения">🏁 Свести тут</button>
+          </div>
+          <button class="btn sm" style="padding:6px 10px; font-size:12px;" onclick="cmd('reroll_next')">🎲 Другая след.</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="btnPlayPause" onclick="cmd('toggle_play')">▶ Старт</button>
+          <button class="btn gold" onclick="cmd('next')">⏭ Дальше</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn green" id="btnExtend" onclick="cmd('extend_full')">▶ До конца</button>
+          <button class="btn" onclick="cmd('jump_chorus')">⚡ К припеву</button>
+        </div>
+      </div>
+
+      <button class="btn toast-btn" id="btnToast" onclick="cmd('toast_duck')">
+        🥂 Приглушить для тоста (15%)
+      </button>
+
+      <div class="card">
+        <div class="sec-title">Громкость</div>
+        <div class="vol-row">
+          <span>🔈</span>
+          <input type="range" id="volRange" min="0" max="100" value="85" />
+          <span id="volPct" style="min-width:40px; text-align:right; font-weight:700;">85%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Сколько играть каждую песню</div>
+        <div class="mode-row" id="modeRow">
+          <button class="btn sm" data-mode="auto" onclick="cmd('set_mode','auto')">🤖 Умно<div style="font-size:10px; font-weight:500; opacity:0.8; margin-top:2px;">Фон целиком, танцы — хит</div></button>
+          <button class="btn sm" data-mode="full" onclick="cmd('set_mode','full')">💿 Целиком<div style="font-size:10px; font-weight:500; opacity:0.8; margin-top:2px;">От начала до конца</div></button>
+          <button class="btn sm" data-mode="popurri" onclick="cmd('set_mode','popurri')">🔥 Хитовая<div style="font-size:10px; font-weight:500; opacity:0.8; margin-top:2px;">~75с самого мяса</div></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Волна / Настроение</div>
+        <div class="mood-grid" id="moodGrid"></div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn" id="btnKaraoke" onclick="cmd('toggle_karaoke')">🎤 Караоке ТВ: ВКЛ</button>
+          <button class="btn gold" onclick="cmd('trigger_special','midnight')">🥂 «Новогодняя»!</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:8px;">
+          <span style="font-size:12px; color:#94a3b8;">Слова:</span>
+          <button class="btn sm" style="flex:1;" onclick="cmd('shift_lyrics',-5)">−5с</button>
+          <button class="btn sm" style="flex:1;" onclick="cmd('shift_lyrics',-1)">−1с</button>
+          <button class="btn sm" style="flex:1;" id="lrcOffsetBtn" onclick="cmd('shift_lyrics',0)">0с</button>
+          <button class="btn sm" style="flex:1;" onclick="cmd('shift_lyrics',1)">+1с</button>
+          <button class="btn sm" style="flex:1;" onclick="cmd('shift_lyrics',5)">+5с</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: GUEST REQUESTS -->
+    <div class="tab-panel" id="tab-requests">
+      <div class="card">
+        <div class="sec-title">Заявки гостей (сортировка по 🔥 голосам)</div>
+        <div id="requestsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SEARCH & QUEUE -->
+    <div class="tab-panel" id="tab-search">
+      <div class="card">
+        <div class="sec-title">Найти и поставить (База + YouTube)</div>
+        <div class="search-box">
+          <input class="input" id="searchInput" placeholder="Би-2, КиШ, Rammstein..." />
+          <button class="btn primary" onclick="doSearch()">🔎</button>
+        </div>
+        <div id="searchResults" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">Приоритетная очередь (идёт перед автопилотом)</div>
+        <div id="queueList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div class="card" id="ownerCard">
+        <div class="sec-title">Помощники-диджеи (можно несколько)</div>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <input class="input" id="coDjName" placeholder="Имя (напр. Саша)" style="min-width:0;" />
+          <input class="input" id="coDjPin" placeholder="PIN" inputmode="numeric" style="max-width:95px;" />
+          <button class="btn green sm" onclick="addCoDj()">➕</button>
+        </div>
+        <div id="coDjList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
+        <div class="btn-row">
+          <button class="btn sm" onclick="cmd('reload_library')">🔄 Обновить базу</button>
+          <button class="btn sm" onclick="if(confirm('Сбросить список уже сыгранных треков?')) cmd('reset_history')">🗑 Сброс истории</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: LIBRARY & BAN MANAGER -->
+    <div class="tab-panel" id="tab-library">
+      <div class="card">
+        <div class="sec-title">Список треков (просмотр, очередь, бан)</div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <select class="input" id="libBlock" onchange="loadLibrary()" style="max-width:52%;">
+            <option value="all">Все треки</option>
+            <option value="downloaded">⚡ Только скачанные</option>
+            <option value="banned">🚫 Забаненные</option>
+          </select>
+          <input class="input" id="libFilter" placeholder="Фильтр..." oninput="loadLibraryDebounced()" />
+        </div>
+        <div id="libSummary" style="font-size:12px; color:#94a3b8; margin-bottom:10px;"></div>
+        <div id="libList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="deck" onclick="switchTab('deck')">🎛 Пульт</button>
+    <button class="tab-btn" data-tab="requests" onclick="switchTab('requests')">
+      💬 Заявки <span class="badge-num" id="reqBadge" style="display:none;">0</span>
+    </button>
+    <button class="tab-btn" data-tab="search" onclick="switchTab('search')">🔎 Поиск</button>
+    <button class="tab-btn" data-tab="library" onclick="switchTab('library')">📚 База</button>
+  </div>
+
+  <script>
+    const MODE_RU = { auto: 'Умно', full: 'Целиком', dance: 'Хитовая (~95с)', popurri: 'Хитовая (~75с)', reels: 'Короткая' };
+    let pin = localStorage.getItem('nydj_pin') || '';
+    let role = 'owner';
+    let curState = null;
+    let lastTrackUid = null;
+
+    function notify(text) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = text;
+      el.style.display = 'block';
+      clearTimeout(window._nt);
+      window._nt = setTimeout(() => el.style.display = 'none', 2600);
+    }
+
+    function fmt(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+    }
+
+    async function verifyPin(tryPin) {
+      const r = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: tryPin }),
+      });
+      if (!r.ok) return false;
+      const data = await r.json();
+      pin = tryPin;
+      role = data.role;
+      localStorage.setItem('nydj_pin', pin);
+      document.getElementById('pinOverlay').classList.add('hidden');
+      document.getElementById('ownerCard').style.display = role === 'owner' ? 'block' : 'none';
+      return true;
+    }
+
+    document.getElementById('pinSubmit').onclick = async () => {
+      const v = document.getElementById('pinInput').value.trim();
+      if (!(await verifyPin(v))) {
+        document.getElementById('pinErr').textContent = 'Неверный PIN-код';
+      }
+    };
+
+    if (pin) verifyPin(pin);
+
+    async function cmd(action, value = null) {
+      const r = await fetch('/api/admin/command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
+        body: JSON.stringify({ action, value }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({ detail: 'Ошибка' }));
+        notify('❌ ' + (err.detail || 'Ошибка'));
+        if (r.status === 401 || r.status === 403) {
+          document.getElementById('pinOverlay').classList.remove('hidden');
+        }
+      }
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-${name}`).classList.add('active');
+      document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add('active');
+      if (name === 'library') loadLibrary();
+    }
+
+    const volRange = document.getElementById('volRange');
+    let volTimer = null;
+    volRange.addEventListener('input', () => {
+      document.getElementById('volPct').textContent = `${volRange.value}%`;
+      clearTimeout(volTimer);
+      volTimer = setTimeout(() => cmd('set_volume', Number(volRange.value) / 100), 120);
+    });
+
+    function renderState(st) {
+      curState = st;
+      document.getElementById('tvStatus').textContent =
+        `ТВ: ${st.tv_connected ? 'подключён 🟢' : 'НЕ открыт 🔴'} • База: ${st.library_count} треков`;
+
+      const pill = document.getElementById('pilotPill');
+      pill.textContent = st.mood === 'autopilot' ? 'АВТОПИЛОТ 🟢' : st.mood_label;
+      pill.className = 'status-pill' + (st.mood === 'autopilot' ? '' : ' manual');
+
+      if (st.current) {
+        document.getElementById('nowArtist').textContent = st.current.artist;
+        document.getElementById('nowTitle').textContent = st.current.title;
+        document.getElementById('nowMode').textContent = st.extended_to_end ? '▶ До конца' : `Режим: ${MODE_RU[st.current.mode] || st.current.mode}`;
+        const secToShow = (lastTrackUid !== st.current.uid) ? (st.current.start_sec || 0) : st.progress_sec;
+        lastTrackUid = st.current.uid;
+        updateProgress(secToShow, st.paused);
+      } else {
+        document.getElementById('nowArtist').textContent = 'Готово к запуску';
+        document.getElementById('nowTitle').textContent = 'Нажми ▶ Старт';
+      }
+
+      document.getElementById('btnPlayPause').textContent = st.paused ? '▶ Старт' : '⏸ Пауза';
+      document.getElementById('nextHint').textContent = st.next
+        ? `Далее: ${st.next.artist} — ${st.next.title}`
+        : 'Далее: —';
+
+      const btnToast = document.getElementById('btnToast');
+      btnToast.classList.toggle('ducked', !!st.ducked);
+      btnToast.textContent = st.ducked
+        ? '🔊 ВЕРНУТЬ ГРОМКОСТЬ (сейчас 15%)'
+        : '🥂 Приглушить для тоста (15%)';
+
+      const btnExt = document.getElementById('btnExtend');
+      btnExt.style.opacity = (st.current && st.current.mode !== 'full' && !st.extended_to_end) ? '1' : '0.45';
+
+      document.getElementById('btnKaraoke').textContent =
+        `🎤 Караоке ТВ: ${st.karaoke_enabled ? 'ВКЛ' : 'ВЫКЛ'}`;
+      const off = st.lyrics_offset || 0;
+      document.getElementById('lrcOffsetBtn').textContent = off === 0 ? '0с' : (off > 0 ? `+${off}с` : `${off}с`);
+
+      const effVolPct = st.ducked
+        ? Math.round((st.duck_volume ?? 0.15) * 100)
+        : Math.round((st.volume ?? 0.85) * 100);
+      volRange.value = effVolPct;
+      volRange.style.accentColor = st.ducked ? '#ef4444' : '#fbbf24';
+      document.getElementById('volPct').textContent = st.ducked
+        ? `${effVolPct}% (Тост)`
+        : `${effVolPct}%`;
+
+      // Populate library block filter once
+      const lb = document.getElementById('libBlock');
+      if (lb && lb.options.length <= 3 && st.blocks_meta) {
+        Object.entries(st.blocks_meta).forEach(([bid, meta]) => {
+          const opt = document.createElement('option');
+          opt.value = bid;
+          opt.textContent = `${meta.emoji || '🎵'} ${meta.name || bid}`;
+          lb.appendChild(opt);
+        });
+      }
+
+      // Render Co-DJs list
+      const coBox = document.getElementById('coDjList');
+      if (coBox) {
+        const djs = st.co_djs || [];
+        coBox.innerHTML = djs.length ? djs.map(d => `
+          <div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center; padding:8px 12px;">
+            <div><b>${esc(d.name)}</b> <span style="color:#fbbf24; font-family:monospace;">PIN: ${esc(d.pin)}</span></div>
+            <button class="btn sm" onclick="cmd('remove_co_dj','${esc(d.pin)}')">✕</button>
+          </div>
+        `).join('') : '<div style="font-size:12px; color:#94a3b8;">Пока нет дополнительных диджеев</div>';
+      }
+
+      document.querySelectorAll('#modeRow button').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === st.playback_mode);
+      });
+
+      // Mood grid
+      const mGrid = document.getElementById('moodGrid');
+      mGrid.innerHTML = Object.entries(st.mood_presets || {}).map(([id, label]) => `
+        <button class="btn sm ${st.mood === id ? 'active' : ''}" onclick="cmd('set_mood','${id}')">${label}</button>
+      `).join('');
+
+      // Guest requests
+      const reqs = st.pending_requests || [];
+      const badge = document.getElementById('reqBadge');
+      badge.style.display = reqs.length ? 'inline-block' : 'none';
+      badge.textContent = reqs.length;
+
+      const reqList = document.getElementById('requestsList');
+      if (!reqs.length) {
+        reqList.innerHTML = '<div style="color:#94a3b8; text-align:center; padding:18px;">Пока нет новых заявок от гостей</div>';
+      } else {
+        reqList.innerHTML = reqs.map(r => `
+          <div class="item-row">
+            <div class="item-head">
+              <div>
+                <div style="font-weight:800;">${esc(r.artist)} — ${esc(r.title)}</div>
+                <div style="font-size:12px; color:#94a3b8;">${(r.guest_name === 'Гость' || r.guest_name === 'Зал') ? '🎁 Из зала' : 'От: ' + esc(r.guest_name)} • ${r.source === 'local' ? '⚡ В базе' : '🌐 Подкачается с YouTube'} ${r.status === 'downloading' ? '• ⏳ Качаю...' : ''}</div>
+              </div>
+              <div style="font-size:18px; font-weight:900; color:#fbbf24;">🔥 ${r.votes.length}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn gold" onclick="approveReq('${r.id}','next')" ${r.status==='downloading'?'disabled':''}>⚡ Следующей</button>
+              <button class="btn primary" onclick="approveReq('${r.id}','back')" ${r.status==='downloading'?'disabled':''}>➕ В очередь</button>
+              <button class="btn" style="flex:0.5;" onclick="rejectReq('${r.id}')">❌</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Priority queue
+      const qList = document.getElementById('queueList');
+      const pq = st.priority_queue || [];
+      if (!pq.length) {
+        qList.innerHTML = '<div style="color:#94a3b8; font-size:14px;">Очередь заказов пуста — играет автопилот</div>';
+      } else {
+        qList.innerHTML = pq.map((q, i) => `
+          <div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:700;">${i+1}. ${esc(q.artist)} — ${esc(q.title)}</div>
+              <div style="font-size:12px; color:#94a3b8;">${q.requested_by ? '🎁 ' + esc(q.requested_by) : '🎛 Заказ диджея'}</div>
+            </div>
+            <button class="btn sm" onclick="cmd('remove_queue','${q.uid}')">✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function seekByBar(ev) {
+      if (!curState || !curState.current) return;
+      const rect = document.getElementById('progWrap').getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+      const dur = curState.current.duration || curState.current.outro_start || curState.current.end_sec || 180;
+      cmd('seek', ratio * dur);
+    }
+
+    async function setCue(kind) {
+      if (!curState || !curState.current) return;
+      await cmd('set_cue', { kind });
+      notify(kind === 'chorus' ? '📍 Припев запомнен на этой секунде!' : '🏁 Точка сведения запомнена!');
+    }
+
+    function updateProgress(sec, paused) {
+      if (!curState || !curState.current) return;
+      const dur = Math.max(1, curState.current.duration || curState.current.outro_start || curState.current.end_sec || 180);
+      const end = curState.current.end_sec || dur;
+      const chorus = curState.current.chorus_start || 0;
+      const pct = Math.max(0, Math.min(100, (sec / dur) * 100));
+      document.getElementById('progBar').style.width = `${pct}%`;
+      const ch = document.getElementById('progChorus');
+      if (ch) {
+        if (chorus > 2 && chorus < dur - 5) {
+          ch.style.display = 'block';
+          ch.style.left = `${Math.min(98, (chorus / dur) * 100)}%`;
+        } else {
+          ch.style.display = 'none';
+        }
+      }
+      const cut = document.getElementById('progCut');
+      if (cut) {
+        if (end < dur - 5) {
+          cut.style.display = 'block';
+          cut.style.left = `${Math.min(99, (end / dur) * 100)}%`;
+        } else {
+          cut.style.display = 'none';
+        }
+      }
+      document.getElementById('tCur').textContent = fmt(sec);
+      document.getElementById('tEnd').textContent = end < dur - 5 ? `${fmt(end)} / ${fmt(dur)}` : fmt(dur);
+    }
+
+    async function approveReq(id, position) {
+      notify('⏳ Добавляю в очередь...');
+      const r = await fetch(`/api/admin/requests/${id}/approve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
+        body: JSON.stringify({ position }),
+      });
+      if (r.ok) notify('✅ Трек добавлен!');
+      else {
+        const e = await r.json().catch(() => ({}));
+        notify('❌ ' + (e.detail || 'Не удалось загрузить'));
+      }
+    }
+
+    async function rejectReq(id) {
+      await fetch(`/api/admin/requests/${id}/reject`, { method: 'POST', headers: { 'X-Pin': pin } });
+    }
+
+    let _admFastT = null, _admYtT = null, _admSearchSeq = 0;
+
+    async function doSearch(includeYt = true) {
+      const q = document.getElementById('searchInput').value.trim();
+      const box = document.getElementById('searchResults');
+      if (q.length < 2) { box.innerHTML = ''; return; }
+      const seq = ++_admSearchSeq;
+      if (!includeYt && !box.innerHTML) {
+        box.innerHTML = '<div style="color:#94a3b8;">🔎 Ищу...</div>';
+      }
+      const data = await fetch(`/api/search?q=${encodeURIComponent(q)}&include_youtube=${includeYt}`).then(r => r.json()).catch(() => null);
+      if (!data || seq !== _admSearchSeq) return;
+      const all = [...(data.local || []), ...(data.youtube || [])];
+      if (!all.length) {
+        box.innerHTML = includeYt
+          ? '<div style="color:#94a3b8;">Ничего не нашлось</div>'
+          : '<div style="color:#94a3b8;">В базе нет — ищу на YouTube...</div>';
+        return;
+      }
+      window._lastSearch = all;
+      box.innerHTML = all.map((t, idx) => `
+        <div class="item-row">
+          <div style="font-weight:700;">${esc(t.artist)} — ${esc(t.title)}</div>
+          <div style="font-size:12px; color:#94a3b8;">
+            ${t.source === 'local' ? '⚡ В локальной базе' : (t.source === 'seed' ? '📦 Из плейлиста (подкачается)' : '🌐 YouTube (подкачается)')}
+            ${t.duration ? ' • ' + fmt(t.duration) : ''}
+          </div>
+          <div class="item-actions">
+            <button class="btn gold" onclick="enqueueIdx(${idx},'next')">⚡ След.</button>
+            <button class="btn primary" onclick="enqueueIdx(${idx},'back')">➕ Очередь</button>
+            <button class="btn pink" style="flex:0.75;" onclick="enqueueIdx(${idx},'now')">▶ Сейчас</button>
+            <button class="btn green" style="flex:0.75;" onclick="addToPlaylistIdx(${idx})">💾 В базу</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    const admSearchEl = document.getElementById('searchInput');
+    admSearchEl.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(_admYtT); doSearch(true); } });
+    admSearchEl.addEventListener('input', () => {
+      clearTimeout(_admFastT); clearTimeout(_admYtT);
+      _admFastT = setTimeout(() => doSearch(false), 180);
+      _admYtT = setTimeout(() => doSearch(true), 700);
+    });
+
+    async function enqueueIdx(idx, position) {
+      const t = (window._lastSearch || [])[idx];
+      if (!t) return;
+      notify(t.source === 'local' ? '✅ Ставлю...' : '⏳ Подкачиваю трек (3–6 сек)...');
+      const r = await fetch('/api/admin/enqueue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
+        body: JSON.stringify({
+          source: t.source,
+          track_id: t.id,
+          artist: t.artist,
+          title: t.title,
+          url: t.url || null,
+          position,
+        }),
+      });
+      if (r.ok) notify('✅ Готово!');
+      else {
+        const e = await r.json().catch(() => ({}));
+        notify('❌ ' + (e.detail || 'Ошибка'));
+      }
+    }
+
+    async function addToPlaylistIdx(idx) {
+      const t = (window._lastSearch || [])[idx];
+      if (!t) return;
+      notify('⏳ Добавляю в постоянный плейлист...');
+      const r = await fetch('/api/admin/library/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
+        body: JSON.stringify({
+          track_id: t.id, artist: t.artist, title: t.title, url: t.url || null, block: 'singalong',
+        }),
+      });
+      if (r.ok) notify('💾 Добавлено в плейлист навсегда!');
+      else notify('❌ Не удалось добавить');
+    }
+
+    async function addCoDj() {
+      const name = document.getElementById('coDjName').value.trim() || 'Диджей';
+      const p = document.getElementById('coDjPin').value.trim();
+      if (!p) { notify('Введи PIN для нового диджея'); return; }
+      await cmd('add_co_dj', { name, pin: p });
+      document.getElementById('coDjName').value = '';
+      document.getElementById('coDjPin').value = '';
+      notify(`✅ Добавлен диджей ${name} (PIN: ${p})`);
+    }
+
+    let _libT = null;
+    function loadLibraryDebounced() {
+      clearTimeout(_libT);
+      _libT = setTimeout(loadLibrary, 220);
+    }
+
+    async function loadLibrary() {
+      const block = document.getElementById('libBlock').value;
+      const q = document.getElementById('libFilter').value.trim();
+      const box = document.getElementById('libList');
+      const r = await fetch(`/api/admin/library?block=${encodeURIComponent(block)}&q=${encodeURIComponent(q)}`, {
+        headers: { 'X-Pin': pin },
+      });
+      if (!r.ok) return;
+      const data = await r.json();
+      window._libTracks = data.tracks || [];
+      document.getElementById('libSummary').textContent = `Найдено: ${data.total} (показаны первые ${window._libTracks.length})`;
+      if (!window._libTracks.length) {
+        box.innerHTML = '<div style="color:#94a3b8; text-align:center; padding:16px;">Пусто</div>';
+        return;
+      }
+      box.innerHTML = window._libTracks.map((t, i) => `
+        <div class="item-row" style="${t.banned ? 'opacity:0.55; border-color:rgba(239,68,68,0.45);' : ''}">
+          <div style="font-weight:700;">${t.banned ? '🚫 ' : ''}${esc(t.artist)} — ${esc(t.title)}</div>
+          <div style="font-size:12px; color:#94a3b8;">
+            ${t.downloaded ? '⚡ Скачан' : '📦 В каталоге'} ${t.played ? '• ✔ уже играл' : ''}
+          </div>
+          <div class="item-actions">
+            <button class="btn gold" onclick="enqueueLib(${i})">⚡ След.</button>
+            <button class="btn" style="flex:0.7;" onclick="banLib('${esc(t.id)}')">${t.banned ? '✅ Вернуть' : '🚫 Бан'}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function enqueueLib(i) {
+      const t = (window._libTracks || [])[i];
+      if (!t) return;
+      notify(t.downloaded ? '✅ Ставлю следующей...' : '⏳ Подкачиваю трек...');
+      const r = await fetch('/api/admin/enqueue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
+        body: JSON.stringify({
+          source: t.downloaded ? 'local' : 'seed',
+          track_id: t.id, artist: t.artist, title: t.title, url: t.url || null, position: 'next',
+        }),
+      });
+      if (r.ok) notify('✅ В очереди!');
+      else notify('❌ Ошибка загрузки');
+    }
+
+    async function banLib(id) {
+      await cmd('toggle_ban', id);
+      loadLibrary();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function connectWS() {
+      const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+      const ws = new WebSocket(`${proto}://${location.host}/ws?role=admin`);
+      ws.onmessage = ev => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'state') renderState(msg.data);
+        else if (msg.type === 'progress') updateProgress(msg.sec, msg.paused);
+      };
+      ws.onclose = () => setTimeout(connectWS, 2000);
+    }
+    connectWS();
+  </script>
+</body>
+</html>

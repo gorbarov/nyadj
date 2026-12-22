@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Закажи песню • Включи Би-2</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #151e38;
+      --border: rgba(255,255,255,0.12);
+      --gold: #fbbf24;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; background: radial-gradient(circle at top, #1b2855 0%, var(--bg) 60%);
+      color: var(--text); min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px 14px 48px;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    h1 { margin: 0; font-size: 24px; text-align: center; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px;
+    }
+    .sec { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
+    .now-song { font-size: 19px; font-weight: 900; color: var(--gold); }
+    .next-song { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .input {
+      width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--border);
+      color: #fff; padding: 13px 14px; border-radius: 14px; font-size: 16px; outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+    .row { display: flex; gap: 8px; }
+    .btn {
+      border: none; border-radius: 14px; padding: 13px 16px; font-size: 15px; font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; cursor: pointer;
+    }
+    .btn.blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .btn.vote {
+      background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.45);
+      color: #fde68a; padding: 10px 14px; min-width: 72px;
+    }
+    .btn.vote.voted { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .chips { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .chip {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      color: #e2e8f0; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .chip.active { background: rgba(56,189,248,0.28); border-color: var(--accent); color: #fff; }
+    .item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    .hint-status { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; border: 1px solid var(--gold); color: #fff;
+      padding: 12px 20px; border-radius: 16px; font-weight: 700; font-size: 14px;
+      z-index: 50; display: none; max-width: 92vw; text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="wrap">
+    <h1>🎄 Закажи песню диджею</h1>
+
+    <div class="card">
+      <div class="sec">Сейчас играет</div>
+      <div class="now-song" id="nowSong">Подключаемся...</div>
+      <div class="next-song" id="nextSong"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec">Найти и предложить песню</div>
+      <div class="row">
+        <input class="input" id="qInput" placeholder="Поиск любой песни: Би-2, КиШ, Нэнси..." autocomplete="off" />
+        <button class="btn blue" onclick="searchSongs(true)">🔎</button>
+      </div>
+      <button class="btn" onclick="orderOleynik()" style="width:100%; margin-top:10px; background:linear-gradient(135deg,#ec4899,#9333ea);">
+        🐟 Я Олейник!
+      </button>
+      <div id="searchStatus" class="hint-status"></div>
+      <div id="results" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+
+      <div id="catalogSection" style="margin-top:12px;">
+        <div class="sec" style="margin-bottom:6px;">Или выбери из нашей коллекции по жанрам</div>
+        <div class="chips" id="catChips"></div>
+        <div id="catList" style="display:flex; flex-direction:column; gap:8px; margin-top:8px; max-height:310px; overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec">🔥 Голосуй за заказы гостей!</div>
+      <div style="font-size:13px; color:#94a3b8; margin-bottom:10px;">
+        Чем больше огоньков — тем быстрее диджей поставит песню.
+      </div>
+      <div id="pendingBox" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    let guestId = localStorage.getItem('nydj_guest_id');
+    if (!guestId) {
+      guestId = 'g_' + Math.random().toString(36).slice(2, 11);
+      localStorage.setItem('nydj_guest_id', guestId);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._gt);
+      window._gt = setTimeout(() => t.style.display = 'none', 3200);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    let _fastTimer = null, _ytTimer = null, _searchSeq = 0;
+    let _activeCat = 'hit';
+
+    async function loadCatalog(block = 'hit') {
+      _activeCat = block;
+      const data = await fetch(`/api/guest/catalog?block=${encodeURIComponent(block)}`).then(r => r.json()).catch(() => null);
+      if (!data) return;
+      const chips = document.getElementById('catChips');
+      chips.innerHTML = (data.blocks || []).map(b => `
+        <button class="chip ${b.id === _activeCat ? 'active' : ''}" onclick="loadCatalog('${b.id}')">${b.emoji} ${esc(b.name)}</button>
+      `).join('');
+      const tracks = data.tracks || [];
+      window._catTracks = tracks;
+      document.getElementById('catList').innerHTML = tracks.map((t, idx) => `
+        <div class="item">
+          <div style="min-width:0;">
+            <div style="font-weight:800; word-break:break-word;">${esc(t.artist)} — ${esc(t.title)}</div>
+            <div style="font-size:12px; color:#94a3b8;">${t.source === 'local' ? '⚡ Готова сразу' : '📦 В подборке (подкачается)'}</div>
+          </div>
+          <button class="btn" style="padding:10px 12px; flex-shrink:0;" onclick="orderCatIdx(${idx})">Заказать</button>
+        </div>
+      `).join('');
+    }
+
+    async function orderCatIdx(idx) {
+      const t = (window._catTracks || [])[idx];
+      if (!t) return;
+      await sendTrackObj(t);
+    }
+
+    async function searchSongs(includeYt = true) {
+      const q = document.getElementById('qInput').value.trim();
+      const resBox = document.getElementById('results');
+      const stEl = document.getElementById('searchStatus');
+      const catSec = document.getElementById('catalogSection');
+      if (q.length < 2) {
+        resBox.innerHTML = '';
+        stEl.textContent = '';
+        if (catSec) catSec.style.display = 'block';
+        return;
+      }
+      if (catSec) catSec.style.display = 'none';
+      const seq = ++_searchSeq;
+      if (includeYt) {
+        stEl.textContent = '🌐 Подгружаю варианты с YouTube...';
+      }
+      const data = await fetch(`/api/search?q=${encodeURIComponent(q)}&include_youtube=${includeYt}`)
+        .then(r => r.json())
+        .catch(() => null);
+      if (!data || seq !== _searchSeq) return;
+
+      const all = [...(data.local || []), ...(data.youtube || [])].slice(0, 12);
+      stEl.textContent = '';
+      if (!all.length) {
+        resBox.innerHTML = includeYt
+          ? '<div style="color:#94a3b8; font-size:14px;">Ничего не найдено — попробуй написать проще</div>'
+          : '<div style="color:#94a3b8; font-size:14px;">В базе пока нет — ищу на YouTube...</div>';
+        return;
+      }
+      window._guestSearch = all;
+      resBox.innerHTML = all.map((t, idx) => `
+        <div class="item">
+          <div style="min-width:0;">
+            <div style="font-weight:800; word-break:break-word;">${esc(t.artist)} — ${esc(t.title)}</div>
+            <div style="font-size:12px; color:#94a3b8;">${t.source === 'local' ? '⚡ Готова сразу' : '🌐 Подкачается за 5 сек'}</div>
+          </div>
+          <button class="btn" style="padding:10px 12px; flex-shrink:0;" onclick="sendReqIdx(${idx})">Заказать</button>
+        </div>
+      `).join('');
+    }
+
+    const qInput = document.getElementById('qInput');
+    qInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        clearTimeout(_ytTimer);
+        searchSongs(true);
+      }
+    });
+    qInput.addEventListener('input', () => {
+      clearTimeout(_fastTimer);
+      clearTimeout(_ytTimer);
+      _fastTimer = setTimeout(() => searchSongs(false), 180);
+      _ytTimer = setTimeout(() => searchSongs(true), 750);
+    });
+
+    async function sendReqIdx(idx) {
+      const t = (window._guestSearch || [])[idx];
+      if (!t) return;
+      await sendTrackObj(t);
+      document.getElementById('results').innerHTML = '';
+      document.getElementById('searchStatus').textContent = '';
+      qInput.value = '';
+      document.getElementById('catalogSection').style.display = 'block';
+    }
+
+    async function sendTrackObj(t) {
+      const r = await fetch('/api/guest/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          guest_id: guestId,
+          guest_name: 'Зал',
+          source: t.source,
+          track_id: t.id,
+          artist: t.artist,
+          title: t.title,
+          url: t.url || null,
+        }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) {
+        showToast(data.message || 'Заявка отправлена диджею! 🎄');
+      } else {
+        showToast('⏳ ' + (data.detail || 'Не удалось отправить'));
+      }
+    }
+    loadCatalog('hit');
+
+    async function orderOleynik() {
+      const r = await fetch('/api/guest/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          guest_id: guestId,
+          guest_name: '🐟 ОЛЕЙНИК',
+          source: 'seed',
+          track_id: 'scooter_how_much_is_the_fish',
+          artist: 'Scooter',
+          title: 'How Much Is The Fish?',
+          url: 'Scooter How Much Is The Fish official audio',
+        }),
+      });
+      const data = await r.json().catch(() => ({}));
+      showToast(r.ok ? '🐟 Принято! How Much Is The Fish уже летит диджею!' : ('⏳ ' + (data.detail || 'Подожди немного')));
+    }
+
+    async function vote(reqId) {
+      await fetch(`/api/guest/vote/${reqId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ guest_id: guestId }),
+      });
+    }
+
+    function render(st) {
+      document.getElementById('nowSong').textContent = st.current
+        ? `${st.current.artist} — ${st.current.title}`
+        : 'Вечеринка вот-вот начнётся 🎄';
+      document.getElementById('nextSong').textContent = st.next
+        ? `Далее: ${st.next.artist} — ${st.next.title}`
+        : '';
+
+      const box = document.getElementById('pendingBox');
+      const reqs = st.pending_requests || [];
+      if (!reqs.length) {
+        box.innerHTML = '<div style="color:#94a3b8; text-align:center; padding:12px;">Будь первым — закажи крутой хит!</div>';
+      } else {
+        box.innerHTML = reqs.map(r => {
+          const voted = (r.votes || []).includes(guestId);
+          return `
+            <div class="item">
+              <div style="min-width:0;">
+                <div style="font-weight:800;">${esc(r.artist)} — ${esc(r.title)}</div>
+                <div style="font-size:12px; color:#94a3b8;">${r.status === 'downloading' ? '⏳ Диджей качает...' : 'Ожидает одобрения диджея'}</div>
+              </div>
+              <button class="btn vote ${voted ? 'voted' : ''}" onclick="vote('${r.id}')">🔥 ${r.votes.length}</button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function connectWS() {
+      const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+      const ws = new WebSocket(`${proto}://${location.host}/ws?role=guest`);
+      ws.onmessage = ev => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'state') render(msg.data);
+      };
+      ws.onclose = () => setTimeout(connectWS, 2500);
+    }
+    connectWS();
+  </script>
+</body>
+</html>

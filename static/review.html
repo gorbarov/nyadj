@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Согласование плейлиста • Включи Би-2</title>
+  <style>
+    :root {
+      --bg: #0b1020; --card: #141c33; --border: rgba(255,255,255,0.12);
+      --gold: #fbbf24; --cyan: #38bdf8; --green: #10b981; --red: #ef4444;
+      --text: #f8fafc; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 20px 14px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 60%); color: var(--text);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    h1 { margin: 0; font-size: 26px; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 15px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .input {
+      flex: 1; min-width: 200px; background: rgba(0,0,0,0.35); border: 1px solid var(--border);
+      color: #fff; padding: 11px 14px; border-radius: 12px; font-size: 15px; outline: none;
+    }
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; cursor: pointer;
+    }
+    .btn.sec { background: rgba(255,255,255,0.1); }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-top: 10px; }
+    .chip {
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #e2e8f0;
+      border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .chip.active { background: rgba(56,189,248,0.28); border-color: var(--cyan); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; margin-top: 12px; }
+    .item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .item.banned { opacity: 0.45; border-color: rgba(239,68,68,0.45); text-decoration: line-through; }
+    .vbtn {
+      border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #e2e8f0;
+      border-radius: 10px; padding: 6px 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .vbtn.up-on { background: rgba(16,185,129,0.3); border-color: var(--green); color: #6ee7b7; }
+    .vbtn.dn-on { background: rgba(239,68,68,0.3); border-color: var(--red); color: #fca5a5; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; border: 1px solid var(--gold); color: #fff;
+      padding: 11px 18px; border-radius: 14px; font-weight: 700; font-size: 14px; display: none; z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <div class="wrap">
+    <div>
+      <h1>🎄 Согласование новогоднего плейлиста</h1>
+      <p class="sub">Ставь 👍 любимым хитам, 👎 тем, что лучше убрать, или добавь свои песни прямо через поиск ниже!</p>
+    </div>
+
+    <!-- Suggest new song -->
+    <div class="card">
+      <div style="font-size:12px; font-weight:800; color:var(--gold); margin-bottom:8px;">➕ ДОБАВИТЬ СВОЮ ПЕСНЮ В ПЛЕЙЛИСТ</div>
+      <div class="row">
+        <input class="input" id="sugQuery" placeholder="Введи исполнителя и песню (ищем на YouTube)..." autocomplete="off" />
+        <button class="btn" onclick="searchSuggest()">🔎 Найти</button>
+      </div>
+      <div id="sugResults" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+      <div id="sugListWrap" style="margin-top:12px; display:none;">
+        <div style="font-size:12px; font-weight:800; color:var(--cyan); margin-bottom:6px;">ПРЕДЛОЖЕННЫЕ НОВЫЕ ТРЕКИ</div>
+        <div id="sugList" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+    </div>
+
+    <!-- Browse & Vote -->
+    <div class="card">
+      <div class="row">
+        <input class="input" id="filterQ" placeholder="🔎 Фильтр по списку (артист или песня)..." oninput="render()" />
+        <button class="btn sec" id="modeBtn" onclick="cycleFilter()">Показать: Все</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="summary" style="font-size:12px; color:var(--muted); margin-top:10px;"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <script>
+    let voterId = localStorage.getItem('nydj_voter_id');
+    if (!voterId) {
+      voterId = 'v_' + Math.random().toString(36).slice(2, 11);
+      localStorage.setItem('nydj_voter_id', voterId);
+    }
+    let data = { blocks: {}, tracks: [], suggestions: [] };
+    let activeBlock = 'all';
+    let voteFilter = 'all'; // all | up | down
+
+    function esc(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function toast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.style.display = 'block';
+      clearTimeout(window._rt); window._rt = setTimeout(() => t.style.display = 'none', 2800);
+    }
+
+    async function load() {
+      data = await fetch('/api/review/data').then(r => r.json());
+      renderChips();
+      renderSuggestions();
+      render();
+    }
+
+    function renderChips() {
+      const items = [['all', `🔥 Все (${data.tracks.length})`]];
+      for (const [k, v] of Object.entries(data.blocks || {})) {
+        const cnt = data.tracks.filter(t => t.block === k).length;
+        items.push([k, `${v.emoji} ${v.name.split('(')[0].trim()} (${cnt})`]);
+      }
+      document.getElementById('chips').innerHTML = items.map(([k, lbl]) => `
+        <button class="chip ${k===activeBlock?'active':''}" onclick="activeBlock='${k}';renderChips();render();">${esc(lbl)}</button>
+      `).join('');
+    }
+
+    function cycleFilter() {
+      voteFilter = voteFilter === 'all' ? 'up' : (voteFilter === 'up' ? 'down' : 'all');
+      const labels = { all: 'Все', up: 'Только с 👍', down: 'Только с 👎' };
+      document.getElementById('modeBtn').textContent = 'Показать: ' + labels[voteFilter];
+      render();
+    }
+
+    async function vote(trackId, kind) {
+      const t = data.tracks.find(x => x.id === trackId);
+      if (!t) return;
+      const alreadyUp = t.up.includes(voterId);
+      const alreadyDn = t.down.includes(voterId);
+      const sendVote = (kind === 'up' && alreadyUp) || (kind === 'down' && alreadyDn) ? 'clear' : kind;
+
+      // Optimistic UI
+      t.up = t.up.filter(x => x !== voterId);
+      t.down = t.down.filter(x => x !== voterId);
+      if (sendVote === 'up') t.up.push(voterId);
+      if (sendVote === 'down') t.down.push(voterId);
+      render();
+
+      await fetch('/api/review/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ voter_id: voterId, track_id: trackId, vote: sendVote }),
+      });
+    }
+
+    function render() {
+      const q = document.getElementById('filterQ').value.trim().toLowerCase().replace(/ё/g,'е');
+      const list = data.tracks.filter(t => {
+        if (activeBlock !== 'all' && t.block !== activeBlock) return false;
+        if (voteFilter === 'up' && !t.up.length) return false;
+        if (voteFilter === 'down' && !t.down.length) return false;
+        if (q && !(t.artist + ' ' + t.title).toLowerCase().replace(/ё/g,'е').includes(q)) return false;
+        return true;
+      });
+      const totalUp = data.tracks.reduce((a, t) => a + t.up.length, 0);
+      const totalDn = data.tracks.reduce((a, t) => a + t.down.length, 0);
+      document.getElementById('summary').textContent = `Показано: ${list.length} треков • Всего голосов: 👍 ${totalUp} / 👎 ${totalDn}`;
+
+      document.getElementById('grid').innerHTML = list.map(t => {
+        const isUp = t.up.includes(voterId);
+        const isDn = t.down.includes(voterId);
+        return `
+          <div class="item ${t.banned?'banned':''}">
+            <div style="min-width:0;">
+              <div style="font-size:12px; color:var(--gold); font-weight:700;">${esc(t.artist)}</div>
+              <div style="font-size:14px; font-weight:700;">${esc(t.title)}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="vbtn ${isUp?'up-on':''}" onclick="vote('${esc(t.id)}','up')">👍 ${t.up.length || ''}</button>
+              <button class="vbtn ${isDn?'dn-on':''}" onclick="vote('${esc(t.id)}','down')">👎 ${t.down.length || ''}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function searchSuggest() {
+      const q = document.getElementById('sugQuery').value.trim();
+      if (q.length < 2) return;
+      const box = document.getElementById('sugResults');
+      box.innerHTML = '<div style="color:var(--muted); font-size:13px;">🔎 Ищу на YouTube...</div>';
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&include_youtube=true`).then(r => r.json()).catch(() => null);
+      const hits = [...(res?.youtube || []), ...(res?.local || [])].slice(0, 6);
+      window._sugHits = hits;
+      box.innerHTML = hits.length ? hits.map((h, i) => `
+        <div class="item">
+          <div style="min-width:0;">
+            <div style="font-weight:700;">${esc(h.artist)} — ${esc(h.title)}</div>
+            <div style="font-size:12px; color:var(--muted);">${h.source === 'local' ? 'Уже есть в базе!' : '🌐 YouTube'}</div>
+          </div>
+          <button class="btn" onclick="submitSug(${i})">➕ Предложить</button>
+        </div>
+      `).join('') : '<div style="color:var(--muted); font-size:13px;">Ничего не найдено</div>';
+    }
+    document.getElementById('sugQuery').addEventListener('keydown', e => { if (e.key === 'Enter') searchSuggest(); });
+
+    async function submitSug(i) {
+      const h = (window._sugHits || [])[i];
+      if (!h) return;
+      const r = await fetch('/api/review/suggest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ voter_id: voterId, artist: h.artist, title: h.title, url: h.url || null }),
+      });
+      if (r.ok) {
+        toast('✅ Песня добавлена в список предложений!');
+        document.getElementById('sugResults').innerHTML = '';
+        document.getElementById('sugQuery').value = '';
+        load();
+      }
+    }
+
+    function renderSuggestions() {
+      const sugs = data.suggestions || [];
+      const wrap = document.getElementById('sugListWrap');
+      wrap.style.display = sugs.length ? 'block' : 'none';
+      document.getElementById('sugList').innerHTML = sugs.map(s => `
+        <div class="item">
+          <div><b>${esc(s.artist)}</b> — ${esc(s.title)}</div>
+          <span style="font-size:12px; color:var(--gold); font-weight:700;">✨ Новая</span>
+        </div>
+      `).join('');
+    }
+
+    load();
+  </script>
+</body>
+</html>

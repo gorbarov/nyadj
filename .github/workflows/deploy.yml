@@ -1,0 +1,56 @@
+name: Deploy ny.gorbarov.ru on tag
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Prepare release archive
+        run: |
+          TAG="${GITHUB_REF_NAME:-manual-$(date +%Y%m%d-%H%M)}"
+          echo "RELEASE_TAG=${TAG}" >> "$GITHUB_ENV"
+          tar --exclude='.git' --exclude='.github' --exclude='data/media' --exclude='data/lyrics' \
+              -czf /tmp/release.tgz .
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.SERVER_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Upload & activate release (no root, user systemd)
+        run: |
+          TARGET="nyadj@82.148.28.239"
+          scp -o StrictHostKeyChecking=yes /tmp/release.tgz "${TARGET}:/tmp/nyadj-${RELEASE_TAG}.tgz"
+          ssh -o StrictHostKeyChecking=yes "${TARGET}" "
+            set -euo pipefail
+            REL_DIR=/opt/nyadj/releases/${RELEASE_TAG}
+            mkdir -p \"\${REL_DIR}\"
+            tar -xzf \"/tmp/nyadj-${RELEASE_TAG}.tgz\" -C \"\${REL_DIR}\"
+            rm -f \"/tmp/nyadj-${RELEASE_TAG}.tgz\"
+            /opt/nyadj/venv/bin/pip install -q -r \"\${REL_DIR}/requirements.txt\"
+            ln -sfn \"\${REL_DIR}\" /opt/nyadj/current
+            cp \"\${REL_DIR}/deploy/nyadj.service\" ~/.config/systemd/user/nyadj.service
+            systemctl --user daemon-reload
+            systemctl --user restart nyadj.service
+            sleep 2
+            curl -fsS http://127.0.0.1:4061/api/state >/dev/null
+            # Keep last 5 releases
+            ls -1dt /opt/nyadj/releases/* | tail -n +6 | xargs -r rm -rf
+            echo \"Deployed ${RELEASE_TAG} successfully!\"
+          "
+
+      - name: Public smoke check
+        run: |
+          curl -fsS https://ny.gorbarov.ru/api/state | grep -q '"party_title"'

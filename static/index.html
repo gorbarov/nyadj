@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Включи Би-2 • Центр управления</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #fbbf24;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 65%);
+      color: var(--text);
+      padding: 28px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap { max-width: 980px; width: 100%; }
+    h1 { margin: 0 0 8px; font-size: 32px; }
+    .sub { color: var(--muted); margin: 0 0 24px; font-size: 16px; }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+    }
+    .pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 14px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card h2 { margin: 0; font-size: 21px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff; font-weight: 700; padding: 13px 18px; border-radius: 14px;
+      font-size: 16px;
+    }
+    .btn.blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+    .qr-box {
+      background: #fff; padding: 10px; border-radius: 14px; width: 160px; height: 160px;
+      align-self: center; display: flex; align-items: center; justify-content: center;
+    }
+    .qr-box img { width: 100%; height: 100%; }
+    code {
+      background: rgba(0,0,0,0.35); padding: 4px 8px; border-radius: 8px;
+      font-size: 13px; color: var(--gold); word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎄 «Включи Би-2» — Новогодний Автодиджей</h1>
+    <p class="sub">Открой экран ТВ на ноутбуке (подключённом к микшеру и телевизору), а пульт — на своём Android по Wi-Fi.</p>
+
+    <div class="stats" id="stats">
+      <div class="pill">⏳ Загрузка статуса...</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>📺 1. Экран ТВ + Звук</h2>
+        <p>Открывай на Windows-ноуте во весь экран (F11). Играет музыку с кроссфейдом, показывает караоке и QR для гостей.</p>
+        <a class="btn" href="/tv">Открыть экран ТВ →</a>
+        <code id="tvUrl">/tv</code>
+      </div>
+
+      <div class="card">
+        <h2>🎛 2. Пульт диджея (Android)</h2>
+        <p>Отсканируй телефоном. PIN по умолчанию: <b>2027</b>. Переключение настроений, попурри, тост, кнопка Олейника и заказы.</p>
+        <div class="qr-box"><img src="/api/qr/admin.svg" alt="QR Admin" /></div>
+        <a class="btn blue" href="/admin">Открыть пульт →</a>
+        <code id="adminUrl">/admin</code>
+      </div>
+
+      <div class="card">
+        <h2>📱 3. Гостевой заказ (QR)</h2>
+        <p>Этот же QR светится на телевизоре. Гости предлагают песни и голосуют 🔥 — без риска сломать музыку.</p>
+        <div class="qr-box"><img src="/api/qr/guest.svg" alt="QR Guest" /></div>
+        <a class="btn green" href="/guest">Открыть страницу гостей →</a>
+        <code id="guestUrl">/guest</code>
+      </div>
+
+      <div class="card">
+        <h2>📝 4. Согласование плейлиста</h2>
+        <p>Отправь хозяину вечеринки и друзьям до 31-го: лайки 👍, дизлайки 👎 и добавление новых песен с YouTube.</p>
+        <a class="btn" href="/review">Открыть согласование →</a>
+        <code>/review</code>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function init() {
+      const [info, st] = await Promise.all([
+        fetch('/api/info').then(r => r.json()),
+        fetch('/api/state').then(r => r.json()),
+      ]);
+      document.getElementById('tvUrl').textContent = info.tv_url;
+      document.getElementById('adminUrl').textContent = info.admin_url;
+      document.getElementById('guestUrl').textContent = info.guest_url;
+      document.getElementById('stats').innerHTML = `
+        <div class="pill">📡 Локальный адрес: <b>${info.ip}:${info.port}</b></div>
+        <div class="pill">🎵 Готовых треков в базе: <b>${st.library_count}</b> / ${st.seed_count}</div>
+        <div class="pill">📺 ТВ-плеер: <b>${st.tv_connected ? 'подключён 🟢' : 'ещё не открыт ⚪'}</b></div>
+      `;
+    }
+    init();
+  </script>
+</body>
+</html>

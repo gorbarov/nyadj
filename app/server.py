@@ -1,0 +1,807 @@
+"""FastAPI + WebSocket server for Включи Би-2 (NY AutoDJ)."""
+from __future__ import annotations
+
+import asyncio
+import io
+import json
+import os
+import time
+from typing import Any
+
+import segno
+from fastapi import FastAPI, Header, HTTPException, Query, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from .autodj import AutoDJState
+from .config import DATA_DIR, MEDIA_DIR, STATIC_DIR, get_local_ip, save_settings
+from .downloader import prepare_on_demand_track, search_youtube
+import json
+
+REVIEW_PATH = DATA_DIR / "review_votes.json"
+
+
+def _load_review() -> dict[str, Any]:
+    if REVIEW_PATH.exists():
+        try:
+            return json.loads(REVIEW_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"votes": {}, "suggestions": []}
+
+
+def _save_review(data: dict[str, Any]) -> None:
+    REVIEW_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+app = FastAPI(title="Включи Би-2 • Новогодний Автодиджей")
+state = AutoDJState()
+
+
+class ConnectionHub:
+    def __init__(self) -> None:
+        self.clients: dict[WebSocket, str] = {}
+
+    async def connect(self, ws: WebSocket, role: str) -> None:
+        await ws.accept()
+        self.clients[ws] = role
+        if role == "tv":
+            state.tv_connected = True
+            await self.broadcast_state()
+
+    def disconnect(self, ws: WebSocket) -> None:
+        role = self.clients.pop(ws, None)
+        if role == "tv":
+            state.tv_connected = any(r == "tv" for r in self.clients.values())
+
+    async def broadcast(self, message: dict[str, Any]) -> None:
+        dead: list[WebSocket] = []
+        for ws in list(self.clients.keys()):
+            try:
+                await ws.send_json(message)
+            except Exception:
+                dead.append(ws)
+        for ws in dead:
+            self.disconnect(ws)
+
+    async def broadcast_state(self) -> None:
+        await self.broadcast({"type": "state", "data": state.get_public_state()})
+
+    async def send_to_tv(self, message: dict[str, Any]) -> None:
+        dead: list[WebSocket] = []
+        for ws, role in list(self.clients.items()):
+            if role != "tv":
+                continue
+            try:
+                await ws.send_json(message)
+            except Exception:
+                dead.append(ws)
+        for ws in dead:
+            self.disconnect(ws)
+
+
+hub = ConnectionHub()
+
+
+# --- Auth helper ---
+
+def check_admin_pin(pin: str | None, require_owner: bool = False) -> str:
+    if not pin:
+        raise HTTPException(status_code=401, detail="Нужен PIN-код диджея")
+    owner_pin = str(state.settings.get("admin_pin", "2027"))
+    if pin == owner_pin:
+        return "owner"
+    if not require_owner:
+        for dj in state.list_co_djs():
+            if str(dj.get("pin", "")).strip() == pin:
+                return "co_dj"
+    raise HTTPException(status_code=403, detail="Неверный PIN-код")
+
+
+# --- Static & Pages ---
+
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+def _serve_page(filename: str) -> HTMLResponse:
+    path = STATIC_DIR / filename
+    if not path.exists():
+        raise HTTPException(status_code=404, detail=f"Missing page {filename}")
+    return HTMLResponse(path.read_text(encoding="utf-8"))
+
+
+@app.get("/", response_class=HTMLResponse)
+async def home_page() -> HTMLResponse:
+    return _serve_page("index.html")
+
+
+@app.get("/tv", response_class=HTMLResponse)
+async def tv_page() -> HTMLResponse:
+    return _serve_page("tv.html")
+
+
+@app.get("/admin", response_class=HTMLResponse)
+async def admin_page() -> HTMLResponse:
+    return _serve_page("admin.html")
+
+
+@app.get("/guest", response_class=HTMLResponse)
+async def guest_page() -> HTMLResponse:
+    return _serve_page("guest.html")
+
+
+@app.get("/review", response_class=HTMLResponse)
+async def review_page() -> HTMLResponse:
+    return _serve_page("review.html")
+
+
+# --- Media & QR ---
+
+@app.get("/media/{track_id}")
+async def serve_media(track_id: str) -> FileResponse:
+    track = state.library.get(track_id)
+    if not track or not track.get("file"):
+        raise HTTPException(status_code=404, detail="Track audio file not found")
+    full_path = MEDIA_DIR / track["file"]
+    if not full_path.exists():
+        raise HTTPException(status_code=404, detail="Audio file missing on disk")
+    return FileResponse(full_path, media_type="audio/mpeg")
+
+
+def _public_base_url() -> str:
+    env_url = os.environ.get("PUBLIC_BASE_URL", "").strip().rstrip("/")
+    if env_url:
+        return env_url
+    ip = get_local_ip()
+    port = int(state.settings.get("port", 8080))
+    return f"http://{ip}:{port}"
+
+
+@app.get("/api/info")
+async def get_network_info() -> dict[str, Any]:
+    base = _public_base_url()
+    ip = get_local_ip()
+    port = int(state.settings.get("port", 8080))
+    return {
+        "ip": ip,
+        "port": port,
+        "guest_url": f"{base}/guest",
+        "admin_url": f"{base}/admin",
+        "tv_url": f"{base}/tv",
+        "review_url": f"{base}/review",
+    }
+
+
+@app.get("/api/qr/{target}.svg")
+async def get_qr_svg(target: str) -> Response:
+    if target not in ("guest", "admin", "tv", "review"):
+        raise HTTPException(status_code=404, detail="Unknown QR target")
+    url = f"{_public_base_url()}/{target}"
+    qr = segno.make(url, error="m")
+    buf = io.BytesIO()
+    qr.save(buf, kind="svg", scale=6, border=2, dark="#111827", light="#ffffff")
+    return Response(content=buf.getvalue(), media_type="image/svg+xml")
+
+
+@app.get("/api/state")
+async def api_state() -> dict[str, Any]:
+    state.ensure_next_item()
+    return state.get_public_state()
+
+
+# --- Search (Local Library + Seed + YouTube) ---
+
+def _norm_search(text: str) -> str:
+    return text.lower().replace("ё", "е").replace("!", "").replace("?", "").strip()
+
+
+@app.get("/api/search")
+async def api_search(
+    q: str = Query(..., min_length=2),
+    include_youtube: bool = Query(True),
+) -> dict[str, Any]:
+    ql = _norm_search(q)
+    local_hits: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    for t in state.library.values():
+        hay = _norm_search(f"{t['artist']} {t['title']} {' '.join(t.get('tags', []))}")
+        if ql in hay:
+            local_hits.append({
+                "source": "local",
+                "id": t["id"],
+                "artist": t["artist"],
+                "title": t["title"],
+                "duration": int(t.get("duration") or 0),
+                "block": t.get("block", ""),
+                "ready": True,
+            })
+            seen_ids.add(t["id"])
+
+    # Also match playlist seed entries not yet downloaded
+    for t in state.seed_tracks.values():
+        if t["id"] in seen_ids:
+            continue
+        hay = _norm_search(f"{t['artist']} {t['title']}")
+        if ql in hay:
+            local_hits.append({
+                "source": "seed",
+                "id": t["id"],
+                "artist": t["artist"],
+                "title": t["title"],
+                "duration": 0,
+                "block": t.get("block", ""),
+                "url": t.get("search_query", f"{t['artist']} - {t['title']}"),
+                "ready": False,
+            })
+
+    yt_hits: list[dict[str, Any]] = []
+    if include_youtube and len(local_hits) < 10:
+        yt_hits = await search_youtube(q.strip(), limit=8)
+
+    return {"local": local_hits[:15], "youtube": yt_hits}
+
+
+# --- Guest Endpoints ---
+
+class GuestRequestIn(BaseModel):
+    guest_id: str
+    guest_name: str
+    source: str  # local | seed | youtube
+    track_id: str
+    artist: str
+    title: str
+    url: str | None = None
+
+
+class GuestVoteIn(BaseModel):
+    guest_id: str
+
+
+@app.get("/api/guest/catalog")
+async def api_guest_catalog(block: str = Query("hit")) -> dict[str, Any]:
+    """Return browsable catalog grouped by mood/block for guests (excluding banned tracks)."""
+    banned = set(state.settings.get("banned_ids", []))
+    merged: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    for tid, t in state.library.items():
+        if tid in banned:
+            continue
+        merged.append({
+            "source": "local",
+            "id": tid,
+            "artist": t["artist"],
+            "title": t["title"],
+            "block": t.get("block", "singalong"),
+            "tags": t.get("tags", []),
+        })
+        seen.add(tid)
+
+    for tid, t in state.seed_tracks.items():
+        if tid in banned or tid in seen:
+            continue
+        merged.append({
+            "source": "seed",
+            "id": tid,
+            "artist": t["artist"],
+            "title": t["title"],
+            "block": t.get("block", "singalong"),
+            "tags": t.get("tags", []),
+            "url": t.get("search_query", f"{t['artist']} - {t['title']}"),
+        })
+
+    if block == "hit":
+        filtered = [x for x in merged if "hit" in x.get("tags", []) or x["source"] == "local"]
+    elif block == "all":
+        filtered = merged
+    else:
+        filtered = [x for x in merged if x["block"] == block]
+
+    filtered.sort(key=lambda x: (x["source"] != "local", x["artist"].lower(), x["title"].lower()))
+    blocks_list = [{"id": "hit", "emoji": "🔥", "name": "Главные хиты"}]
+    for bid, meta in state.blocks_meta.items():
+        blocks_list.append({"id": bid, "emoji": meta.get("emoji", "🎵"), "name": meta.get("name", bid).split("(")[0].strip()})
+    return {"blocks": blocks_list, "tracks": filtered[:60], "total": len(filtered)}
+
+
+@app.post("/api/guest/request")
+async def guest_request(body: GuestRequestIn) -> dict[str, Any]:
+    req, message = state.submit_guest_request(
+        guest_id=body.guest_id,
+        guest_name=body.guest_name,
+        source=body.source,
+        track_id=body.track_id,
+        artist=body.artist,
+        title=body.title,
+        url=body.url,
+    )
+    if not req:
+        raise HTTPException(status_code=429, detail=message)
+    await hub.broadcast_state()
+    return {"ok": True, "message": message, "request": req}
+
+
+@app.post("/api/guest/vote/{req_id}")
+async def guest_vote(req_id: str, body: GuestVoteIn) -> dict[str, Any]:
+    req = state.toggle_vote(req_id, body.guest_id)
+    if not req:
+        raise HTTPException(status_code=404, detail="Заявка не найдена или уже обработана")
+    await hub.broadcast_state()
+    return {"ok": True, "request": req}
+
+
+# --- Playlist Review & Approval (/review) ---
+
+class ReviewVoteIn(BaseModel):
+    voter_id: str
+    track_id: str
+    vote: str  # up | down | clear
+
+
+class ReviewSuggestIn(BaseModel):
+    voter_id: str
+    artist: str
+    title: str
+    url: str | None = None
+    block: str = "singalong"
+
+
+@app.get("/api/review/data")
+async def api_review_data() -> dict[str, Any]:
+    rev = _load_review()
+    votes_map = rev.get("votes", {})
+    banned = set(state.settings.get("banned_ids", []))
+    tracks = []
+    for tid, t in state.seed_tracks.items():
+        tv = votes_map.get(tid, {})
+        tracks.append({
+            "id": tid,
+            "artist": t["artist"],
+            "title": t["title"],
+            "block": t.get("block", "singalong"),
+            "lang": t.get("lang", "ru"),
+            "downloaded": tid in state.library,
+            "banned": tid in banned,
+            "up": tv.get("up", []),
+            "down": tv.get("down", []),
+        })
+    return {
+        "blocks": state.blocks_meta,
+        "tracks": tracks,
+        "suggestions": rev.get("suggestions", []),
+    }
+
+
+@app.post("/api/review/vote")
+async def api_review_vote(body: ReviewVoteIn) -> dict[str, Any]:
+    rev = _load_review()
+    votes_map = rev.setdefault("votes", {})
+    tv = votes_map.setdefault(body.track_id, {"up": [], "down": []})
+    vid = body.voter_id[:40]
+    if vid in tv["up"]:
+        tv["up"].remove(vid)
+    if vid in tv["down"]:
+        tv["down"].remove(vid)
+    if body.vote == "up":
+        tv["up"].append(vid)
+    elif body.vote == "down":
+        tv["down"].append(vid)
+    _save_review(rev)
+    return {"ok": True, "up": len(tv["up"]), "down": len(tv["down"])}
+
+
+@app.post("/api/review/suggest")
+async def api_review_suggest(body: ReviewSuggestIn) -> dict[str, Any]:
+    rev = _load_review()
+    sugs = rev.setdefault("suggestions", [])
+    item = {
+        "id": f"sug_{int(time.time()*1000) % 1000000}",
+        "artist": body.artist.strip()[:60],
+        "title": body.title.strip()[:80],
+        "url": body.url,
+        "block": body.block,
+        "up": [body.voter_id[:40]],
+        "created_at": time.time(),
+    }
+    sugs.insert(0, item)
+    _save_review(rev)
+    return {"ok": True, "item": item}
+
+
+# --- Admin Endpoints ---
+
+class AuthIn(BaseModel):
+    pin: str
+
+
+@app.post("/api/admin/auth")
+async def admin_auth(body: AuthIn) -> dict[str, Any]:
+    role = check_admin_pin(body.pin)
+    return {"ok": True, "role": role}
+
+
+class AdminCommandIn(BaseModel):
+    action: str
+    value: Any = None
+
+
+@app.post("/api/admin/command")
+async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) -> dict[str, Any]:
+    role = check_admin_pin(x_pin)
+    act = body.action
+    val = body.value
+
+    if act == "play":
+        if not state.current_item:
+            if not state.start_or_advance():
+                raise HTTPException(status_code=400, detail="Библиотека пуста! Сначала скачай треки (prepare_library.py) или закажи через поиск.")
+            await hub.send_to_tv({"type": "tv_cmd", "action": "load_and_play", "item": state.current_item, "nonce": state.play_nonce})
+        else:
+            state.paused = False
+            await hub.send_to_tv({"type": "tv_cmd", "action": "resume"})
+
+    elif act == "pause":
+        state.paused = True
+        await hub.send_to_tv({"type": "tv_cmd", "action": "pause"})
+
+    elif act == "toggle_play":
+        if not state.current_item:
+            if not state.start_or_advance():
+                raise HTTPException(status_code=400, detail="Нет скачанных треков в библиотеке.")
+            await hub.send_to_tv({"type": "tv_cmd", "action": "load_and_play", "item": state.current_item, "nonce": state.play_nonce})
+        else:
+            state.paused = not state.paused
+            await hub.send_to_tv({"type": "tv_cmd", "action": "pause" if state.paused else "resume"})
+
+    elif act == "toast_duck":
+        state.ducked = not state.ducked
+        await hub.send_to_tv({
+            "type": "tv_cmd",
+            "action": "set_duck",
+            "ducked": state.ducked,
+            "duck_volume": state.settings.get("duck_volume", 0.15),
+        })
+
+    elif act == "next":
+        item = state.start_or_advance()
+        if item:
+            await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": item, "nonce": state.play_nonce})
+
+    elif act == "jump_chorus":
+        if state.current_item:
+            target_sec = max(state.current_item.get("chorus_start", 0.0), state.current_item.get("start_sec", 0.0))
+            await hub.send_to_tv({"type": "tv_cmd", "action": "seek", "sec": target_sec})
+
+    elif act == "seek":
+        if state.current_item and val is not None:
+            sec = max(0.0, min(float(state.current_item.get("duration", 300.0)) - 1.0, float(val)))
+            await hub.send_to_tv({"type": "tv_cmd", "action": "seek", "sec": sec})
+
+    elif act == "reroll_next":
+        state.reroll_next()
+
+    elif act == "extend_full":
+        if state.extend_current_to_end():
+            await hub.send_to_tv({"type": "tv_cmd", "action": "extend_full", "end_sec": state.current_item["end_sec"]})
+
+    elif act == "set_cue":
+        if isinstance(val, dict):
+            state.set_current_cue(str(val.get("kind", "chorus")), val.get("sec"))
+        else:
+            state.set_current_cue(str(val or "chorus"))
+        if state.current_item:
+            await hub.send_to_tv({"type": "tv_cmd", "action": "extend_full", "end_sec": state.current_item["end_sec"]})
+
+    elif act == "set_mood":
+        state.set_mood(str(val))
+
+    elif act == "set_mode":
+        state.set_playback_mode(str(val))
+
+    elif act == "set_volume":
+        state.volume = max(0.0, min(1.0, float(val)))
+        state.save_runtime_state()
+        await hub.send_to_tv({"type": "tv_cmd", "action": "set_volume", "volume": state.volume})
+
+    elif act == "toggle_karaoke":
+        state.karaoke_enabled = not state.karaoke_enabled
+        state.save_runtime_state()
+
+    elif act == "shift_lyrics":
+        if val == "reset" or val == 0:
+            state.lyrics_offset = 0.0
+        else:
+            state.lyrics_offset = max(-30.0, min(30.0, round(state.lyrics_offset + float(val), 1)))
+
+    elif act == "toggle_ban":
+        state.toggle_ban(str(val))
+
+    elif act == "remove_queue":
+        state.remove_priority(str(val))
+
+    elif act == "trigger_special":
+        await _trigger_special_button(str(val))
+
+    elif act == "set_co_dj":
+        if role != "owner":
+            raise HTTPException(status_code=403, detail="Только главный диджей может выдавать доступ")
+        pin_str = str(val or "").strip()
+        state.update_co_dj(pin_str)
+
+    elif act == "add_co_dj":
+        if role != "owner":
+            raise HTTPException(status_code=403, detail="Только главный диджей может выдавать доступ")
+        if isinstance(val, dict):
+            state.add_co_dj(str(val.get("name", "Диджей")), str(val.get("pin", "")))
+
+    elif act == "remove_co_dj":
+        if role != "owner":
+            raise HTTPException(status_code=403, detail="Только главный диджей может отзывать доступ")
+        state.remove_co_dj(str(val or ""))
+
+    elif act == "reset_history":
+        if role != "owner":
+            raise HTTPException(status_code=403, detail="Только главный диджей может сбросить историю")
+        state.played_ids = []
+        state.wave_index = 0
+        state.save_runtime_state()
+
+    elif act == "reload_library":
+        state.reload_library()
+        state.ensure_next_item()
+
+    else:
+        raise HTTPException(status_code=400, detail=f"Неизвестная команда: {act}")
+
+    await hub.broadcast_state()
+    return {"ok": True}
+
+
+async def _trigger_special_button(btn_id: str) -> None:
+    btn = next((b for b in state.settings.get("special_buttons", []) if b["id"] == btn_id), None)
+    if not btn:
+        raise HTTPException(status_code=404, detail="Кнопка не найдена")
+
+    chosen_track = None
+    for tid in btn.get("track_ids", []):
+        if tid in state.library:
+            chosen_track = state.library[tid]
+            break
+
+    if not chosen_track:
+        # On-demand download fallback!
+        tid = btn["track_ids"][0] if btn.get("track_ids") else f"special_{btn_id}"
+        chosen_track = await prepare_on_demand_track(
+            track_id=tid,
+            artist=btn.get("artist") or btn["label"],
+            title=btn.get("title") or btn.get("fallback_query", btn["label"]),
+            url_or_query=btn.get("fallback_query", btn["label"]),
+            block="electronic",
+            default_mode=btn.get("mode", "popurri"),
+        )
+        if not chosen_track:
+            raise HTTPException(status_code=503, detail="Не удалось найти/скачать спецтрек")
+        state.add_track_to_library(chosen_track)
+
+    if btn.get("play_immediately"):
+        item = state._build_queue_item(
+            chosen_track,
+            mode_override=btn.get("mode", "dance"),
+            banner=btn.get("banner"),
+            is_priority=True,
+        )
+        state.start_or_advance(force_item=item)
+        await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": state.current_item, "nonce": state.play_nonce})
+    else:
+        state.enqueue_priority(
+            chosen_track,
+            position="next",
+            mode_override=btn.get("mode", "dance"),
+            banner=btn.get("banner"),
+        )
+
+
+class EnqueueIn(BaseModel):
+    source: str  # local | seed | youtube
+    track_id: str
+    artist: str
+    title: str
+    url: str | None = None
+    position: str = "next"  # next | back | now
+    requested_by: str | None = None
+
+
+@app.post("/api/admin/enqueue")
+async def admin_enqueue(body: EnqueueIn, x_pin: str | None = Header(None)) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    track = state.library.get(body.track_id)
+    if not track:
+        query_or_url = body.url or f"{body.artist} - {body.title} official audio"
+        track = await prepare_on_demand_track(
+            track_id=body.track_id,
+            artist=body.artist,
+            title=body.title,
+            url_or_query=query_or_url,
+        )
+        if not track:
+            raise HTTPException(status_code=502, detail="Не удалось скачать трек (проверь VPN/YouTube)")
+        state.add_track_to_library(track)
+
+    if body.position == "now":
+        item = state._build_queue_item(track, requested_by=body.requested_by, is_priority=True)
+        state.start_or_advance(force_item=item)
+        await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": state.current_item, "nonce": state.play_nonce})
+    else:
+        state.enqueue_priority(track, requested_by=body.requested_by, position=body.position)
+
+    await hub.broadcast_state()
+    return {"ok": True}
+
+
+class LibraryAddIn(BaseModel):
+    track_id: str
+    artist: str
+    title: str
+    url: str | None = None
+    block: str = "singalong"
+
+
+@app.get("/api/admin/library")
+async def admin_list_library(
+    block: str = Query("all"),
+    q: str = Query(""),
+    x_pin: str | None = Header(None),
+) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    banned = set(state.settings.get("banned_ids", []))
+    played = set(state.played_ids)
+    ql = _norm_search(q)
+
+    merged: dict[str, dict[str, Any]] = {}
+    for tid, t in state.seed_tracks.items():
+        merged[tid] = {
+            "id": tid,
+            "artist": t["artist"],
+            "title": t["title"],
+            "block": t.get("block", "singalong"),
+            "lang": t.get("lang", "ru"),
+            "downloaded": tid in state.library,
+            "banned": tid in banned,
+            "played": tid in played,
+            "url": t.get("search_query", f"{t['artist']} - {t['title']}"),
+        }
+    for tid, t in state.library.items():
+        if tid not in merged:
+            merged[tid] = {
+                "id": tid,
+                "artist": t["artist"],
+                "title": t["title"],
+                "block": t.get("block", "request"),
+                "lang": t.get("lang", "ru"),
+                "downloaded": True,
+                "banned": tid in banned,
+                "played": tid in played,
+                "url": None,
+            }
+
+    items = list(merged.values())
+    if block == "banned":
+        items = [x for x in items if x["banned"]]
+    elif block == "downloaded":
+        items = [x for x in items if x["downloaded"]]
+    elif block and block != "all":
+        items = [x for x in items if x["block"] == block]
+
+    if ql:
+        items = [x for x in items if ql in _norm_search(f"{x['artist']} {x['title']}")]
+
+    items.sort(key=lambda x: (not x["downloaded"], x["banned"], x["artist"].lower(), x["title"].lower()))
+    return {"total": len(items), "tracks": items[:150]}
+
+
+@app.post("/api/admin/library/add")
+async def admin_library_add(body: LibraryAddIn, x_pin: str | None = Header(None)) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    track = state.library.get(body.track_id)
+    if not track:
+        query_or_url = body.url or f"{body.artist} - {body.title} official audio"
+        track = await prepare_on_demand_track(
+            track_id=body.track_id,
+            artist=body.artist,
+            title=body.title,
+            url_or_query=query_or_url,
+            block=body.block,
+        )
+        if not track:
+            raise HTTPException(status_code=502, detail="Не удалось скачать трек с YouTube")
+    state.add_track_permanently(track, body.block)
+    await hub.broadcast_state()
+    return {"ok": True, "track": track}
+
+
+class ApproveIn(BaseModel):
+    position: str = "next"  # next | back
+
+
+@app.post("/api/admin/requests/{req_id}/approve")
+async def admin_approve_request(req_id: str, body: ApproveIn, x_pin: str | None = Header(None)) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    req = next((r for r in state.guest_requests if r["id"] == req_id), None)
+    if not req:
+        raise HTTPException(status_code=404, detail="Заявка не найдена")
+
+    track = state.library.get(req["track_id"])
+    if not track:
+        req["status"] = "downloading"
+        await hub.broadcast_state()
+        query_or_url = req.get("url") or f"{req['artist']} - {req['title']} official audio"
+        track = await prepare_on_demand_track(
+            track_id=req["track_id"],
+            artist=req["artist"],
+            title=req["title"],
+            url_or_query=query_or_url,
+        )
+        if not track:
+            req["status"] = "pending"
+            await hub.broadcast_state()
+            raise HTTPException(status_code=502, detail="Не удалось скачать трек с YouTube")
+        state.add_track_to_library(track)
+
+    req["status"] = "approved"
+    banner = "🐟 Привет Олейнику!" if "ОЛЕЙНИК" in (req.get("guest_name") or "").upper() else None
+    state.enqueue_priority(track, requested_by=req["guest_name"], position=body.position, banner=banner)
+    state.save_runtime_state()
+    await hub.broadcast_state()
+    return {"ok": True}
+
+
+@app.post("/api/admin/requests/{req_id}/reject")
+async def admin_reject_request(req_id: str, x_pin: str | None = Header(None)) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    req = next((r for r in state.guest_requests if r["id"] == req_id), None)
+    if not req:
+        raise HTTPException(status_code=404, detail="Заявка не найдена")
+    req["status"] = "rejected"
+    state.save_runtime_state()
+    await hub.broadcast_state()
+    return {"ok": True}
+
+
+# --- WebSocket ---
+
+@app.websocket("/ws")
+async def websocket_endpoint(ws: WebSocket, role: str = "guest") -> None:
+    state.ensure_next_item()
+    await hub.connect(ws, role)
+    try:
+        if role != "tv":
+            await ws.send_json({"type": "state", "data": state.get_public_state()})
+        while True:
+            msg = await ws.receive_json()
+            mtype = msg.get("type")
+            if role == "tv":
+                if mtype == "progress":
+                    state.progress_sec = float(msg.get("sec", 0.0))
+                    # Lightweight progress broadcast to admins & guests
+                    await hub.broadcast({
+                        "type": "progress",
+                        "sec": round(state.progress_sec, 2),
+                        "paused": bool(msg.get("paused", state.paused)),
+                    })
+                elif mtype == "need_next":
+                    item = state.start_or_advance()
+                    if item:
+                        await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": item, "nonce": state.play_nonce})
+                        await hub.broadcast_state()
+                elif mtype == "tv_ready":
+                    if state.current_item and not state.paused:
+                        await hub.send_to_tv({"type": "tv_cmd", "action": "load_and_play", "item": state.current_item, "nonce": state.play_nonce})
+            elif mtype == "ping":
+                await ws.send_json({"type": "pong", "ts": time.time()})
+    except WebSocketDisconnect:
+        hub.disconnect(ws)
+        if role == "tv":
+            await hub.broadcast_state()
+    except Exception:
+        hub.disconnect(ws)
