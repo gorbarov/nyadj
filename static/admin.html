@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Пульт диджея • Включи Би-2</title>
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/png" href="/static/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <title>Пульт диджея • Новый год</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -143,10 +149,14 @@
 
   <div class="topbar">
     <div>
-      <div style="font-weight:900; font-size:16px;">🎛 Включи Би-2</div>
+      <div style="font-weight:900; font-size:16px;">🎛 Пульт диджея</div>
       <div style="font-size:12px; color:#94a3b8;" id="tvStatus">ТВ: проверяю...</div>
     </div>
-    <div class="status-pill" id="pilotPill">АВТОПИЛОТ 🟢</div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button id="btnInstallPwa" onclick="installPwa()" style="display:none; border:none; border-radius:999px; padding:5px 10px; font-size:12px; font-weight:800; background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; cursor:pointer;">📲 App</button>
+      <button id="btnNotif" onclick="toggleNotifications()" style="border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:5px 9px; font-size:13px; background:rgba(255,255,255,0.08); color:#fff; cursor:pointer;" title="Уведомления о новых заявках">🔕</button>
+      <div class="status-pill" id="pilotPill">АВТОПИЛОТ 🟢</div>
+    </div>
   </div>
 
   <div class="container">
@@ -316,6 +326,67 @@
     let role = 'owner';
     let curState = null;
     let lastTrackUid = null;
+    let swReg = null;
+    let deferredInstall = null;
+    let notifEnabled = localStorage.getItem('nydj_notif') === '1';
+    let seenReqIds = new Set();
+    let reqsInitialized = false;
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then((reg) => { swReg = reg; }).catch(() => {});
+      navigator.serviceWorker.addEventListener('message', (ev) => {
+        if (ev.data && ev.data.type === 'open_requests') switchTab('requests');
+      });
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstall = e;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.style.display = 'inline-block';
+    });
+    async function installPwa() {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      await deferredInstall.userChoice;
+      deferredInstall = null;
+      document.getElementById('btnInstallPwa').style.display = 'none';
+    }
+    function updateNotifBtn() {
+      const b = document.getElementById('btnNotif');
+      if (!b) return;
+      const granted = ('Notification' in window) && Notification.permission === 'granted' && notifEnabled;
+      b.textContent = granted ? '🔔' : '🔕';
+      b.style.borderColor = granted ? '#fbbf24' : 'rgba(255,255,255,0.18)';
+    }
+    async function toggleNotifications() {
+      if (!('Notification' in window)) { notify('Браузер не поддерживает уведомления'); return; }
+      if (Notification.permission !== 'granted') {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') { notify('Уведомления запрещены в настройках браузера'); updateNotifBtn(); return; }
+        notifEnabled = true;
+      } else {
+        notifEnabled = !notifEnabled;
+      }
+      localStorage.setItem('nydj_notif', notifEnabled ? '1' : '0');
+      updateNotifBtn();
+      notify(notifEnabled ? '🔔 Уведомления о заявках включены!' : '🔕 Уведомления выключены');
+    }
+    function pushRequestAlert(req) {
+      if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+      if (!notifEnabled || !('Notification' in window) || Notification.permission !== 'granted') return;
+      const title = '🎶 Новая заявка из зала!';
+      const opts = {
+        body: `${req.artist} — ${req.title} (🔥 ${req.votes.length})`,
+        icon: '/static/icon-192.png',
+        badge: '/static/icon-192.png',
+        tag: 'nyadj-req-' + req.id,
+        vibrate: [150, 80, 150],
+      };
+      if (swReg && swReg.showNotification) swReg.showNotification(title, opts);
+      else new Notification(title, opts);
+    }
+    updateNotifBtn();
+    if (location.hash === '#requests') setTimeout(() => switchTab('requests'), 300);
 
     function notify(text) {
       const el = document.getElementById('toastMsg');
@@ -471,11 +542,27 @@
         <button class="btn sm ${st.mood === id ? 'active' : ''}" onclick="cmd('set_mood','${id}')">${label}</button>
       `).join('');
 
-      // Guest requests
+      // Guest requests + PWA App Icon Badge + Push Alerts
       const reqs = st.pending_requests || [];
       const badge = document.getElementById('reqBadge');
       badge.style.display = reqs.length ? 'inline-block' : 'none';
       badge.textContent = reqs.length;
+
+      if ('setAppBadge' in navigator) {
+        if (reqs.length > 0) navigator.setAppBadge(reqs.length).catch(() => {});
+        else if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
+      }
+      if (!reqsInitialized) {
+        reqs.forEach(r => seenReqIds.add(r.id));
+        reqsInitialized = true;
+      } else {
+        for (const r of reqs) {
+          if (!seenReqIds.has(r.id)) {
+            seenReqIds.add(r.id);
+            pushRequestAlert(r);
+          }
+        }
+      }
 
       const reqList = document.getElementById('requestsList');
       if (!reqs.length) {

@@ -138,6 +138,16 @@ async def review_page() -> HTMLResponse:
     return _serve_page("review.html")
 
 
+@app.get("/sw.js")
+async def service_worker() -> Response:
+    sw_path = STATIC_DIR / "sw.js"
+    return Response(
+        content=sw_path.read_text(encoding="utf-8"),
+        media_type="application/javascript",
+        headers={"Service-Worker-Allowed": "/", "Cache-Control": "no-cache"},
+    )
+
+
 # --- Media & QR ---
 
 @app.get("/media/{track_id}")
