@@ -677,6 +677,16 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
         state.rebuild_shuffled_decks()
         state.save_runtime_state()
 
+    elif act == "clear_orders":
+        if role != "owner":
+            raise HTTPException(status_code=403, detail="Только главный диджей может очистить заказы")
+        state.priority_queue = []
+        state.guest_requests = []
+        state.guest_cooldowns = {}
+        state.requests_since_auto = 0
+        state.ensure_next_item()
+        state.save_runtime_state()
+
     elif act == "reshuffle":
         state.rebuild_shuffled_decks()
         state.upcoming_auto = []

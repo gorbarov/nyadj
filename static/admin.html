@@ -203,6 +203,9 @@
           <button class="btn sm" onclick="if(confirm('Сбросить список уже сыгранных треков?')) cmd('reset_history')">🗑 Сброс истории</button>
         </div>
         <div style="margin-top:8px;">
+          <button class="btn sm" style="width:100%; background:rgba(239,68,68,0.25); border-color:rgba(239,68,68,0.45);" onclick="if(confirm('Очистить все заявки гостей и очередь заказов?')) { cmd('clear_orders'); notify('🧹 Заказы и заявки очищены!'); }">🧹 Очистить все заказы и заявки</button>
+        </div>
+        <div style="margin-top:8px;">
           <button class="btn blue sm" style="width:100%; background:linear-gradient(135deg,#0ea5e9,#2563eb);" onclick="downloadOffline()">📦 Скачать офлайн-версию (плеер + все треки ZIP)</button>
         </div>
       </div>
