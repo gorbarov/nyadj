@@ -10,7 +10,7 @@ from typing import Any
 
 import segno
 from fastapi import FastAPI, Header, HTTPException, Query, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -155,6 +155,54 @@ def _public_base_url() -> str:
     ip = get_local_ip()
     port = int(state.settings.get("port", 8080))
     return f"http://{ip}:{port}"
+
+
+@app.get("/api/admin/offline-bundle.zip")
+async def download_offline_bundle(pin: str = Query(...)) -> StreamingResponse:
+    """Stream a zero-compression ZIP of the entire app + ready MP3 library + lyrics for offline fallback."""
+    check_admin_pin(pin, require_owner=True)
+
+    async def _zip_stream():
+        # Stream uncompressed (-0) zip directly to stdout -> zero RAM spike on 2GB VPS!
+        from .config import BASE_DIR, DATA_DIR
+        cmd = [
+            "python3", "-c",
+            (
+                "import sys, zipfile; from pathlib import Path; "
+                "base, data = Path(sys.argv[1]), Path(sys.argv[2]); "
+                "zf = zipfile.ZipFile(sys.stdout.buffer, 'w', compression=zipfile.ZIP_STORED); "
+                "skip = {'.git', '.venv', '__pycache__', '.DS_Store'}; "
+                "add = lambda p, arc: zf.write(p, arc) if p.is_file() else None; "
+                "[add(f, 'nyadj/' + str(f.relative_to(base))) for f in base.rglob('*') "
+                " if f.is_file() and not (set(f.parts) & skip) and not str(f.relative_to(base)).startswith('data/')]; "
+                "[add(f, 'nyadj/data/' + str(f.relative_to(data))) for f in data.rglob('*') "
+                " if f.is_file() and f.name != 'runtime_state.json' and '.raw.' not in f.name and '.tmp.' not in f.name]; "
+                "add(base / 'data' / 'playlist_seed.json', 'nyadj/data/playlist_seed.json'); "
+                "zf.close()"
+            ),
+            str(BASE_DIR),
+            str(DATA_DIR),
+        ]
+        proc = await asyncio.create_subprocess_exec(
+            *cmd,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.DEVNULL,
+        )
+        assert proc.stdout is not None
+        try:
+            while True:
+                chunk = await proc.stdout.read(256 * 1024)
+                if not chunk:
+                    break
+                yield chunk
+        finally:
+            await proc.wait()
+
+    return StreamingResponse(
+        _zip_stream(),
+        media_type="application/zip",
+        headers={"Content-Disposition": 'attachment; filename="nyadj-offline-bundle.zip"'},
+    )
 
 
 @app.get("/api/info")
