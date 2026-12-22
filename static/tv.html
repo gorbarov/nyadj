@@ -149,21 +149,22 @@
     .k-next.soon { color: #fde68a; font-weight: 700; }
 
     .bottom {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
+      display: flex; align-items: stretch; justify-content: space-between; gap: 16px;
     }
     .upnext {
-      background: rgba(15,23,42,0.74); border: 1px solid rgba(255,255,255,0.14);
-      backdrop-filter: blur(12px); border-radius: 20px; padding: 14px 20px;
-      min-width: 0; flex: 1.2; max-width: 42vw;
+      background: rgba(11,17,36,0.90); border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(14px); border-radius: 20px; padding: 14px 20px;
+      min-width: 0; flex: 1.35; display: flex; flex-direction: column; justify-content: center;
     }
     .upnext-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--cyan); font-weight: 800; }
     .upnext-song { font-size: 20px; font-weight: 800; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .upnext-list { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
-    .upnext-row { font-size: 14px; color: rgba(248,250,252,0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .upnext-row { font-size: 14px; color: rgba(248,250,252,0.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .req-panel {
-      background: rgba(15,23,42,0.78); border: 1px solid rgba(244,114,182,0.38);
-      backdrop-filter: blur(12px); border-radius: 20px; padding: 14px 18px;
-      min-width: 240px; max-width: 28vw; cursor: pointer; display: none;
+      background: rgba(11,17,36,0.90); border: 1px solid rgba(244,114,182,0.42);
+      backdrop-filter: blur(14px); border-radius: 20px; padding: 14px 18px;
+      min-width: 0; flex: 1.1; cursor: pointer; display: none;
+      flex-direction: column; justify-content: center;
       transition: transform 0.15s, border-color 0.15s;
     }
     .req-panel:hover { transform: translateY(-2px); border-color: #fbbf24; }
@@ -174,15 +175,15 @@
     .req-item span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .qr-panel {
-      display: flex; align-items: center; gap: 18px;
-      background: rgba(15,23,42,0.82); border: 1px solid rgba(251,191,36,0.35);
-      backdrop-filter: blur(12px); border-radius: 22px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px; flex: 0 0 auto;
+      background: rgba(11,17,36,0.92); border: 1px solid rgba(251,191,36,0.4);
+      backdrop-filter: blur(14px); border-radius: 20px; padding: 12px 16px;
     }
-    .qr-text { text-align: left; max-width: 230px; }
-    .qr-text .h { font-size: 20px; font-weight: 800; color: var(--gold); }
-    .qr-text .p { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+    .qr-text { text-align: left; max-width: 190px; }
+    .qr-text .h { font-size: 17px; font-weight: 800; color: var(--gold); }
+    .qr-text .p { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
     .qr-img {
-      width: 136px; height: 136px; background: #fff; padding: 8px; border-radius: 14px;
+      width: 102px; height: 102px; background: #fff; padding: 6px; border-radius: 12px;
       flex-shrink: 0;
     }
     .qr-img img { width: 100%; height: 100%; display: block; }
@@ -199,11 +200,15 @@
     }
     .kiosk-modal.open { display: flex; }
     .kiosk-card {
-      width: min(680px, 95vw); max-height: 84vh; overflow-y: auto;
-      background: #121b36; border: 1px solid rgba(251,191,36,0.45);
+      width: min(980px, 94vw); max-height: 86vh; overflow-y: auto;
+      background: #101830; border: 1px solid rgba(251,191,36,0.45);
       border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.65); user-select: text;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.7); user-select: text;
     }
+    .kiosk-cols {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start;
+    }
+    @media (max-width: 760px) { .kiosk-cols { grid-template-columns: 1fr; } }
     .kiosk-input {
       flex: 1; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2);
       color: #fff; padding: 13px 16px; border-radius: 14px; font-size: 18px; outline: none;
@@ -270,7 +275,7 @@
       <div class="artist" id="artist">С Новым годом!</div>
       <div class="title" id="title">Скоро начнём 🎶</div>
 
-      <div class="progress-wrap">
+      <div class="progress-wrap" id="progressWrap">
         <div class="bar-bg"><div class="bar-fill" id="barFill"></div><div class="bar-chorus" id="barChorus"></div><div class="bar-cut" id="barCut"></div></div>
         <div class="time-row">
           <span id="timeCur">0:00</span>
@@ -308,27 +313,35 @@
     </div>
   </div>
 
-  <!-- Safe Kiosk Request Modal for laptop guests -->
+  <!-- Safe Kiosk Request Modal (2-column layout for laptop guests) -->
   <div class="kiosk-modal" id="kioskModal" onclick="if(event.target===this) closeKiosk()">
     <div class="kiosk-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div style="font-size:22px; font-weight:900; color:#fbbf24;">🎶 Заказать песню в очередь</div>
+        <div style="font-size:22px; font-weight:900; color:#fbbf24;">🎶 Заказать песню и проголосовать</div>
         <button class="kiosk-chip" onclick="closeKiosk()" style="font-size:16px;">✕ Закрыть</button>
       </div>
-      <div style="display:flex; gap:10px;">
-        <input class="kiosk-input" id="kioskQuery" placeholder="Поиск любой песни: Би-2, КиШ, Руки Вверх..." autocomplete="off" />
-        <button class="kiosk-btn" style="margin:0; padding:0 20px; font-size:18px;" onclick="kioskSearch(true)">🔎</button>
-        <button class="kiosk-btn" onclick="kioskOleynik()" style="margin:0; background:linear-gradient(135deg,#ec4899,#9333ea); white-space:nowrap;">🐟 Я Олейник!</button>
-      </div>
-      <div id="kioskMsg" style="font-size:14px; font-weight:700; color:#6ee7b7; min-height:20px;"></div>
-      <div id="kioskResults" style="display:flex; flex-direction:column; gap:8px;"></div>
-      <div id="kioskCatalogWrap">
-        <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:6px;" id="kioskCatChips"></div>
-        <div id="kioskCatList" style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto; margin-top:6px;"></div>
-      </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:10px;">
-        <div style="font-size:13px; font-weight:800; color:#38bdf8; margin-bottom:8px;">🔥 ГОЛОСУЙ ЗА ЗАКАЗЫ ЗАЛА</div>
-        <div id="kioskVotes" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="kiosk-cols">
+        <!-- Left column: Search + Genres -->
+        <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
+          <div style="display:flex; gap:8px;">
+            <input class="kiosk-input" id="kioskQuery" placeholder="Поиск песни: Би-2, КиШ, Руки Вверх..." autocomplete="off" />
+            <button class="kiosk-btn" style="margin:0; padding:0 18px; font-size:18px;" onclick="kioskSearch(true)">🔎</button>
+          </div>
+          <button class="kiosk-btn" onclick="kioskOleynik()" style="margin:0; width:100%; background:linear-gradient(135deg,#ec4899,#9333ea);">🐟 Я Олейник!</button>
+          <div id="kioskMsg" style="font-size:14px; font-weight:700; color:#6ee7b7; min-height:18px;"></div>
+          <div id="kioskResults" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div id="kioskCatalogWrap">
+            <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:6px;" id="kioskCatChips"></div>
+            <div id="kioskCatList" style="display:flex; flex-direction:column; gap:8px; max-height:320px; overflow-y:auto; margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <!-- Right column: Live Voting Queue -->
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+          <div style="font-size:14px; font-weight:800; color:#f472b6;">🔥 ЗАЯВКИ ЗАЛА (ГОЛОСУЙ!)</div>
+          <div style="font-size:12px; color:#94a3b8; margin-top:-6px;">Чем больше огоньков — тем быстрее диджей поставит трек.</div>
+          <div id="kioskVotes" style="display:flex; flex-direction:column; gap:8px; max-height:380px; overflow-y:auto;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -611,7 +624,7 @@
       const reqs = st.pending_requests || [];
       const reqPanel = document.getElementById('reqPanel');
       if (reqs.length) {
-        reqPanel.style.display = 'block';
+        reqPanel.style.display = 'flex';
         document.getElementById('reqPanelList').innerHTML = reqs.slice(0, 3).map(r => `
           <div class="req-item">
             <span>${escHtml(r.artist)} — ${escHtml(r.title)}</span>
@@ -622,13 +635,12 @@
         reqPanel.style.display = 'none';
       }
 
-      // Karaoke visibility
+      // Karaoke visibility (hide progress bar when karaoke is active for cleaner focus!)
       const kBox = document.getElementById('karaokeBox');
-      if (st.karaoke_enabled && st.lyrics && st.lyrics.length > 0) {
-        kBox.classList.remove('hidden');
-      } else {
-        kBox.classList.add('hidden');
-      }
+      const pWrap = document.getElementById('progressWrap');
+      const hasKaraoke = !!(st.karaoke_enabled && st.lyrics && st.lyrics.length > 0);
+      kBox.classList.toggle('hidden', !hasKaraoke);
+      if (pWrap) pWrap.style.display = hasKaraoke ? 'none' : 'flex';
 
       // Sync initial playback ONLY if this track uid isn't already loaded!
       if (engine.unlocked && cur && st.play_nonce !== lastPlayNonce && !st.paused) {
@@ -857,27 +869,27 @@
     drawLoop();
     connectWS();
 
-    // --- Festive Random Background Characters ---
+    // --- Festive Random Background Characters (strict non-overlapping safe lanes!) ---
     const FESTIVE_CHARS = [
-      { text: '🎅🛷🦌🦌', top: '12%', anim: 'flyLR', dur: 14 },
-      { text: '⛄✨', top: '76%', anim: 'bobLR', dur: 16 },
-      { text: '🦌💨', top: '78%', anim: 'runRL', dur: 11 },
-      { text: '🎄✨🎁', top: '75%', anim: 'bobLR', dur: 18 },
-      { text: '🍾🥂✨', top: '18%', anim: 'flyLR', dur: 12 },
+      { text: '🎅🛷🦌🦌', pos: 'top: 76px;', anim: 'flyLR', dur: 15 },
+      { text: '🍾🥂✨', pos: 'top: 80px;', anim: 'flyLR', dur: 13 },
+      { text: '⛄✨', pos: 'bottom: 185px;', anim: 'bobLR', dur: 16 },
+      { text: '🦌💨', pos: 'bottom: 185px;', anim: 'runRL', dur: 12 },
     ];
+    let _walkerActive = false;
     function spawnCharacter(forceFish = false) {
       const stage = document.getElementById('festiveStage');
-      if (!stage) return;
+      if (!stage || _walkerActive) return;
+      _walkerActive = true;
       const pick = forceFish
-        ? { text: '🐟🐠🐟', top: (20 + Math.random() * 55) + '%', anim: 'flyLR', dur: 9 }
+        ? { text: '🐟🐠🐟', pos: 'top: 84px;', anim: 'flyLR', dur: 10 }
         : FESTIVE_CHARS[Math.floor(Math.random() * FESTIVE_CHARS.length)];
       const el = document.createElement('div');
       el.className = 'walker';
       el.textContent = pick.text;
-      el.style.top = pick.top;
-      el.style.animation = `${pick.anim} ${pick.dur}s linear forwards`;
+      el.style.cssText = `${pick.pos} animation: ${pick.anim} ${pick.dur}s linear forwards;`;
       stage.appendChild(el);
-      setTimeout(() => el.remove(), (pick.dur + 1) * 1000);
+      setTimeout(() => { el.remove(); _walkerActive = false; }, (pick.dur + 1) * 1000);
     }
     setTimeout(() => spawnCharacter(false), 6000);
     setInterval(() => {

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -16,6 +17,11 @@ from .lyrics import fetch_lyrics_async
 def _yt_cookie_args() -> list[str]:
     browser = str(load_settings().get("yt_cookies_browser", "")).strip()
     return ["--cookies-from-browser", browser] if browser else []
+
+
+def _yt_proxy_args() -> list[str]:
+    proxy = os.environ.get("YT_PROXY", "").strip() or str(load_settings().get("yt_proxy", "")).strip()
+    return ["--proxy", proxy] if proxy else []
 
 
 def _safe_id(raw: str) -> str:
@@ -47,6 +53,7 @@ def search_youtube_sync(query: str, limit: int = 8) -> list[dict[str, Any]]:
         "--flat-playlist",
         "--no-warnings",
         "--skip-download",
+        *_yt_proxy_args(),
     ]
     try:
         out = subprocess.check_output(cmd, stderr=subprocess.DEVNULL, timeout=18).decode("utf-8", errors="replace")
@@ -113,6 +120,7 @@ def download_track_sync(
         "--match-filter",
         "duration < 660 & !is_live",
         *_yt_cookie_args(),
+        *_yt_proxy_args(),
         "-o",
         raw_template,
     ]

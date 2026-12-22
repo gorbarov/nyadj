@@ -11,7 +11,7 @@ from typing import Any
 import httpx
 
 from .config import MEDIA_DIR, find_binary
-from .downloader import _parse_artist_title, prepare_on_demand_track
+from .downloader import _parse_artist_title, _yt_proxy_args, prepare_on_demand_track
 
 
 def _slugify(text: str) -> str:
@@ -37,6 +37,7 @@ def parse_youtube_playlist_sync(url: str, limit: int = 80) -> tuple[str, list[di
         "--no-warnings",
         "--playlist-end",
         str(limit),
+        *_yt_proxy_args(),
     ]
     out = subprocess.check_output(cmd, stderr=subprocess.DEVNULL, timeout=45).decode("utf-8", errors="replace")
     data = json.loads(out)
