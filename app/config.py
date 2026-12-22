@@ -148,7 +148,7 @@ def get_local_ip() -> str:
 
 def find_binary(name: str) -> str:
     """Find ffmpeg / ffprobe / yt-dlp, checking current venv/bin and ./bin first."""
-    venv_bin = Path(sys.executable).resolve().parent
+    venv_bin = Path(sys.executable).parent
     local_bin = BASE_DIR / "bin"
     for candidate in (
         venv_bin / f"{name}.exe",
