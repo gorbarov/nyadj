@@ -42,7 +42,9 @@ jobs:
             /opt/nyadj/venv/bin/pip install -q -r \"\${REL_DIR}/requirements.txt\"
             ln -sfn \"\${REL_DIR}\" /opt/nyadj/current
             cp \"\${REL_DIR}/deploy/nyadj.service\" ~/.config/systemd/user/nyadj.service
+            export XDG_RUNTIME_DIR="/run/user/$(id -u)"
             systemctl --user daemon-reload
+            systemctl --user enable nyadj.service
             systemctl --user restart nyadj.service
             sleep 2
             curl -fsS http://127.0.0.1:4061/api/state >/dev/null
