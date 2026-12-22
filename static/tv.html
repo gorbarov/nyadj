@@ -25,8 +25,8 @@
       position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.55;
     }
     canvas#viz {
-      position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 170px;
-      pointer-events: none; z-index: 2; opacity: 0.65;
+      position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 260px;
+      pointer-events: none; z-index: 2; opacity: 0.72;
     }
     .layout {
       position: relative; z-index: 3;
@@ -149,16 +149,29 @@
     .k-next.soon { color: #fde68a; font-weight: 700; }
 
     .bottom {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
     }
     .upnext {
-      background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.14);
-      backdrop-filter: blur(12px); border-radius: 20px; padding: 16px 24px;
-      min-width: 0; flex: 1; max-width: 55vw;
+      background: rgba(15,23,42,0.74); border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(12px); border-radius: 20px; padding: 14px 20px;
+      min-width: 0; flex: 1.2; max-width: 42vw;
     }
-    .upnext-label { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--cyan); font-weight: 700; }
-    .upnext-song { font-size: 22px; font-weight: 700; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .upnext-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .upnext-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--cyan); font-weight: 800; }
+    .upnext-song { font-size: 20px; font-weight: 800; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .upnext-list { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .upnext-row { font-size: 14px; color: rgba(248,250,252,0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .req-panel {
+      background: rgba(15,23,42,0.78); border: 1px solid rgba(244,114,182,0.38);
+      backdrop-filter: blur(12px); border-radius: 20px; padding: 14px 18px;
+      min-width: 240px; max-width: 28vw; cursor: pointer; display: none;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .req-panel:hover { transform: translateY(-2px); border-color: #fbbf24; }
+    .req-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 14px; margin-top: 6px;
+    }
+    .req-item span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .qr-panel {
       display: flex; align-items: center; gap: 18px;
@@ -246,9 +259,7 @@
   <div class="layout">
     <div class="topbar">
       <div class="brand">
-        <span>🎄 Включи Би-2</span>
-        <span class="badge" id="moodBadge">🤖 Автопилот</span>
-        <span class="badge gold" id="modeBadge">Режим: Авто</span>
+        <span style="color:#fde68a;">🎄 С Новым 2027 годом!</span>
         <span class="badge toast" id="toastBadge" style="display:none;">🥂 ПРИГЛУШЕНО ДЛЯ ТОСТА</span>
       </div>
       <div class="clock" id="clock">--:--</div>
@@ -256,14 +267,13 @@
 
     <div class="center">
       <div class="now-meta" id="nowMeta"></div>
-      <div class="artist" id="artist">Готовы к Новому году!</div>
-      <div class="title" id="title">Нажми ▶ Старт на пульте</div>
+      <div class="artist" id="artist">С Новым годом!</div>
+      <div class="title" id="title">Скоро начнём 🎶</div>
 
       <div class="progress-wrap">
         <div class="bar-bg"><div class="bar-fill" id="barFill"></div><div class="bar-chorus" id="barChorus"></div><div class="bar-cut" id="barCut"></div></div>
         <div class="time-row">
           <span id="timeCur">0:00</span>
-          <span id="phaseLabel">—</span>
           <span id="timeEnd">0:00</span>
         </div>
       </div>
@@ -279,15 +289,19 @@
       <div class="upnext">
         <div class="upnext-label">Далее в эфире</div>
         <div class="upnext-song" id="nextSong">—</div>
-        <div class="upnext-sub" id="nextSub">Ожидаем старт...</div>
+        <div class="upnext-list" id="nextQueue"></div>
+      </div>
+
+      <div class="req-panel" id="reqPanel" onclick="openKiosk()">
+        <div class="upnext-label" style="color:#f472b6;">🔥 Заявки зала (жми чтобы голосовать)</div>
+        <div id="reqPanelList"></div>
       </div>
 
       <div class="qr-panel">
         <div class="qr-text">
           <div class="h">Закажи песню! 🎶</div>
-          <div class="p">Сканируй QR с телефона или нажми кнопку прямо тут:</div>
+          <div class="p">Сканируй QR с телефона или жми кнопку:</div>
           <button class="kiosk-btn" onclick="openKiosk()">🔎 Заказать с ноута</button>
-          <div class="p" id="reqCount" style="color:#38bdf8; font-weight:700; margin-top:4px;"></div>
         </div>
         <div class="qr-img"><img src="/api/qr/guest.svg" alt="QR Guest" /></div>
       </div>
@@ -421,9 +435,12 @@
         this._loadingUid = item.uid;
         this._pendingStart = item.start_sec || 0;
 
-        const now = this.ctx.currentTime;
         const fade = useCrossfade ? Math.max(1.5, this.crossfadeSec) : 0.7;
+        // Pro DJ crossfade: start new track `fade` seconds BEFORE start_sec so it reaches 100% volume right on the chorus/verse!
+        const entrySec = useCrossfade ? Math.max(0, (item.start_sec || 0) - fade) : (item.start_sec || 0);
+        this._pendingStart = entrySec;
 
+        const now = this.ctx.currentTime;
         // Fade out old deck immediately
         if (useCrossfade && oldDeck !== newDeck && !oldDeck.audio.paused) {
           oldDeck.gain.gain.cancelScheduledValues(now);
@@ -454,8 +471,8 @@
         // Abort if another track was requested while we were loading metadata
         if (this._loadingUid !== item.uid) return;
 
-        if ((item.start_sec || 0) > 0.3) {
-          try { newDeck.audio.currentTime = item.start_sec; } catch (_) {}
+        if (entrySec > 0.3) {
+          try { newDeck.audio.currentTime = entrySec; } catch (_) {}
         }
 
         try {
@@ -546,10 +563,7 @@
       engine.setVolume(st.volume ?? 0.85);
       engine.setDuck(!!st.ducked, st.duck_volume ?? 0.15);
 
-      document.getElementById('moodBadge').textContent = st.mood_label || '🤖 Автопилот';
-      document.getElementById('modeBadge').textContent = `Режим: ${MODE_NAMES[st.playback_mode] || st.playback_mode}`;
       document.getElementById('toastBadge').style.display = st.ducked ? 'inline-block' : 'none';
-      document.getElementById('phaseLabel').textContent = st.phase_label || '';
 
       const bannerEl = document.getElementById('banner');
       if (st.banner && st.banner.text) {
@@ -564,39 +578,49 @@
       if (cur) {
         document.getElementById('artist').textContent = cur.artist;
         document.getElementById('title').textContent = cur.title;
-        let badges = `<span class="badge">${cur.block_label || ''}</span>`;
-        if (cur.mode && cur.mode !== 'full') {
-          badges += `<span class="badge gold">⚡ ${MODE_NAMES[cur.mode] || cur.mode}</span>`;
-        } else if (st.extended_to_end) {
-          badges += `<span class="badge gold">▶ До конца!</span>`;
-        }
+        // Show ONLY guest request badge (zero technical clutter on TV!)
         if (cur.requested_by) {
-          const reqLabel = (cur.requested_by === 'Гость' || cur.requested_by === 'Зал') ? '🎁 Заказ из зала' : `🎁 Заказ: ${cur.requested_by}`;
-          badges += `<span class="badge" style="background:rgba(236,72,153,0.28); border-color:#f472b6;">${reqLabel}</span>`;
+          const reqLabel = (cur.requested_by === 'Гость' || cur.requested_by === 'Зал' || cur.requested_by === 'Зал (с ноута)')
+            ? '🎁 Заказ из зала' : `🎁 Заказ: ${cur.requested_by}`;
+          metaEl.innerHTML = `<span class="badge" style="background:rgba(236,72,153,0.28); border-color:#f472b6;">${escHtml(reqLabel)}</span>`;
+        } else {
+          metaEl.innerHTML = '';
         }
-        metaEl.innerHTML = badges;
       } else {
-        document.getElementById('artist').textContent = 'Готовы к Новому году!';
-        document.getElementById('title').textContent = st.library_count > 0 ? 'Нажми ▶ Старт на телефоне' : 'База пуста — запусти prepare_library.py';
+        document.getElementById('artist').textContent = 'С Новым годом!';
+        document.getElementById('title').textContent = 'Скоро начнём 🎶';
         metaEl.innerHTML = '';
       }
 
-      const nxt = st.next;
-      if (nxt) {
-        document.getElementById('nextSong').textContent = `${nxt.artist} — ${nxt.title}`;
-        const nxtReq = (nxt.requested_by === 'Гость' || nxt.requested_by === 'Зал') ? '🎁 Заказ из зала' : `🎁 Заказ от ${nxt.requested_by}`;
-        document.getElementById('nextSub').textContent = nxt.requested_by
-          ? nxtReq
-          : `${nxt.block_label || ''} • ${MODE_NAMES[nxt.mode] || nxt.mode}`;
+      // Upcoming queue (3 songs!)
+      const up = (st.upcoming && st.upcoming.length) ? st.upcoming : (st.next ? [st.next] : []);
+      if (up.length) {
+        const first = up[0];
+        document.getElementById('nextSong').textContent =
+          (first.requested_by ? '🎁 ' : '') + `${first.artist} — ${first.title}`;
+        const rest = up.slice(1, 3);
+        document.getElementById('nextQueue').innerHTML = rest.map((it, idx) => `
+          <div class="upnext-row">${idx + 2}. ${it.requested_by ? '🎁 ' : ''}${escHtml(it.artist)} — ${escHtml(it.title)}</div>
+        `).join('');
       } else {
         document.getElementById('nextSong').textContent = '—';
-        document.getElementById('nextSub').textContent = 'Автопилот подбирает...';
+        document.getElementById('nextQueue').innerHTML = '';
       }
 
-      const pendCount = (st.pending_requests || []).length;
-      document.getElementById('reqCount').textContent = pendCount > 0
-        ? `💬 Заявок на проверке: ${pendCount}`
-        : 'Голосуй за хиты ночи!';
+      // Live active guest requests panel on TV
+      const reqs = st.pending_requests || [];
+      const reqPanel = document.getElementById('reqPanel');
+      if (reqs.length) {
+        reqPanel.style.display = 'block';
+        document.getElementById('reqPanelList').innerHTML = reqs.slice(0, 3).map(r => `
+          <div class="req-item">
+            <span>${escHtml(r.artist)} — ${escHtml(r.title)}</span>
+            <b style="color:#fbbf24; flex-shrink:0;">🔥 ${r.votes.length}</b>
+          </div>
+        `).join('');
+      } else {
+        reqPanel.style.display = 'none';
+      }
 
       // Karaoke visibility
       const kBox = document.getElementById('karaokeBox');
@@ -695,9 +719,10 @@
         ws.send(JSON.stringify({ type: 'progress', sec: t, paused: engine.isPaused() }));
       }
 
-      // Trigger smooth auto-crossfade before segment end!
-      const lead = Math.min(engine.crossfadeSec, Math.max(2.0, span * 0.25));
-      if (!engine.isPaused() && !engine.isTransitioning && engine._pendingStart === null && t >= end - lead) {
+      // Trigger smooth auto-crossfade RIGHT AT end point (or dur - fade if near actual track end)
+      const fade = Math.max(1.5, engine.crossfadeSec || 5.0);
+      const triggerAt = Math.min(end, Math.max(start + 10, dur - fade - 0.5));
+      if (!engine.isPaused() && !engine.isTransitioning && engine._pendingStart === null && t >= triggerAt) {
         engine.isTransitioning = true;
         if (ws && ws.readyState === 1) {
           ws.send(JSON.stringify({ type: 'need_next' }));
@@ -741,7 +766,7 @@
       snowC.width = window.innerWidth;
       snowC.height = window.innerHeight;
       vizC.width = window.innerWidth;
-      vizC.height = 170;
+      vizC.height = 260;
       flakes = Array.from({ length: 75 }, () => ({
         x: Math.random() * snowC.width,
         y: Math.random() * snowC.height,
@@ -764,22 +789,30 @@
         snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         snowCtx.fill();
       }
-      // Visualizer
+      // Visualizer (taller bars + floating golden peak caps!)
       vizCtx.clearRect(0, 0, vizC.width, vizC.height);
       if (engine.analyser && !engine.isPaused()) {
         const arr = new Uint8Array(engine.analyser.frequencyBinCount);
         engine.analyser.getByteFrequencyData(arr);
         const bars = 48;
+        if (!window._vizPeaks || window._vizPeaks.length !== bars) window._vizPeaks = new Float32Array(bars);
         const bw = vizC.width / bars;
         for (let i = 0; i < bars; i++) {
-          const val = arr[i] / 255;
-          const h = Math.max(4, val * vizC.height * 0.9);
+          const val = Math.pow(arr[i] / 255, 0.78);
+          const h = Math.max(8, val * vizC.height * 0.94);
+          if (h > window._vizPeaks[i]) window._vizPeaks[i] = h;
+          else window._vizPeaks[i] = Math.max(h, window._vizPeaks[i] - 1.6);
+
           const grad = vizCtx.createLinearGradient(0, vizC.height - h, 0, vizC.height);
           grad.addColorStop(0, '#fbbf24');
-          grad.addColorStop(0.5, '#38bdf8');
-          grad.addColorStop(1, 'rgba(56,189,248,0.05)');
+          grad.addColorStop(0.45, '#38bdf8');
+          grad.addColorStop(1, 'rgba(56,189,248,0.06)');
           vizCtx.fillStyle = grad;
           vizCtx.fillRect(i * bw + 3, vizC.height - h, bw - 6, h);
+
+          // Peak cap
+          vizCtx.fillStyle = 'rgba(253,230,138,0.9)';
+          vizCtx.fillRect(i * bw + 3, vizC.height - window._vizPeaks[i] - 5, bw - 6, 3);
         }
       }
       // Smooth 60 FPS Karaoke line fill!

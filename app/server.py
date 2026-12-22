@@ -571,6 +571,13 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
     elif act == "remove_queue":
         state.remove_priority(str(val))
 
+    elif act == "move_upcoming":
+        if isinstance(val, dict):
+            state.move_upcoming_auto(str(val.get("uid", "")), int(val.get("delta", 0)))
+
+    elif act == "drop_upcoming":
+        state.drop_upcoming_auto(str(val))
+
     elif act == "trigger_special":
         await _trigger_special_button(str(val))
 
@@ -602,8 +609,8 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
 
     elif act == "reshuffle":
         state.rebuild_shuffled_decks()
-        if state.next_item and not state.next_item.get("is_priority"):
-            state.reroll_next()
+        state.upcoming_auto = []
+        state.ensure_next_item()
 
     elif act == "reload_library":
         state.reload_library()

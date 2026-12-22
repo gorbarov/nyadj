@@ -69,6 +69,7 @@ class AutoDJState:
 
         self.current_item: dict[str, Any] | None = None
         self.next_item: dict[str, Any] | None = None
+        self.upcoming_auto: list[dict[str, Any]] = []  # Pre-planned upcoming autopilot queue
         self.extended_to_end: bool = False
         self.progress_sec: float = 0.0
         self.play_nonce: int = 0
@@ -362,26 +363,68 @@ class AutoDJState:
 
         return random.choice(candidates), wave_mode
 
+    def ensure_upcoming(self, count: int = 12) -> list[dict[str, Any]]:
+        """Keep upcoming_auto topped up with `count` pre-planned autopilot tracks."""
+        # Remove banned or missing tracks
+        banned = set(self.settings.get("banned_ids", []))
+        self.upcoming_auto = [
+            it for it in self.upcoming_auto
+            if it["track_id"] in self.library and it["track_id"] not in banned
+        ]
+        if not self.library:
+            return []
+
+        exclude = {it["track_id"] for it in self.upcoming_auto}
+        if self.current_item:
+            exclude.add(self.current_item["track_id"])
+        for q in self.priority_queue:
+            exclude.add(q["track_id"])
+
+        guard = 0
+        while len(self.upcoming_auto) < min(count, max(1, len(self.library) - 1)) and guard < count * 2:
+            guard += 1
+            chosen, wave_mode = self._pick_auto_track(exclude)
+            if not chosen:
+                break
+            eff_mode = self._resolve_mode(chosen, wave_mode)
+            item = self._build_queue_item(chosen, mode_override=eff_mode, is_priority=False)
+            self.upcoming_auto.append(item)
+            exclude.add(chosen["id"])
+
+        return self.upcoming_auto
+
+    def get_combined_upcoming(self, limit: int = 12) -> list[dict[str, Any]]:
+        self.ensure_upcoming(limit)
+        return (self.priority_queue + self.upcoming_auto)[:limit]
+
+    def move_upcoming_auto(self, uid: str, delta: int) -> bool:
+        idx = next((i for i, x in enumerate(self.upcoming_auto) if x["uid"] == uid), -1)
+        if idx < 0:
+            return False
+        new_idx = max(0, min(len(self.upcoming_auto) - 1, idx + delta))
+        if new_idx == idx:
+            return False
+        item = self.upcoming_auto.pop(idx)
+        self.upcoming_auto.insert(new_idx, item)
+        self.ensure_next_item()
+        return True
+
+    def drop_upcoming_auto(self, uid: str) -> bool:
+        before = len(self.upcoming_auto)
+        self.upcoming_auto = [x for x in self.upcoming_auto if x["uid"] != uid]
+        if len(self.upcoming_auto) != before:
+            self.ensure_upcoming()
+            self.ensure_next_item()
+            return True
+        return False
+
     def ensure_next_item(self) -> dict[str, Any] | None:
-        """Guarantee self.next_item is populated (from priority_queue or autopilot)."""
+        """Guarantee self.next_item is populated (from priority_queue or upcoming_auto)."""
         if self.priority_queue:
             self.next_item = self.priority_queue[0]
             return self.next_item
-
-        if self.next_item and not self.next_item.get("is_priority"):
-            # Refresh if mood changed drastically? Keep pre-selected unless missing
-            if self.next_item["track_id"] in self.library:
-                return self.next_item
-
-        exclude = set()
-        if self.current_item:
-            exclude.add(self.current_item["track_id"])
-        chosen, wave_mode = self._pick_auto_track(exclude)
-        if not chosen:
-            self.next_item = None
-            return None
-        eff_mode = self._resolve_mode(chosen, wave_mode)
-        self.next_item = self._build_queue_item(chosen, mode_override=eff_mode, is_priority=False)
+        self.ensure_upcoming()
+        self.next_item = self.upcoming_auto[0] if self.upcoming_auto else None
         return self.next_item
 
     def start_or_advance(self, force_item: dict[str, Any] | None = None) -> dict[str, Any] | None:
@@ -390,15 +433,12 @@ class AutoDJState:
             item = force_item
         elif self.priority_queue:
             item = self.priority_queue.pop(0)
-        elif self.next_item:
-            item = self.next_item
-            self.next_item = None
         else:
-            exclude = {self.current_item["track_id"]} if self.current_item else set()
-            chosen, wave_mode = self._pick_auto_track(exclude)
-            if not chosen:
+            self.ensure_upcoming()
+            if self.upcoming_auto:
+                item = self.upcoming_auto.pop(0)
+            else:
                 return None
-            item = self._build_queue_item(chosen, mode_override=self._resolve_mode(chosen, wave_mode))
 
         self.current_item = item
         self.extended_to_end = False
@@ -428,19 +468,13 @@ class AutoDJState:
         return self.current_item
 
     def reroll_next(self) -> dict[str, Any] | None:
-        """Pick a different upcoming autopilot track without interrupting the current song."""
+        """Drop first autopilot upcoming track and roll a fresh one."""
         if self.priority_queue:
             return self.priority_queue[0]
-        exclude = set()
-        if self.current_item:
-            exclude.add(self.current_item["track_id"])
-        if self.next_item:
-            exclude.add(self.next_item["track_id"])
-        chosen, wave_mode = self._pick_auto_track(exclude)
-        if not chosen:
-            return self.next_item
-        eff_mode = self._resolve_mode(chosen, wave_mode)
-        self.next_item = self._build_queue_item(chosen, mode_override=eff_mode, is_priority=False)
+        if self.upcoming_auto:
+            self.upcoming_auto.pop(0)
+        self.ensure_upcoming()
+        self.ensure_next_item()
         return self.next_item
 
     def set_current_cue(self, kind: str, sec: float | None = None) -> bool:
@@ -481,24 +515,23 @@ class AutoDJState:
         if mood_id not in MOOD_PRESETS:
             return
         self.mood = mood_id
-        # Re-roll non-priority next_item so the new mood takes effect immediately on next track!
-        if self.next_item and not self.next_item.get("is_priority"):
-            self.next_item = None
-            self.ensure_next_item()
+        self.upcoming_auto = []
+        self.ensure_next_item()
         self.save_runtime_state()
 
     def set_playback_mode(self, mode: str) -> None:
         if mode not in ("auto", "full", "dance", "popurri", "reels"):
             return
         self.playback_mode = mode
-        # Update next_item segment
-        if self.next_item and self.next_item["track_id"] in self.library:
-            t = self.library[self.next_item["track_id"]]
-            eff = self._resolve_mode(t)
-            s, e = compute_segment(t, eff, self.settings.get("mode_durations", {}))
-            self.next_item["mode"] = eff
-            self.next_item["start_sec"] = s
-            self.next_item["end_sec"] = e
+        for item in self.upcoming_auto:
+            if item["track_id"] in self.library:
+                t = self.library[item["track_id"]]
+                eff = self._resolve_mode(t)
+                s, e = compute_segment(t, eff, self.settings.get("mode_durations", {}))
+                item["mode"] = eff
+                item["start_sec"] = s
+                item["end_sec"] = e
+        self.ensure_next_item()
         self.save_runtime_state()
 
     def enqueue_priority(
@@ -643,6 +676,7 @@ class AutoDJState:
             "play_nonce": self.play_nonce,
             "lyrics_offset": round(self.lyrics_offset, 1),
             "priority_queue": self.priority_queue,
+            "upcoming": self.get_combined_upcoming(12),
             "pending_requests": self.get_pending_requests(),
             "recent_requests": self.guest_requests[-15:][::-1],
             "banner": banner,

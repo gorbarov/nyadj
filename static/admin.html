@@ -134,8 +134,8 @@
 
   <div class="pin-overlay" id="pinOverlay">
     <div style="font-size:48px;">🎛🎄</div>
-    <h2 style="margin:0;">Пульт диджея «Включи Би-2»</h2>
-    <p style="margin:0; color:#94a3b8; text-align:center;">Введи PIN-код (по умолчанию <b>2027</b>)</p>
+    <h2 style="margin:0;">Пульт диджея</h2>
+    <p style="margin:0; color:#94a3b8; text-align:center;">Введи PIN-код доступа</p>
     <input class="input" id="pinInput" type="password" inputmode="numeric" placeholder="PIN-код" style="flex:none; width:220px; text-align:center; font-size:24px; letter-spacing:6px;" />
     <button class="btn gold" id="pinSubmit" style="width:220px;">Войти</button>
     <div id="pinErr" style="color:#f87171; font-size:14px;"></div>
@@ -242,8 +242,13 @@
       </div>
 
       <div class="card">
-        <div class="sec-title">Приоритетная очередь (идёт перед автопилотом)</div>
+        <div class="sec-title">Приоритетная очередь заказов (играет перед автопилотом)</div>
         <div id="queueList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">📋 Ближайшая колода автопилота (можно двигать ⬆/⬇)</div>
+        <div id="upcomingList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
       <div class="card" id="ownerCard">
@@ -486,9 +491,9 @@
               <div style="font-size:18px; font-weight:900; color:#fbbf24;">🔥 ${r.votes.length}</div>
             </div>
             <div class="item-actions">
-              <button class="btn gold" onclick="approveReq('${r.id}','next')" ${r.status==='downloading'?'disabled':''}>⚡ Следующей</button>
-              <button class="btn primary" onclick="approveReq('${r.id}','back')" ${r.status==='downloading'?'disabled':''}>➕ В очередь</button>
-              <button class="btn" style="flex:0.5;" onclick="rejectReq('${r.id}')">❌</button>
+              <button class="btn gold" onclick="approveReq('${r.id}','next')" ${r.status==='downloading'?'disabled':''}>⚡ Прямо следующей</button>
+              <button class="btn primary" onclick="approveReq('${r.id}','back')" ${r.status==='downloading'?'disabled':''}>➕ В конец заказов</button>
+              <button class="btn" style="flex:0.45;" onclick="rejectReq('${r.id}')">❌</button>
             </div>
           </div>
         `).join('');
@@ -502,13 +507,32 @@
       } else {
         qList.innerHTML = pq.map((q, i) => `
           <div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center;">
-            <div>
+            <div style="min-width:0;">
               <div style="font-weight:700;">${i+1}. ${esc(q.artist)} — ${esc(q.title)}</div>
               <div style="font-size:12px; color:#94a3b8;">${q.requested_by ? '🎁 ' + esc(q.requested_by) : '🎛 Заказ диджея'}</div>
             </div>
             <button class="btn sm" onclick="cmd('remove_queue','${q.uid}')">✕</button>
           </div>
         `).join('');
+      }
+
+      // Upcoming autopilot deck (manual reorder ⬆ / ⬇ / ✕)
+      const upBox = document.getElementById('upcomingList');
+      if (upBox) {
+        const autoUp = (st.upcoming || []).filter(u => !u.is_priority);
+        upBox.innerHTML = autoUp.length ? autoUp.map((u, i) => `
+          <div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;">${i+1}. ${esc(u.artist)} — ${esc(u.title)}</div>
+              <div style="font-size:12px; color:#94a3b8;">${esc(u.block_label || '')} • ${MODE_RU[u.mode] || u.mode}</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-shrink:0;">
+              <button class="btn sm" style="padding:6px 8px;" onclick="cmd('move_upcoming',{uid:'${u.uid}',delta:-1})" ${i===0?'disabled':''}>⬆</button>
+              <button class="btn sm" style="padding:6px 8px;" onclick="cmd('move_upcoming',{uid:'${u.uid}',delta:1})" ${i===autoUp.length-1?'disabled':''}>⬇</button>
+              <button class="btn sm" style="padding:6px 8px;" onclick="cmd('drop_upcoming','${u.uid}')">✕</button>
+            </div>
+          </div>
+        `).join('') : '<div style="color:#94a3b8; font-size:14px;">Колода формируется...</div>';
       }
     }
 
