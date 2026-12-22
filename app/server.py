@@ -581,12 +581,25 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
     elif act == "remove_queue":
         state.remove_priority(str(val))
 
+    elif act == "move_priority":
+        if isinstance(val, dict):
+            state.move_priority(str(val.get("uid", "")), int(val.get("delta", 0)))
+
     elif act == "move_upcoming":
         if isinstance(val, dict):
             state.move_upcoming_auto(str(val.get("uid", "")), int(val.get("delta", 0)))
 
     elif act == "drop_upcoming":
         state.drop_upcoming_auto(str(val))
+
+    elif act == "play_upcoming":
+        item = state.pop_upcoming_by_uid(str(val))
+        if item:
+            state.start_or_advance(force_item=item)
+            await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": state.current_item, "nonce": state.play_nonce})
+
+    elif act == "set_interleave":
+        state.set_interleave_mode(str(val))
 
     elif act == "trigger_special":
         await _trigger_special_button(str(val))

@@ -133,6 +133,28 @@
       padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
       display: none;
     }
+    .settings-modal {
+      position: fixed; inset: 0; z-index: 45;
+      background: rgba(7,11,26,0.82); backdrop-filter: blur(8px);
+      display: none; align-items: flex-end; justify-content: center; padding: 14px;
+    }
+    .settings-modal.open { display: flex; }
+    .settings-sheet {
+      width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .efir-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px;
+    }
+    .efir-row.req { border-color: rgba(251,191,36,0.55); background: rgba(251,191,36,0.08); }
+    .eta-pill {
+      font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+      color: var(--accent); background: rgba(56,189,248,0.14);
+      padding: 2px 7px; border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -155,7 +177,35 @@
     <div style="display:flex; align-items:center; gap:6px;">
       <button id="btnInstallPwa" onclick="installPwa()" style="display:none; border:none; border-radius:999px; padding:5px 10px; font-size:12px; font-weight:800; background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; cursor:pointer;">📲 App</button>
       <button id="btnNotif" onclick="toggleNotifications()" style="border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:5px 9px; font-size:13px; background:rgba(255,255,255,0.08); color:#fff; cursor:pointer;" title="Уведомления о новых заявках">🔕</button>
+      <button id="btnSettings" onclick="openSettings()" style="border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:5px 9px; font-size:13px; background:rgba(255,255,255,0.08); color:#fff; cursor:pointer;" title="Диджеи и настройки">⚙️</button>
       <div class="status-pill" id="pilotPill">АВТОПИЛОТ 🟢</div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Co-DJs, Offline ZIP, Reset) -->
+  <div class="settings-modal" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+    <div class="settings-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:18px; font-weight:900;">⚙️ Настройки и диджеи</div>
+        <button class="btn sm" onclick="closeSettings()">✕</button>
+      </div>
+      <div id="ownerCard">
+        <div class="sec-title">Помощники-диджеи (можно несколько)</div>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <input class="input" id="coDjName" placeholder="Имя (напр. Саша)" style="min-width:0;" />
+          <input class="input" id="coDjPin" placeholder="PIN" inputmode="numeric" style="max-width:95px;" />
+          <button class="btn green sm" onclick="addCoDj()">➕</button>
+        </div>
+        <div id="coDjList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
+        <div class="sec-title">База и резервная копия</div>
+        <div class="btn-row">
+          <button class="btn sm" onclick="cmd('reload_library'); notify('🔄 База обновлена')">🔄 Обновить базу</button>
+          <button class="btn sm" onclick="if(confirm('Сбросить список уже сыгранных треков?')) cmd('reset_history')">🗑 Сброс истории</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn blue sm" style="width:100%; background:linear-gradient(135deg,#0ea5e9,#2563eb);" onclick="downloadOffline()">📦 Скачать офлайн-версию (плеер + все треки ZIP)</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -232,7 +282,27 @@
       </div>
     </div>
 
-    <!-- TAB 2: GUEST REQUESTS -->
+    <!-- TAB 2: EFIR / FULL UPCOMING DECK -->
+    <div class="tab-panel" id="tab-efir">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div class="sec-title" style="margin:0;">Встраивание заказов в эфир</div>
+          <button class="btn sm" style="padding:6px 10px;" onclick="cmd('reshuffle'); notify('🔀 Колода перетасована!')">🔀 Перемешать</button>
+        </div>
+        <div class="mode-row" id="interleaveRow">
+          <button class="btn sm" data-im="2:1" onclick="cmd('set_interleave','2:1')">2 : 1<div style="font-size:10px; opacity:0.8; font-weight:500;">2 заказа / 1 авто</div></button>
+          <button class="btn sm" data-im="1:1" onclick="cmd('set_interleave','1:1')">1 : 1<div style="font-size:10px; opacity:0.8; font-weight:500;">Через один</div></button>
+          <button class="btn sm" data-im="all" onclick="cmd('set_interleave','all')">Подряд<div style="font-size:10px; opacity:0.8; font-weight:500;">Все заказы</div></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" id="efirTitle">📋 Что будет играть дальше (единая лента)</div>
+        <div id="efirList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: GUEST REQUESTS -->
     <div class="tab-panel" id="tab-requests">
       <div class="card">
         <div class="sec-title">Заявки гостей (сортировка по 🔥 голосам)</div>
@@ -240,50 +310,19 @@
       </div>
     </div>
 
-    <!-- TAB 3: SEARCH & QUEUE -->
-    <div class="tab-panel" id="tab-search">
-      <div class="card">
-        <div class="sec-title">Найти и поставить (База + YouTube)</div>
-        <div class="search-box">
-          <input class="input" id="searchInput" placeholder="Би-2, КиШ, Rammstein..." />
-          <button class="btn primary" onclick="doSearch()">🔎</button>
-        </div>
-        <div id="searchResults" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="sec-title">Приоритетная очередь заказов (играет перед автопилотом)</div>
-        <div id="queueList" style="display:flex; flex-direction:column; gap:8px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="sec-title">📋 Ближайшая колода автопилота (можно двигать ⬆/⬇)</div>
-        <div id="upcomingList" style="display:flex; flex-direction:column; gap:8px;"></div>
-      </div>
-
-      <div class="card" id="ownerCard">
-        <div class="sec-title">Помощники-диджеи (можно несколько)</div>
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <input class="input" id="coDjName" placeholder="Имя (напр. Саша)" style="min-width:0;" />
-          <input class="input" id="coDjPin" placeholder="PIN" inputmode="numeric" style="max-width:95px;" />
-          <button class="btn green sm" onclick="addCoDj()">➕</button>
-        </div>
-        <div id="coDjList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
-        <div class="btn-row">
-          <button class="btn sm" onclick="cmd('reshuffle'); notify('🔀 Плейлист пересобран заново!')">🔀 Перемешать всё</button>
-          <button class="btn sm" onclick="cmd('reload_library')">🔄 Обновить базу</button>
-        </div>
-        <div class="btn-row" style="margin-top:6px;">
-          <button class="btn sm" onclick="if(confirm('Сбросить список уже сыгранных треков?')) cmd('reset_history')">🗑 Сброс истории</button>
-          <button class="btn blue sm" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);" onclick="downloadOffline()">📦 Офлайн ZIP</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 4: LIBRARY & BAN MANAGER -->
+    <!-- TAB 4: LIBRARY, SEARCH, IMPORT & BAN -->
     <div class="tab-panel" id="tab-library">
       <div class="card">
-        <div class="sec-title">📥 Импорт плейлиста (Яндекс Музыка / YouTube Music)</div>
+        <div class="sec-title">🔎 Найти и поставить (База + YouTube)</div>
+        <div class="search-box">
+          <input class="input" id="searchInput" placeholder="Би-2, КиШ, Rammstein..." />
+          <button class="btn primary" onclick="doSearch(true)">🔎</button>
+        </div>
+        <div id="searchResults" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">📥 Импорт плейлиста (Яндекс Музыка / YouTube)</div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <input class="input" id="impUrl" placeholder="Ссылка на публичный плейлист Я.Музыки или YouTube..." />
           <div style="display:flex; gap:8px;">
@@ -296,7 +335,7 @@
       </div>
 
       <div class="card">
-        <div class="sec-title">Список треков (просмотр, очередь, бан)</div>
+        <div class="sec-title">📚 Все треки базы (просмотр и бан)</div>
         <div style="display:flex; gap:8px; margin-bottom:10px;">
           <select class="input" id="libBlock" onchange="loadLibrary()" style="max-width:52%;">
             <option value="all">Все треки</option>
@@ -313,10 +352,10 @@
 
   <div class="tab-bar">
     <button class="tab-btn active" data-tab="deck" onclick="switchTab('deck')">🎛 Пульт</button>
+    <button class="tab-btn" data-tab="efir" onclick="switchTab('efir')">📋 Эфир</button>
     <button class="tab-btn" data-tab="requests" onclick="switchTab('requests')">
       💬 Заявки <span class="badge-num" id="reqBadge" style="display:none;">0</span>
     </button>
-    <button class="tab-btn" data-tab="search" onclick="switchTab('search')">🔎 Поиск</button>
     <button class="tab-btn" data-tab="library" onclick="switchTab('library')">📚 База</button>
   </div>
 
@@ -413,9 +452,13 @@
       role = data.role;
       localStorage.setItem('nydj_pin', pin);
       document.getElementById('pinOverlay').classList.add('hidden');
-      document.getElementById('ownerCard').style.display = role === 'owner' ? 'block' : 'none';
+      const sBtn = document.getElementById('btnSettings');
+      if (sBtn) sBtn.style.display = role === 'owner' ? 'inline-block' : 'none';
       return true;
     }
+
+    function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
 
     document.getElementById('pinSubmit').onclick = async () => {
       const v = document.getElementById('pinInput').value.trim();
@@ -586,40 +629,46 @@
         `).join('');
       }
 
-      // Priority queue
-      const qList = document.getElementById('queueList');
-      const pq = st.priority_queue || [];
-      if (!pq.length) {
-        qList.innerHTML = '<div style="color:#94a3b8; font-size:14px;">Очередь заказов пуста — играет автопилот</div>';
-      } else {
-        qList.innerHTML = pq.map((q, i) => `
-          <div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center;">
-            <div style="min-width:0;">
-              <div style="font-weight:700;">${i+1}. ${esc(q.artist)} — ${esc(q.title)}</div>
-              <div style="font-size:12px; color:#94a3b8;">${q.requested_by ? '🎁 ' + esc(q.requested_by) : '🎛 Заказ диджея'}</div>
+      // Unified Efir / Upcoming Queue with ETA timestamps & interleave selector
+      document.querySelectorAll('#interleaveRow button').forEach(b => {
+        b.classList.toggle('active', b.dataset.im === (st.interleave_mode || '2:1'));
+      });
+      const efirBox = document.getElementById('efirList');
+      if (efirBox) {
+        const up = st.upcoming || [];
+        const curRem = st.current
+          ? Math.max(0, (st.current.end_sec || st.current.duration || 180) - (st.progress_sec || 0))
+          : 0;
+        let accSec = curRem;
+        const nowMs = Date.now();
+        efirBox.innerHTML = up.length ? up.map((u, i) => {
+          const etaDate = new Date(nowMs + accSec * 1000);
+          const etaStr = `${String(etaDate.getHours()).padStart(2,'0')}:${String(etaDate.getMinutes()).padStart(2,'0')}`;
+          const segDur = Math.max(30, (u.end_sec || u.duration || 180) - (u.start_sec || 0));
+          accSec += segDur;
+          const isReq = !!u.is_priority;
+          const moveAct = isReq ? 'move_priority' : 'move_upcoming';
+          const dropAct = isReq ? 'remove_queue' : 'drop_upcoming';
+          return `
+            <div class="efir-row ${isReq ? 'req' : ''}">
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span class="eta-pill">${etaStr}</span>
+                  <span style="font-size:11px; font-weight:700; color:${isReq ? '#fbbf24' : '#94a3b8'};">
+                    ${isReq ? (u.requested_by ? '🎁 ' + esc(u.requested_by) : '🎁 Заказ') : '🤖 ' + esc(u.block_label || 'Авто')}
+                  </span>
+                </div>
+                <div style="font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(u.artist)} — ${esc(u.title)}</div>
+              </div>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button class="btn sm" style="padding:6px 8px;" onclick="cmd('play_upcoming','${u.uid}')" title="Включить прямо сейчас">▶</button>
+                <button class="btn sm" style="padding:6px 8px;" onclick="cmd('${moveAct}',{uid:'${u.uid}',delta:-1})">⬆</button>
+                <button class="btn sm" style="padding:6px 8px;" onclick="cmd('${moveAct}',{uid:'${u.uid}',delta:1})">⬇</button>
+                <button class="btn sm" style="padding:6px 8px;" onclick="cmd('${dropAct}','${u.uid}')">✕</button>
+              </div>
             </div>
-            <button class="btn sm" onclick="cmd('remove_queue','${q.uid}')">✕</button>
-          </div>
-        `).join('');
-      }
-
-      // Upcoming autopilot deck (manual reorder ⬆ / ⬇ / ✕)
-      const upBox = document.getElementById('upcomingList');
-      if (upBox) {
-        const autoUp = (st.upcoming || []).filter(u => !u.is_priority);
-        upBox.innerHTML = autoUp.length ? autoUp.map((u, i) => `
-          <div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center; gap:8px;">
-            <div style="min-width:0;">
-              <div style="font-weight:700;">${i+1}. ${esc(u.artist)} — ${esc(u.title)}</div>
-              <div style="font-size:12px; color:#94a3b8;">${esc(u.block_label || '')} • ${MODE_RU[u.mode] || u.mode}</div>
-            </div>
-            <div style="display:flex; gap:4px; flex-shrink:0;">
-              <button class="btn sm" style="padding:6px 8px;" onclick="cmd('move_upcoming',{uid:'${u.uid}',delta:-1})" ${i===0?'disabled':''}>⬆</button>
-              <button class="btn sm" style="padding:6px 8px;" onclick="cmd('move_upcoming',{uid:'${u.uid}',delta:1})" ${i===autoUp.length-1?'disabled':''}>⬇</button>
-              <button class="btn sm" style="padding:6px 8px;" onclick="cmd('drop_upcoming','${u.uid}')">✕</button>
-            </div>
-          </div>
-        `).join('') : '<div style="color:#94a3b8; font-size:14px;">Колода формируется...</div>';
+          `;
+        }).join('') : '<div style="color:#94a3b8; text-align:center; padding:18px;">Колода формируется...</div>';
       }
     }
 

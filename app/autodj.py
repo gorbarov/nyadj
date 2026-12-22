@@ -61,6 +61,8 @@ class AutoDJState:
         # Live runtime state
         self.mood: str = "autopilot"
         self.playback_mode: str = "auto"  # auto | full | dance | popurri | reels
+        self.interleave_mode: str = "2:1"  # all | 2:1 | 1:1
+        self.requests_since_auto: int = 0
         self.paused: bool = True
         self.ducked: bool = False  # 15% volume for toasts
         self.volume: float = 0.85
@@ -126,6 +128,7 @@ class AutoDJState:
             self.wave_index = int(data.get("wave_index", 0))
             self.mood = data.get("mood", "autopilot")
             self.playback_mode = data.get("playback_mode", "auto")
+            self.interleave_mode = data.get("interleave_mode", "2:1")
             self.volume = float(data.get("volume", 0.85))
             self.karaoke_enabled = bool(data.get("karaoke_enabled", True))
             self.priority_queue = [
@@ -143,6 +146,7 @@ class AutoDJState:
             "wave_index": self.wave_index,
             "mood": self.mood,
             "playback_mode": self.playback_mode,
+            "interleave_mode": self.interleave_mode,
             "volume": self.volume,
             "karaoke_enabled": self.karaoke_enabled,
             "priority_queue": self.priority_queue,
@@ -393,9 +397,73 @@ class AutoDJState:
 
         return self.upcoming_auto
 
-    def get_combined_upcoming(self, limit: int = 12) -> list[dict[str, Any]]:
+    def _interleave_limit(self) -> int:
+        if self.interleave_mode == "1:1":
+            return 1
+        if self.interleave_mode == "2:1":
+            return 2
+        return 9999
+
+    def _should_pick_priority(self, pq: list[dict[str, Any]], auto_q: list[dict[str, Any]], streak: int) -> bool:
+        if not pq:
+            return False
+        if not auto_q:
+            return True
+        if pq[0].get("urgent"):
+            return True
+        return streak < self._interleave_limit()
+
+    def get_combined_upcoming(self, limit: int = 16) -> list[dict[str, Any]]:
         self.ensure_upcoming(limit)
-        return (self.priority_queue + self.upcoming_auto)[:limit]
+        pq = list(self.priority_queue)
+        aq = list(self.upcoming_auto)
+        streak = self.requests_since_auto
+        merged: list[dict[str, Any]] = []
+        while len(merged) < limit and (pq or aq):
+            if self._should_pick_priority(pq, aq, streak):
+                item = pq.pop(0)
+                merged.append(item)
+                streak += 1
+            else:
+                merged.append(aq.pop(0))
+                streak = 0
+        return merged
+
+    def move_priority(self, uid: str, delta: int) -> bool:
+        idx = next((i for i, x in enumerate(self.priority_queue) if x["uid"] == uid), -1)
+        if idx < 0:
+            return False
+        new_idx = max(0, min(len(self.priority_queue) - 1, idx + delta))
+        if new_idx == idx:
+            return False
+        item = self.priority_queue.pop(idx)
+        self.priority_queue.insert(new_idx, item)
+        self.ensure_next_item()
+        self.save_runtime_state()
+        return True
+
+    def pop_upcoming_by_uid(self, uid: str) -> dict[str, Any] | None:
+        for i, q in enumerate(self.priority_queue):
+            if q["uid"] == uid:
+                item = self.priority_queue.pop(i)
+                self.ensure_next_item()
+                self.save_runtime_state()
+                return item
+        for i, a in enumerate(self.upcoming_auto):
+            if a["uid"] == uid:
+                item = self.upcoming_auto.pop(i)
+                self.ensure_upcoming()
+                self.ensure_next_item()
+                return item
+        return None
+
+    def set_interleave_mode(self, mode: str) -> None:
+        if mode not in ("all", "2:1", "1:1"):
+            return
+        self.interleave_mode = mode
+        self.requests_since_auto = 0
+        self.ensure_next_item()
+        self.save_runtime_state()
 
     def move_upcoming_auto(self, uid: str, delta: int) -> bool:
         idx = next((i for i, x in enumerate(self.upcoming_auto) if x["uid"] == uid), -1)
@@ -419,24 +487,23 @@ class AutoDJState:
         return False
 
     def ensure_next_item(self) -> dict[str, Any] | None:
-        """Guarantee self.next_item is populated (from priority_queue or upcoming_auto)."""
-        if self.priority_queue:
-            self.next_item = self.priority_queue[0]
-            return self.next_item
-        self.ensure_upcoming()
-        self.next_item = self.upcoming_auto[0] if self.upcoming_auto else None
+        """Guarantee self.next_item matches the very first item in combined interleaved queue."""
+        combined = self.get_combined_upcoming(1)
+        self.next_item = combined[0] if combined else None
         return self.next_item
 
     def start_or_advance(self, force_item: dict[str, Any] | None = None) -> dict[str, Any] | None:
-        """Advance playback to next track (or forced special item)."""
+        """Advance playback to next track respecting interleave_mode (all | 2:1 | 1:1)."""
         if force_item is not None:
             item = force_item
-        elif self.priority_queue:
-            item = self.priority_queue.pop(0)
         else:
             self.ensure_upcoming()
-            if self.upcoming_auto:
+            if self._should_pick_priority(self.priority_queue, self.upcoming_auto, self.requests_since_auto):
+                item = self.priority_queue.pop(0)
+                self.requests_since_auto += 1
+            elif self.upcoming_auto:
                 item = self.upcoming_auto.pop(0)
+                self.requests_since_auto = 0
             else:
                 return None
 
@@ -551,10 +618,12 @@ class AutoDJState:
             is_priority=True,
         )
         if position == "next":
+            item["urgent"] = True
             self.priority_queue.insert(0, item)
         else:
+            item["urgent"] = False
             self.priority_queue.append(item)
-        self.next_item = self.priority_queue[0]
+        self.ensure_next_item()
         self.save_runtime_state()
         return item
 
@@ -663,6 +732,7 @@ class AutoDJState:
             "mood_presets": {k: v["label"] for k, v in MOOD_PRESETS.items()},
             "phase_label": phase_label,
             "playback_mode": self.playback_mode,
+            "interleave_mode": self.interleave_mode,
             "paused": self.paused,
             "ducked": self.ducked,
             "duck_volume": self.settings.get("duck_volume", 0.15),
@@ -676,7 +746,7 @@ class AutoDJState:
             "play_nonce": self.play_nonce,
             "lyrics_offset": round(self.lyrics_offset, 1),
             "priority_queue": self.priority_queue,
-            "upcoming": self.get_combined_upcoming(12),
+            "upcoming": self.get_combined_upcoming(16),
             "pending_requests": self.get_pending_requests(),
             "recent_requests": self.guest_requests[-15:][::-1],
             "banner": banner,
