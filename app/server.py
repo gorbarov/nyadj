@@ -623,6 +623,14 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
         state.settings["adaptive_vibe"] = not bool(state.settings.get("adaptive_vibe", True))
         save_settings(state.settings)
 
+    elif act == "set_schedule_mode":
+        mode = str(val or "auto")
+        if mode in ("auto", "free", "nye"):
+            state.settings["schedule_mode"] = mode
+            save_settings(state.settings)
+            state.upcoming_auto = []
+            state.ensure_next_item()
+
     elif act == "set_cue":
         if isinstance(val, dict):
             state.set_current_cue(str(val.get("kind", "chorus")), val.get("sec"))

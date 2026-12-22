@@ -41,6 +41,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "duck_volume": 0.15,
     "karaoke_default": True,
     "adaptive_vibe": True,
+    "schedule_mode": "auto",
+    "stats_start_date": "2026-12-31",
     "yt_cookies_browser": "",
     "mode_durations": {
         "dance": 95,

@@ -198,9 +198,15 @@
         </div>
         <div id="coDjList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
         <div class="sec-title">Умный автопилот и статистика</div>
-        <div class="btn-row" style="margin-bottom:10px;">
+        <div class="btn-row" style="margin-bottom:8px;">
           <button class="btn sm" id="btnAdaptiveVibe" onclick="cmd('toggle_adaptive_vibe')">🧠 Адаптация волн: ВКЛ</button>
           <a class="btn sm" href="/stats" target="_blank" style="text-decoration:none; text-align:center;">📊 Итоги ночи</a>
+        </div>
+        <div style="font-size:11px; color:#94a3b8; margin-bottom:5px;">Расписание по часам (20:00 фон → 23:30 отсчёт → 01:00 танцы):</div>
+        <div class="mode-row" id="scheduleRow" style="margin-bottom:12px;">
+          <button class="btn sm" data-sm="auto" onclick="cmd('set_schedule_mode','auto')">🗓 Авто<div style="font-size:10px; opacity:0.8; font-weight:500;">Только 31 дек</div></button>
+          <button class="btn sm" data-sm="free" onclick="cmd('set_schedule_mode','free')">🌊 Свободно<div style="font-size:10px; opacity:0.8; font-weight:500;">Без тайминга</div></button>
+          <button class="btn sm" data-sm="nye" onclick="cmd('set_schedule_mode','nye')">🎄 31-е<div style="font-size:10px; opacity:0.8; font-weight:500;">Тест часов</div></button>
         </div>
         <div class="sec-title">База и резервная копия</div>
         <div class="btn-row">
@@ -567,6 +573,11 @@
         btnAdapt.textContent = `🧠 Адаптация: ${on ? 'ВКЛ' : 'ВЫКЛ'}`;
         btnAdapt.classList.toggle('active', on);
       }
+
+      const sm = st.schedule_mode || 'auto';
+      document.querySelectorAll('#scheduleRow button').forEach(b => {
+        b.classList.toggle('active', b.dataset.sm === sm);
+      });
 
       document.getElementById('btnKaraoke').textContent =
         `🎤 Караоке ТВ: ${st.karaoke_enabled ? 'ВКЛ' : 'ВЫКЛ'}`;

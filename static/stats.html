@@ -80,6 +80,8 @@
       </div>
     </div>
 
+    <div id="waitBanner" style="display:none; background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.45); color:#fde68a; border-radius:14px; padding:12px 16px; font-size:13px; font-weight:600;"></div>
+
     <div class="kpi-grid" id="kpiGrid"></div>
 
     <div class="card">
@@ -120,7 +122,15 @@
       const t = d.totals || {};
 
       document.getElementById('metaLine').textContent =
-        `Сбор с ${(d.created_at || '').replace('T', ' ')} • Адаптивный автопилот: ${d.adaptive_vibe ? 'ВКЛ 🧠' : 'ВЫКЛ'} • Не стирается при сбросе истории`;
+        `Сбор с ${d.stats_start_date || '2026-12-31'} • Адаптивный автопилот: ${d.adaptive_vibe ? 'ВКЛ 🧠' : 'ВЫКЛ'} • Не стирается при сбросе истории`;
+
+      const wb = document.getElementById('waitBanner');
+      if (d.recording_active === false) {
+        wb.style.display = 'block';
+        wb.textContent = `⏳ Сбор несгораемой статистики включится автоматически ${d.stats_start_date || '2026-12-31'} в 00:00 — сейчас репетиции и тесты не засоряют архив!`;
+      } else {
+        wb.style.display = 'none';
+      }
 
       document.getElementById('kpiGrid').innerHTML = [
         ['🎵', t.plays || 0, 'Сыграно треков'],

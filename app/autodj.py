@@ -80,7 +80,7 @@ class AutoDJState:
         self.play_nonce: int = 0
         self.lyrics_offset: float = 0.0
         self.banner: dict[str, Any] | None = None
-        self.stats = PartyStats()
+        self.stats = PartyStats(start_date=str(self.settings.get("stats_start_date", "2026-12-31")))
 
         self.priority_queue: list[dict[str, Any]] = []
         self.guest_requests: list[dict[str, Any]] = []
@@ -163,9 +163,23 @@ class AutoDJState:
 
     # --- Schedule & Track Selection ---
 
+    def _is_nye_window(self, now: datetime | None = None) -> bool:
+        """Return True when the Dec 31 -> Jan 1 07:00 timed schedule should be active."""
+        mode = str(self.settings.get("schedule_mode", "auto"))
+        if mode == "nye":
+            return True
+        if mode == "free":
+            return False
+        dt = now or datetime.now()
+        return (dt.month == 12 and dt.day == 31 and dt.hour >= 19) or (dt.month == 1 and dt.day == 1 and dt.hour < 7)
+
     def current_schedule_phase(self, now: datetime | None = None) -> tuple[str, list[str], str]:
         """Return (phase_label, preferred_blocks, suggested_mode) for current wall-clock time."""
         dt = now or datetime.now()
+        if not self._is_nye_window(dt):
+            block, wmode = DANCE_WAVES[self.wave_index % len(DANCE_WAVES)]
+            return f"Свободные волны ({self._block_label(block)})", [block], wmode
+
         hm = dt.hour * 60 + dt.minute
 
         # 20:00 - 22:00
@@ -191,9 +205,9 @@ class AutoDJState:
         # 03:30 - 07:00 -> Afterparty
         if 3 * 60 + 30 <= hm < 7 * 60:
             return "03:30+ • Кто выжил", ["singalong", "ru_rock", "school_90s", "electronic", "modern", "slow"], "dance"
-        # Daytime rehearsal / testing -> behave like dance waves so user sees the magic immediately!
+        # Outside 20:00-07:00 even in forced NYE mode
         block, wmode = DANCE_WAVES[self.wave_index % len(DANCE_WAVES)]
-        return f"Репетиция / Волны ({self._block_label(block)})", [block], wmode
+        return f"Волны ({self._block_label(block)})", [block], wmode
 
     def _block_label(self, block_id: str) -> str:
         if block_id == "request":
@@ -269,8 +283,10 @@ class AutoDJState:
         self.block_decks = new_decks
 
     def _is_calm_time(self, now: datetime | None = None) -> bool:
-        """Return True during calm evening hours (20:00 - 23:30) where hard dance/rave/metal is forbidden."""
+        """Return True during calm evening hours (20:00 - 23:30) ONLY when NYE schedule is active."""
         dt = now or datetime.now()
+        if not self._is_nye_window(dt):
+            return False
         hm = dt.hour * 60 + dt.minute
         return 20 * 60 <= hm < 23 * 60 + 30
 
@@ -821,6 +837,8 @@ class AutoDJState:
             "crossfade_sec": self.crossfade_sec,
             "karaoke_enabled": self.karaoke_enabled,
             "adaptive_vibe": bool(self.settings.get("adaptive_vibe", True)),
+            "schedule_mode": str(self.settings.get("schedule_mode", "auto")),
+            "nye_schedule_active": self._is_nye_window(),
             "extended_to_end": self.extended_to_end,
             "current_liked": self.current_liked,
             "current": self.current_item,

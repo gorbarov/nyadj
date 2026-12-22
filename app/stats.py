@@ -25,8 +25,9 @@ def _track_score(rec: dict[str, Any]) -> float:
 class PartyStats:
     """Append-friendly persistent analytics stored in party_stats.json."""
 
-    def __init__(self, path: Path = STATS_PATH) -> None:
+    def __init__(self, path: Path = STATS_PATH, start_date: str = "2026-12-31") -> None:
         self.path = path
+        self.start_date = start_date
         self.data: dict[str, Any] = {
             "version": 1,
             "created_at": datetime.now().isoformat(timespec="seconds"),
@@ -37,6 +38,17 @@ class PartyStats:
             "events": [],
         }
         self.load()
+
+    def is_recording_active(self, now: datetime | None = None) -> bool:
+        """Only record persistent stats starting from start_date (e.g. 2026-12-31) so pre-party tests stay clean."""
+        if not self.start_date:
+            return True
+        try:
+            parts = [int(x) for x in self.start_date.split("-")]
+            cutoff = datetime(parts[0], parts[1], parts[2], 0, 0, 0)
+            return (now or datetime.now()) >= cutoff
+        except Exception:
+            return True
 
     def load(self) -> None:
         if not self.path.exists():
@@ -164,6 +176,8 @@ class PartyStats:
     # --- Recording hooks ---
 
     def record_play_start(self, item: dict[str, Any]) -> None:
+        if not self.is_recording_active():
+            return
         tid = str(item.get("track_id", ""))
         if not tid:
             return
@@ -194,6 +208,8 @@ class PartyStats:
         played_sec: float,
         was_manual_skip: bool,
     ) -> None:
+        if not self.is_recording_active():
+            return
         tid = str(item.get("track_id", ""))
         if not tid:
             return
@@ -236,6 +252,8 @@ class PartyStats:
         self.save()
 
     def record_extend_full(self, item: dict[str, Any]) -> None:
+        if not self.is_recording_active():
+            return
         tid = str(item.get("track_id", ""))
         if not tid:
             return
@@ -253,6 +271,8 @@ class PartyStats:
         self.save()
 
     def record_dj_like(self, item: dict[str, Any]) -> None:
+        if not self.is_recording_active():
+            return
         tid = str(item.get("track_id", ""))
         if not tid:
             return
@@ -279,6 +299,8 @@ class PartyStats:
         source: str,
         url: str | None = None,
     ) -> None:
+        if not self.is_recording_active():
+            return
         rec = self._ensure_track(track_id, artist, title, block, source=source)
         rec["requests"] += 1
         rec["votes"] += 1
@@ -307,6 +329,8 @@ class PartyStats:
         self.save()
 
     def record_guest_vote(self, *, track_id: str, artist: str, title: str, block: str) -> None:
+        if not self.is_recording_active():
+            return
         rec = self._ensure_track(track_id, artist, title, block)
         rec["votes"] += 1
         self._ensure_block(block)["votes"] += 1
@@ -425,6 +449,8 @@ class PartyStats:
         }
 
         return {
+            "recording_active": self.is_recording_active(),
+            "stats_start_date": self.start_date,
             "created_at": self.data.get("created_at"),
             "updated_at": self.data.get("updated_at"),
             "totals": totals,

@@ -7,6 +7,7 @@ Type=simple
 WorkingDirectory=/opt/nyadj/current
 Environment=HOST=127.0.0.1
 Environment=PORT=4061
+Environment=TZ=Asia/Novosibirsk
 Environment=NYADJ_DATA_DIR=/var/lib/nyadj
 Environment=PUBLIC_BASE_URL=https://ny.gorbarov.ru
 Environment=YT_PROXY=socks5h://127.0.0.1:10808
