@@ -19,6 +19,7 @@ STATIC_DIR = BASE_DIR / "static"
 SEED_PATH = BASE_DIR / "data" / "playlist_seed.json"
 LIBRARY_PATH = DATA_DIR / "library.json"
 STATE_PATH = DATA_DIR / "runtime_state.json"
+STATS_PATH = DATA_DIR / "party_stats.json"
 SETTINGS_PATH = DATA_DIR / "settings.json"
 PREORDERS_PATH = DATA_DIR / "guest_preorders.txt"
 
@@ -39,6 +40,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "crossfade_sec": 5.0,
     "duck_volume": 0.15,
     "karaoke_default": True,
+    "adaptive_vibe": True,
     "yt_cookies_browser": "",
     "mode_durations": {
         "dance": 95,

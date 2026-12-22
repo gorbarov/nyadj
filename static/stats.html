@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📊 Итоги вечеринки • Новый год 2027</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #070b18;
+      color: #f8fafc;
+      padding: 16px 14px 48px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; padding: 14px 18px;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 900; }
+    .sub { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+      padding: 9px 14px; font-size: 13px; font-weight: 700;
+      color: #fff; background: rgba(255,255,255,0.08); text-decoration: none; cursor: pointer;
+    }
+    .btn.gold { background: linear-gradient(135deg, #f59e0b, #ea580c); border: none; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;
+    }
+    .kpi {
+      background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 14px; text-align: center;
+    }
+    .kpi .num { font-size: 26px; font-weight: 900; color: #fbbf24; }
+    .kpi .lbl { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    .card {
+      background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px; padding: 16px;
+    }
+    .sec { font-size: 13px; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .row-main { min-width: 0; }
+    .row-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); color: #e2e8f0;
+    }
+    .pill.hot { background: rgba(251,191,36,0.2); color: #fde68a; }
+    .pill.bad { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .pill.ok { background: rgba(34,197,94,0.2); color: #86efac; }
+    .bar-bg { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #fbbf24); }
+    .empty { color: #64748b; font-size: 13px; padding: 8px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>📊 Итоги и вайб вечеринки</h1>
+        <div class="sub" id="metaLine">Загружаю статистику...</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="loadStats()">🔄 Обновить</button>
+        <a class="btn gold" href="/api/stats/export">📥 Скачать JSON для 2028</a>
+        <a class="btn" href="/admin">🎛 Пульт</a>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card">
+      <div class="sec">🔥 Вайб по жанрам (и веса адаптивного автопилота за последний час)</div>
+      <div class="list" id="blocksBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec">🏆 Топ-25 хитов вечеринки</div>
+      <div class="list" id="hitsBox"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="sec">🎁 Находки из зала (YouTube)</div>
+        <div class="list" id="ytBox"></div>
+      </div>
+      <div class="card">
+        <div class="sec">⏭ Что скипали (кандидаты на бан в 2028)</div>
+        <div class="list" id="skipBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec">📈 Активность по часам</div>
+      <div class="list" id="hourBox"></div>
+    </div>
+  </div>
+
+  <script>
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function loadStats() {
+      const r = await fetch('/api/stats');
+      const d = await r.json();
+      const t = d.totals || {};
+
+      document.getElementById('metaLine').textContent =
+        `Сбор с ${(d.created_at || '').replace('T', ' ')} • Адаптивный автопилот: ${d.adaptive_vibe ? 'ВКЛ 🧠' : 'ВЫКЛ'} • Не стирается при сбросе истории`;
+
+      document.getElementById('kpiGrid').innerHTML = [
+        ['🎵', t.plays || 0, 'Сыграно треков'],
+        ['💿', t.unique_tracks || 0, 'Уникальных песен'],
+        ['▶', t.extends || 0, 'Нажали «До конца»'],
+        ['🔥', (t.votes || 0) + (t.dj_likes || 0), 'Голосов и лайков'],
+        ['🎁', t.youtube_discoveries || 0, 'Находок с YouTube'],
+        ['⏭', t.early_skips || 0, 'Быстрых скипов'],
+      ].map(([ic, n, lbl]) => `
+        <div class="kpi"><div class="num">${ic} ${n}</div><div class="lbl">${lbl}</div></div>
+      `).join('');
+
+      const blocks = d.blocks || [];
+      document.getElementById('blocksBox').innerHTML = blocks.length ? blocks.map(b => {
+        const w = b.recent_weight ?? 1.0;
+        const wCls = w >= 1.3 ? 'ok' : (w <= 0.7 ? 'bad' : '');
+        return `
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title">${esc(b.label)}</div>
+              <div class="row-sub">Сыграно: ${b.plays} • До конца: ${b.extends} • Лайки: ${b.dj_likes || 0} • Голоса: ${b.votes} • Скипы: ${b.early_skips}</div>
+            </div>
+            <div class="pills">
+              <span class="pill hot">★ ${b.score}</span>
+              <span class="pill ${wCls}">вес ×${w.toFixed(2)}</span>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="empty">Пока нет данных — начни эфир, и статистика начнёт копиться сама!</div>';
+
+      const hits = d.top_hits || [];
+      document.getElementById('hitsBox').innerHTML = hits.length ? hits.map((h, i) => `
+        <div class="row">
+          <div class="row-main">
+            <div class="row-title">${i + 1}. ${esc(h.artist)} — ${esc(h.title)}</div>
+            <div class="row-sub">${esc(h.block_label)} • сыграно ${h.plays}×</div>
+          </div>
+          <div class="pills">
+            ${h.extends ? `<span class="pill ok">▶ До конца ×${h.extends}</span>` : ''}
+            ${h.dj_likes ? `<span class="pill hot">🔥 Лайк ×${h.dj_likes}</span>` : ''}
+            ${h.votes ? `<span class="pill hot">🗳 ${h.votes}</span>` : ''}
+            <span class="pill">★ ${h.score}</span>
+          </div>
+        </div>
+      `).join('') : '<div class="empty">Здесь появятся главные хиты ночи!</div>';
+
+      const yts = d.youtube_discoveries || [];
+      document.getElementById('ytBox').innerHTML = yts.length ? yts.map(y => `
+        <div class="row">
+          <div class="row-main">
+            <div class="row-title">${esc(y.artist)} — ${esc(y.title)}</div>
+            <div class="row-sub">${y.url ? `<a href="${esc(y.url)}" target="_blank" style="color:#38bdf8;">YouTube</a>` : 'Заказ из зала'}</div>
+          </div>
+          <div class="pills"><span class="pill hot">🔥 ${y.votes || 1}</span></div>
+        </div>
+      `).join('') : '<div class="empty">Гости ещё не заказывали треки с YouTube</div>';
+
+      const skips = d.skipped || [];
+      document.getElementById('skipBox').innerHTML = skips.length ? skips.map(s => `
+        <div class="row">
+          <div class="row-main">
+            <div class="row-title">${esc(s.artist)} — ${esc(s.title)}</div>
+            <div class="row-sub">${esc(s.block_label)}</div>
+          </div>
+          <div class="pills"><span class="pill bad">⏭ скип ×${s.early_skips}</span></div>
+        </div>
+      `).join('') : '<div class="empty">Пока ни одного быстрого скипа 👍</div>';
+
+      const hours = d.hourly || [];
+      const maxPlays = Math.max(1, ...hours.map(h => h.plays || 0));
+      document.getElementById('hourBox').innerHTML = hours.length ? hours.map(h => {
+        const pct = Math.round(((h.plays || 0) / maxPlays) * 100);
+        return `
+          <div class="row" style="flex-direction:column; align-items:stretch; gap:4px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <b>${esc(h.hour)}</b>
+              <div class="pills">
+                <span class="pill">🎵 ${h.plays}</span>
+                ${h.extends ? `<span class="pill ok">▶ ${h.extends}</span>` : ''}
+                ${h.votes ? `<span class="pill hot">🔥 ${h.votes}</span>` : ''}
+                ${h.early_skips ? `<span class="pill bad">⏭ ${h.early_skips}</span>` : ''}
+              </div>
+            </div>
+            <div class="row-sub">${(h.top_blocks || []).join(' • ') || '—'}</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('') : '<div class="empty">Почасовая динамика появится после старта эфира</div>';
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>

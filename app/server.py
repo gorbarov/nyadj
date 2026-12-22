@@ -138,6 +138,11 @@ async def review_page() -> HTMLResponse:
     return _serve_page("review.html")
 
 
+@app.get("/stats", response_class=HTMLResponse)
+async def stats_page() -> HTMLResponse:
+    return _serve_page("stats.html")
+
+
 @app.get("/sw.js")
 async def service_worker() -> Response:
     sw_path = STATIC_DIR / "sw.js"
@@ -248,6 +253,24 @@ async def get_qr_svg(target: str) -> Response:
 async def api_state() -> dict[str, Any]:
     state.ensure_next_item()
     return state.get_public_state()
+
+
+@app.get("/api/stats")
+async def api_stats() -> dict[str, Any]:
+    return {
+        "adaptive_vibe": bool(state.settings.get("adaptive_vibe", True)),
+        **state.stats.get_summary(state.blocks_meta),
+    }
+
+
+@app.get("/api/stats/export")
+async def api_stats_export() -> Response:
+    payload = json.dumps(state.stats.data, ensure_ascii=False, indent=2)
+    return Response(
+        content=payload,
+        media_type="application/json",
+        headers={"Content-Disposition": 'attachment; filename="nyadj-party-stats-2027.json"'},
+    )
 
 
 # --- Search (Local Library + Seed + YouTube) ---
@@ -572,7 +595,7 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
         })
 
     elif act == "next":
-        item = state.start_or_advance()
+        item = state.start_or_advance(was_manual_skip=True)
         if item:
             await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": item, "nonce": state.play_nonce})
 
@@ -592,6 +615,13 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
     elif act == "extend_full":
         if state.extend_current_to_end():
             await hub.send_to_tv({"type": "tv_cmd", "action": "extend_full", "end_sec": state.current_item["end_sec"]})
+
+    elif act == "like_current":
+        state.like_current_track()
+
+    elif act == "toggle_adaptive_vibe":
+        state.settings["adaptive_vibe"] = not bool(state.settings.get("adaptive_vibe", True))
+        save_settings(state.settings)
 
     elif act == "set_cue":
         if isinstance(val, dict):
@@ -642,7 +672,7 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
     elif act == "play_upcoming":
         item = state.pop_upcoming_by_uid(str(val))
         if item:
-            state.start_or_advance(force_item=item)
+            state.start_or_advance(force_item=item, was_manual_skip=True)
             await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": state.current_item, "nonce": state.play_nonce})
 
     elif act == "set_interleave":

@@ -197,6 +197,11 @@
           <button class="btn green sm" onclick="addCoDj()">➕</button>
         </div>
         <div id="coDjList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
+        <div class="sec-title">Умный автопилот и статистика</div>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn sm" id="btnAdaptiveVibe" onclick="cmd('toggle_adaptive_vibe')">🧠 Адаптация волн: ВКЛ</button>
+          <a class="btn sm" href="/stats" target="_blank" style="text-decoration:none; text-align:center;">📊 Итоги ночи</a>
+        </div>
         <div class="sec-title">База и резервная копия</div>
         <div class="btn-row">
           <button class="btn sm" onclick="cmd('reload_library'); notify('🔄 База обновлена')">🔄 Обновить базу</button>
@@ -228,11 +233,12 @@
           <span id="tEnd">0:00</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:8px;">
-          <div style="display:flex; gap:6px;">
-            <button class="btn sm" style="padding:6px 9px; font-size:12px;" onclick="setCue('chorus')" title="Запомнить текущую секунду как начало припева">📍 Припев тут</button>
-            <button class="btn sm" style="padding:6px 9px; font-size:12px;" onclick="setCue('end')" title="Запомнить текущую секунду как точку сведения">🏁 Свести тут</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn sm" style="padding:6px 9px; font-size:12px;" onclick="setCue('chorus')" title="Запомнить текущую секунду как начало припева">📍 Припев</button>
+            <button class="btn sm" style="padding:6px 9px; font-size:12px;" onclick="setCue('end')" title="Запомнить текущую секунду как точку сведения">🏁 Свести</button>
+            <button class="btn sm" id="btnLike" style="padding:6px 9px; font-size:12px;" onclick="cmd('like_current'); notify('🔥 Записано в хиты ночи!')" title="Отметить, что трек отлично зашёл залу">🔥 Залетело</button>
           </div>
-          <button class="btn sm" style="padding:6px 10px; font-size:12px;" onclick="cmd('reroll_next')">🎲 Другая след.</button>
+          <button class="btn sm" style="padding:6px 10px; font-size:12px;" onclick="cmd('reroll_next')">🎲 Другая</button>
         </div>
 
         <div class="btn-row">
@@ -547,6 +553,20 @@
 
       const btnExt = document.getElementById('btnExtend');
       btnExt.style.opacity = (st.current && st.current.mode !== 'full' && !st.extended_to_end) ? '1' : '0.45';
+
+      const btnLike = document.getElementById('btnLike');
+      if (btnLike) {
+        btnLike.style.background = st.current_liked ? 'linear-gradient(135deg,#f59e0b,#ef4444)' : '';
+        btnLike.style.borderColor = st.current_liked ? '#fbbf24' : '';
+        btnLike.textContent = st.current_liked ? '🔥 В хитах!' : '🔥 Залетело';
+      }
+
+      const btnAdapt = document.getElementById('btnAdaptiveVibe');
+      if (btnAdapt) {
+        const on = st.adaptive_vibe !== false;
+        btnAdapt.textContent = `🧠 Адаптация: ${on ? 'ВКЛ' : 'ВЫКЛ'}`;
+        btnAdapt.classList.toggle('active', on);
+      }
 
       document.getElementById('btnKaraoke').textContent =
         `🎤 Караоке ТВ: ${st.karaoke_enabled ? 'ВКЛ' : 'ВЫКЛ'}`;

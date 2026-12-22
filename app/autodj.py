@@ -12,6 +12,7 @@ from typing import Any
 from .audio_analysis import compute_segment
 from .config import LIBRARY_PATH, MEDIA_DIR, SEED_PATH, STATE_PATH, load_settings, save_settings
 from .lyrics import get_cached_lyrics
+from .stats import PartyStats
 
 MOOD_PRESETS: dict[str, dict[str, Any]] = {
     "autopilot": {"label": "🤖 Автопилот", "blocks": [], "suggested_mode": None},
@@ -73,10 +74,13 @@ class AutoDJState:
         self.next_item: dict[str, Any] | None = None
         self.upcoming_auto: list[dict[str, Any]] = []  # Pre-planned upcoming autopilot queue
         self.extended_to_end: bool = False
+        self.current_liked: bool = False
+        self.current_started_at: float = 0.0
         self.progress_sec: float = 0.0
         self.play_nonce: int = 0
         self.lyrics_offset: float = 0.0
         self.banner: dict[str, Any] | None = None
+        self.stats = PartyStats()
 
         self.priority_queue: list[dict[str, Any]] = []
         self.guest_requests: list[dict[str, Any]] = []
@@ -291,6 +295,26 @@ class AutoDJState:
             _, target_blocks, wave_mode = self.current_schedule_phase()
             calm_guard = self._is_calm_time()
             self.wave_index += 1
+            # Adaptive vibe boost: softly steer dance waves toward blocks that rocked the floor in the last hour
+            if self.settings.get("adaptive_vibe", True) and not calm_guard and target_blocks:
+                recent_w = self.stats.get_recent_block_weights(3600.0)
+                if recent_w:
+                    dance_blocks = list(dict.fromkeys(b for b, _ in DANCE_WAVES))
+                    cur_blk = target_blocks[0]
+                    cur_w = recent_w.get(cur_blk, 1.0)
+                    hot_blocks = [(b, recent_w[b]) for b in dance_blocks if recent_w.get(b, 1.0) >= 1.35]
+                    if cur_w <= 0.65:
+                        # Recently skipped block -> softly swap to a weighted healthy dance block
+                        pool_b = [b for b in dance_blocks if recent_w.get(b, 1.0) >= 0.85]
+                        if pool_b:
+                            weights_b = [recent_w.get(b, 1.0) for b in pool_b]
+                            chosen_b = random.choices(pool_b, weights=weights_b, k=1)[0]
+                            target_blocks = [chosen_b] + [b for b in target_blocks if b != chosen_b]
+                    elif hot_blocks and random.random() < 0.35:
+                        pool_b = [b for b, _ in hot_blocks]
+                        weights_b = [w for _, w in hot_blocks]
+                        chosen_b = random.choices(pool_b, weights=weights_b, k=1)[0]
+                        target_blocks = [chosen_b] + [b for b in target_blocks if b != chosen_b]
         else:
             preset = MOOD_PRESETS.get(self.mood, MOOD_PRESETS["autopilot"])
             target_blocks = preset.get("blocks", [])
@@ -502,8 +526,20 @@ class AutoDJState:
         self.next_item = combined[0] if combined else None
         return self.next_item
 
-    def start_or_advance(self, force_item: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    def start_or_advance(
+        self,
+        force_item: dict[str, Any] | None = None,
+        *,
+        was_manual_skip: bool = False,
+    ) -> dict[str, Any] | None:
         """Advance playback to next track respecting interleave_mode (all | 2:1 | 1:1)."""
+        prev_item = self.current_item
+        if prev_item:
+            elapsed_prog = max(0.0, self.progress_sec - float(prev_item.get("start_sec", 0.0)))
+            elapsed_wall = (time.time() - self.current_started_at) if self.current_started_at else 0.0
+            played_sec = max(elapsed_prog, min(elapsed_wall, float(prev_item.get("duration", 300.0))))
+            self.stats.record_track_finish(prev_item, played_sec=played_sec, was_manual_skip=was_manual_skip)
+
         if force_item is not None:
             item = force_item
         else:
@@ -519,6 +555,8 @@ class AutoDJState:
 
         self.current_item = item
         self.extended_to_end = False
+        self.current_liked = False
+        self.current_started_at = time.time()
         self.lyrics_offset = 0.0
         self.progress_sec = item["start_sec"]
         self.play_nonce += 1
@@ -528,6 +566,7 @@ class AutoDJState:
             self.played_ids.append(item["track_id"])
         self.played_timestamps[item["track_id"]] = time.time()
         self.last_langs = (self.last_langs + [item.get("lang", "en")])[-4:]
+        self.stats.record_play_start(item)
 
         if item.get("banner"):
             self.banner = {"text": item["banner"], "until": time.time() + 6.5}
@@ -583,9 +622,18 @@ class AutoDJState:
     def extend_current_to_end(self) -> bool:
         if not self.current_item:
             return False
+        if not self.extended_to_end:
+            self.stats.record_extend_full(self.current_item)
         self.extended_to_end = True
         self.current_item["end_sec"] = self.current_item["outro_start"]
         self.current_item["mode"] = "full"
+        return True
+
+    def like_current_track(self) -> bool:
+        if not self.current_item or self.current_liked:
+            return False
+        self.current_liked = True
+        self.stats.record_dj_like(self.current_item)
         return True
 
     def set_mood(self, mood_id: str) -> None:
@@ -671,6 +719,13 @@ class AutoDJState:
                 if req["track_id"] == track_id or req_key == norm_key:
                     if guest_id not in req["votes"]:
                         req["votes"].append(guest_id)
+                        blk = (self.library.get(req["track_id"]) or self.seed_tracks.get(req["track_id"]) or {}).get("block", "request")
+                        self.stats.record_guest_vote(
+                            track_id=req["track_id"],
+                            artist=req["artist"],
+                            title=req["title"],
+                            block=blk,
+                        )
                         self.save_runtime_state()
                         return req, "Песня уже в списке — твой голос 🔥 +1 засчитан!"
                     return req, "Ты уже голосовал(а) за эту песню!"
@@ -704,6 +759,15 @@ class AutoDJState:
         }
         self.guest_requests.append(req)
         self.guest_cooldowns[guest_id] = now
+        blk = (self.library.get(track_id) or self.seed_tracks.get(track_id) or {}).get("block", "request")
+        self.stats.record_guest_request(
+            track_id=track_id,
+            artist=artist,
+            title=title,
+            block=blk,
+            source=source,
+            url=url,
+        )
         self.save_runtime_state()
         return req, "Заявка отправлена диджею! 🎄"
 
@@ -715,6 +779,13 @@ class AutoDJState:
                         req["votes"].remove(guest_id)
                 else:
                     req["votes"].append(guest_id)
+                    blk = (self.library.get(req["track_id"]) or self.seed_tracks.get(req["track_id"]) or {}).get("block", "request")
+                    self.stats.record_guest_vote(
+                        track_id=req["track_id"],
+                        artist=req["artist"],
+                        title=req["title"],
+                        block=blk,
+                    )
                 self.save_runtime_state()
                 return req
         return None
@@ -749,7 +820,9 @@ class AutoDJState:
             "volume": self.volume,
             "crossfade_sec": self.crossfade_sec,
             "karaoke_enabled": self.karaoke_enabled,
+            "adaptive_vibe": bool(self.settings.get("adaptive_vibe", True)),
             "extended_to_end": self.extended_to_end,
+            "current_liked": self.current_liked,
             "current": self.current_item,
             "next": self.next_item,
             "progress_sec": round(self.progress_sec, 2),
