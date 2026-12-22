@@ -255,11 +255,12 @@
         </div>
         <div id="coDjList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
         <div class="btn-row">
+          <button class="btn sm" onclick="cmd('reshuffle'); notify('🔀 Плейлист пересобран заново!')">🔀 Перемешать всё</button>
           <button class="btn sm" onclick="cmd('reload_library')">🔄 Обновить базу</button>
-          <button class="btn sm" onclick="if(confirm('Сбросить список уже сыгранных треков?')) cmd('reset_history')">🗑 Сброс истории</button>
         </div>
-        <div style="margin-top:8px;">
-          <button class="btn blue sm" style="width:100%; background:linear-gradient(135deg,#0ea5e9,#2563eb);" onclick="downloadOffline()">📦 Скачать офлайн-версию (плеер + все треки ZIP)</button>
+        <div class="btn-row" style="margin-top:6px;">
+          <button class="btn sm" onclick="if(confirm('Сбросить список уже сыгранных треков?')) cmd('reset_history')">🗑 Сброс истории</button>
+          <button class="btn blue sm" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);" onclick="downloadOffline()">📦 Офлайн ZIP</button>
         </div>
       </div>
     </div>

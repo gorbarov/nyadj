@@ -595,11 +595,19 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
         if role != "owner":
             raise HTTPException(status_code=403, detail="Только главный диджей может сбросить историю")
         state.played_ids = []
+        state.played_timestamps = {}
         state.wave_index = 0
+        state.rebuild_shuffled_decks()
         state.save_runtime_state()
+
+    elif act == "reshuffle":
+        state.rebuild_shuffled_decks()
+        if state.next_item and not state.next_item.get("is_priority"):
+            state.reroll_next()
 
     elif act == "reload_library":
         state.reload_library()
+        state.rebuild_shuffled_decks()
         state.ensure_next_item()
 
     else:

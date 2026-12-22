@@ -27,6 +27,11 @@ MOOD_PRESETS: dict[str, dict[str, Any]] = {
     "newyear": {"label": "🎄 Новый год", "blocks": ["newyear", "singalong"], "suggested_mode": "full"},
 }
 
+# Hard/intense dance blocks & tags forbidden during calm evening hours (20:00 - 23:30)
+HARD_BLOCKS = {"alt_drive", "electronic", "reels"}
+HARD_TAGS = {"rave", "metal", "drive", "explicit_mild", "oleynik"}
+CALM_FALLBACK_BLOCKS = {"bg", "singalong", "slow", "newyear"}
+
 # Active dance wave sequence (01:00 - 03:30) — never two identical blocks in a row!
 DANCE_WAVES = [
     ("school_90s", "popurri"),
@@ -74,12 +79,15 @@ class AutoDJState:
         self.guest_requests: list[dict[str, Any]] = []
         self.guest_cooldowns: dict[str, float] = {}
         self.played_ids: list[str] = []
+        self.played_timestamps: dict[str, float] = {}
+        self.block_decks: dict[str, list[str]] = {}  # Pre-shuffled Fisher-Yates decks per block
         self.wave_index: int = 0
         self.last_langs: list[str] = []
         self.tv_connected: bool = False
 
         self.reload_library()
         self.load_runtime_state()
+        self.rebuild_shuffled_decks()
 
     def reload_library(self) -> None:
         if SEED_PATH.exists():
@@ -113,6 +121,7 @@ class AutoDJState:
         try:
             data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
             self.played_ids = data.get("played_ids", [])
+            self.played_timestamps = {str(k): float(v) for k, v in (data.get("played_timestamps") or {}).items()}
             self.wave_index = int(data.get("wave_index", 0))
             self.mood = data.get("mood", "autopilot")
             self.playback_mode = data.get("playback_mode", "auto")
@@ -129,6 +138,7 @@ class AutoDJState:
     def save_runtime_state(self) -> None:
         payload = {
             "played_ids": self.played_ids[-600:],
+            "played_timestamps": self.played_timestamps,
             "wave_index": self.wave_index,
             "mood": self.mood,
             "playback_mode": self.playback_mode,
@@ -227,68 +237,130 @@ class AutoDJState:
             return wave_mode
         return track.get("default_mode", "full")
 
+    def rebuild_shuffled_decks(self) -> None:
+        """Rebuild full Fisher-Yates shuffled decks per block with artist de-clustering."""
+        by_block: dict[str, list[dict[str, Any]]] = {}
+        banned = set(self.settings.get("banned_ids", []))
+        for tid, t in self.library.items():
+            if tid in banned:
+                continue
+            by_block.setdefault(t.get("block", "singalong"), []).append(t)
+
+        new_decks: dict[str, list[str]] = {}
+        for blk, tracks in by_block.items():
+            random.shuffle(tracks)
+            # Spread same-artist tracks apart inside the deck
+            ordered: list[dict[str, Any]] = []
+            pool = list(tracks)
+            while pool:
+                last_art = (ordered[-1].get("artist") or "").lower() if ordered else ""
+                idx = next((i for i, x in enumerate(pool) if (x.get("artist") or "").lower() != last_art), 0)
+                ordered.append(pool.pop(idx))
+            new_decks[blk] = [t["id"] for t in ordered]
+        self.block_decks = new_decks
+
+    def _is_calm_time(self, now: datetime | None = None) -> bool:
+        """Return True during calm evening hours (20:00 - 23:30) where hard dance/rave/metal is forbidden."""
+        dt = now or datetime.now()
+        hm = dt.hour * 60 + dt.minute
+        return 20 * 60 <= hm < 23 * 60 + 30
+
+    def _is_hard_track(self, t: dict[str, Any]) -> bool:
+        if t.get("block") in HARD_BLOCKS:
+            return True
+        if set(t.get("tags") or []) & HARD_TAGS:
+            return True
+        return False
+
     def _pick_auto_track(self, exclude_ids: set[str]) -> tuple[dict[str, Any] | None, str | None]:
         if not self.library:
             return None, None
 
+        calm_guard = False
         wave_mode: str | None = None
         if self.mood == "autopilot":
             _, target_blocks, wave_mode = self.current_schedule_phase()
+            calm_guard = self._is_calm_time()
             self.wave_index += 1
         else:
             preset = MOOD_PRESETS.get(self.mood, MOOD_PRESETS["autopilot"])
             target_blocks = preset.get("blocks", [])
             wave_mode = preset.get("suggested_mode")
 
+        now_ts = time.time()
+        min_repeat_sec = 1800.0  # Never repeat any track within 30 minutes!
         played_set = set(self.played_ids) | exclude_ids
         banned_set = set(self.settings.get("banned_ids", []))
-
-        def eligible(tracks: list[dict[str, Any]], allow_played: bool = False) -> list[dict[str, Any]]:
-            out = []
-            for t in tracks:
-                tid = t["id"]
-                if tid in exclude_ids or tid in banned_set:
-                    continue
-                if "max_once" in t.get("tags", []) and tid in self.played_ids:
-                    continue
-                if not allow_played and tid in played_set:
-                    continue
-                out.append(t)
-            return out
-
-        all_tracks = list(self.library.values())
-        in_blocks = [t for t in all_tracks if t.get("block") in target_blocks] if target_blocks else all_tracks
-
-        candidates = eligible(in_blocks, allow_played=False)
-        if not candidates:
-            # Try any unplayed track from library before repeating
-            candidates = eligible(all_tracks, allow_played=False)
-        if not candidates:
-            # All played — allow repeats except max_once and current/next
-            candidates = eligible(in_blocks, allow_played=True) or eligible(all_tracks, allow_played=True)
-        if not candidates:
-            candidates = all_tracks
-
-        # Avoid repeating the same artist recently (last 6 tracks)
         recent_artists = {
             (self.library.get(pid) or {}).get("artist", "").lower()
             for pid in self.played_ids[-6:]
         }
         if self.current_item:
             recent_artists.add((self.current_item.get("artist") or "").lower())
+
+        def is_valid(t: dict[str, Any], allow_played: bool = False, strict_calm: bool = True) -> bool:
+            tid = t["id"]
+            if tid in exclude_ids or tid in banned_set:
+                return False
+            if "max_once" in t.get("tags", []) and tid in self.played_ids:
+                return False
+            if strict_calm and calm_guard and self._is_hard_track(t):
+                return False
+            # Hard 30-minute anti-repeat cooldown
+            last_ts = self.played_timestamps.get(tid, 0.0)
+            if last_ts and (now_ts - last_ts) < min_repeat_sec:
+                return False
+            if not allow_played and tid in played_set:
+                return False
+            return True
+
+        # 1. Try pulling from pre-shuffled decks for target_blocks (preserves full shuffled order!)
+        want_other_lang = None
+        if len(self.last_langs) >= 2 and self.last_langs[-1] == self.last_langs[-2]:
+            want_other_lang = "en" if self.last_langs[-1] == "ru" else "ru"
+
+        for blk in target_blocks:
+            deck = self.block_decks.get(blk)
+            if not deck:
+                self.rebuild_shuffled_decks()
+                deck = self.block_decks.get(blk, [])
+            # Prefer artist-diverse & language-balanced track from top of shuffled deck
+            for strict_prefs in (True, False):
+                for idx, tid in enumerate(list(deck)):
+                    t = self.library.get(tid)
+                    if not t or not is_valid(t, allow_played=False, strict_calm=True):
+                        continue
+                    if strict_prefs:
+                        if (t.get("artist") or "").lower() in recent_artists:
+                            continue
+                        if want_other_lang and t.get("lang") != want_other_lang:
+                            continue
+                    deck.pop(idx)
+                    return t, wave_mode
+
+        # 2. Fallback pool: during calm hours, stay strictly in calm blocks!
+        all_tracks = list(self.library.values())
+        fallback_pool = (
+            [t for t in all_tracks if t.get("block") in CALM_FALLBACK_BLOCKS and not self._is_hard_track(t)]
+            if calm_guard
+            else all_tracks
+        )
+        candidates = [t for t in fallback_pool if is_valid(t, allow_played=False, strict_calm=True)]
+        if not candidates:
+            # Allow older (>30 min ago) tracks if unplayed exhausted
+            candidates = [t for t in fallback_pool if is_valid(t, allow_played=True, strict_calm=True)]
+        if not candidates:
+            candidates = [t for t in all_tracks if t["id"] not in banned_set and t["id"] not in exclude_ids] or all_tracks
+
         no_repeat_artist = [c for c in candidates if (c.get("artist") or "").lower() not in recent_artists]
         if no_repeat_artist:
             candidates = no_repeat_artist
-
-        # Language balancing: avoid >2 same-language tracks in a row if alternative exists
-        if len(self.last_langs) >= 2 and self.last_langs[-1] == self.last_langs[-2]:
-            other_lang = "en" if self.last_langs[-1] == "ru" else "ru"
-            alt = [c for c in candidates if c.get("lang") == other_lang]
+        if want_other_lang:
+            alt = [c for c in candidates if c.get("lang") == want_other_lang]
             if alt:
                 candidates = alt
 
-        chosen = random.choice(candidates)
-        return chosen, wave_mode
+        return random.choice(candidates), wave_mode
 
     def ensure_next_item(self) -> dict[str, Any] | None:
         """Guarantee self.next_item is populated (from priority_queue or autopilot)."""
@@ -337,6 +409,7 @@ class AutoDJState:
 
         if item["track_id"] not in self.played_ids:
             self.played_ids.append(item["track_id"])
+        self.played_timestamps[item["track_id"]] = time.time()
         self.last_langs = (self.last_langs + [item.get("lang", "en")])[-4:]
 
         if item.get("banner"):
