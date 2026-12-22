@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import socket
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -146,9 +147,15 @@ def get_local_ip() -> str:
 
 
 def find_binary(name: str) -> str:
-    """Find ffmpeg / ffprobe / yt-dlp, checking local ./bin first for portable Windows installs."""
+    """Find ffmpeg / ffprobe / yt-dlp, checking current venv/bin and ./bin first."""
+    venv_bin = Path(sys.executable).resolve().parent
     local_bin = BASE_DIR / "bin"
-    for candidate in (local_bin / f"{name}.exe", local_bin / name):
+    for candidate in (
+        venv_bin / f"{name}.exe",
+        venv_bin / name,
+        local_bin / f"{name}.exe",
+        local_bin / name,
+    ):
         if candidate.exists():
             return str(candidate)
     found = shutil.which(name)

@@ -23,6 +23,7 @@ set -euo pipefail
 REL_DIR=/opt/nyadj/releases/${TAG}
 mkdir -p \"\${REL_DIR}\"
 tar -xzf \"/tmp/nyadj-${TAG}.tgz\" -C \"\${REL_DIR}\"
+touch \"\${REL_DIR}\"
 rm -f \"/tmp/nyadj-${TAG}.tgz\"
 chown -R nyadj:nyadj \"\${REL_DIR}\"
 su - nyadj -c \"
