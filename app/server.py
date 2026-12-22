@@ -470,6 +470,53 @@ async def api_review_suggest(body: ReviewSuggestIn) -> dict[str, Any]:
     return {"ok": True, "item": item}
 
 
+class ReviewApproveSugIn(BaseModel):
+    block: str = "singalong"
+
+
+@app.post("/api/admin/review/suggestions/{sug_id}/approve")
+async def admin_approve_review_suggestion(
+    sug_id: str,
+    body: ReviewApproveSugIn,
+    x_pin: str | None = Header(None),
+) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    rev = _load_review()
+    sugs = rev.get("suggestions", [])
+    sug = next((s for s in sugs if s.get("id") == sug_id), None)
+    if not sug:
+        raise HTTPException(status_code=404, detail="Предложение не найдено")
+
+    from .importer import _slugify
+    tid = f"rev_{_slugify(f'{sug[\"artist\"]}_{sug[\"title\"]}')}"
+    track = state.library.get(tid)
+    if not track:
+        query_or_url = sug.get("url") or f"{sug['artist']} - {sug['title']} official audio"
+        track = await prepare_on_demand_track(
+            track_id=tid,
+            artist=sug["artist"],
+            title=sug["title"],
+            url_or_query=query_or_url,
+            block=body.block,
+        )
+        if not track:
+            raise HTTPException(status_code=502, detail="Не удалось скачать трек с YouTube")
+    state.add_track_permanently(track, body.block)
+    rev["suggestions"] = [s for s in sugs if s.get("id") != sug_id]
+    _save_review(rev)
+    await hub.broadcast_state()
+    return {"ok": True, "track": track}
+
+
+@app.post("/api/admin/review/suggestions/{sug_id}/reject")
+async def admin_reject_review_suggestion(sug_id: str, x_pin: str | None = Header(None)) -> dict[str, Any]:
+    check_admin_pin(x_pin)
+    rev = _load_review()
+    rev["suggestions"] = [s for s in rev.get("suggestions", []) if s.get("id") != sug_id]
+    _save_review(rev)
+    return {"ok": True}
+
+
 # --- Admin Endpoints ---
 
 class AuthIn(BaseModel):

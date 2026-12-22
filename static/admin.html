@@ -321,6 +321,12 @@
         <div id="searchResults" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
       </div>
 
+      <div class="card" id="reviewAdminCard" style="display:none;">
+        <div class="sec-title">📝 Итоги согласования (/review)</div>
+        <div id="reviewSugsBox" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="reviewDownsBox" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+      </div>
+
       <div class="card">
         <div class="sec-title">📥 Импорт плейлиста (Яндекс Музыка / YouTube)</div>
         <div style="display:flex; flex-direction:column; gap:8px;">
@@ -492,6 +498,7 @@
       if (name === 'library') {
         loadLibrary();
         loadImportStatus();
+        loadReviewAdmin();
       }
     }
 
@@ -971,6 +978,70 @@
         loadImportStatus();
         loadLibrary();
       }
+    }
+
+    async function loadReviewAdmin() {
+      const data = await fetch('/api/review/data').then(r => r.json()).catch(() => null);
+      if (!data) return;
+      const sugs = data.suggestions || [];
+      const downs = (data.tracks || []).filter(t => !t.banned && (t.down || []).length > 0)
+        .sort((a, b) => b.down.length - a.down.length);
+      const card = document.getElementById('reviewAdminCard');
+      if (!sugs.length && !downs.length) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'block';
+      document.getElementById('reviewSugsBox').innerHTML = sugs.length
+        ? '<div style="font-size:12px; color:#fbbf24; font-weight:700;">Предложенные новые песни:</div>' + sugs.map(s => `
+          <div class="item-row">
+            <div style="font-weight:700;">✨ ${esc(s.artist)} — ${esc(s.title)}</div>
+            <div class="item-actions">
+              <button class="btn green" onclick="approveReviewSug('${esc(s.id)}')">✅ Скачать в базу</button>
+              <button class="btn" style="flex:0.45;" onclick="rejectReviewSug('${esc(s.id)}')">❌</button>
+            </div>
+          </div>
+        `).join('')
+        : '';
+      document.getElementById('reviewDownsBox').innerHTML = downs.length
+        ? '<div style="font-size:12px; color:#fca5a5; font-weight:700;">Заминусованные на /review:</div>' + downs.slice(0, 10).map(t => `
+          <div class="item-row" style="flex-direction:row; justify-content:space-between; align-items:center;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;">${esc(t.artist)} — ${esc(t.title)}</div>
+              <div style="font-size:12px; color:#fca5a5;">👎 ${t.down.length} против${t.up.length ? ` • 👍 ${t.up.length} за` : ''}</div>
+            </div>
+            <button class="btn sm" onclick="banFromReview('${esc(t.id)}')">🚫 Бан</button>
+          </div>
+        `).join('')
+        : '';
+    }
+
+    async function approveReviewSug(id) {
+      notify('⏳ Скачиваю и добавляю в плейлист...');
+      const r = await fetch(`/api/admin/review/suggestions/${id}/approve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
+        body: JSON.stringify({ block: 'singalong' }),
+      });
+      if (r.ok) {
+        notify('✅ Трек скачан и добавлен в плейлист!');
+        loadReviewAdmin();
+        loadLibrary();
+      } else {
+        const e = await r.json().catch(() => ({}));
+        notify('❌ ' + (e.detail || 'Ошибка загрузки'));
+      }
+    }
+
+    async function rejectReviewSug(id) {
+      await fetch(`/api/admin/review/suggestions/${id}/reject`, { method: 'POST', headers: { 'X-Pin': pin } });
+      loadReviewAdmin();
+    }
+
+    async function banFromReview(id) {
+      await cmd('toggle_ban', id);
+      loadReviewAdmin();
+      loadLibrary();
     }
 
     function esc(s) {
