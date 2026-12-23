@@ -8,15 +8,16 @@ import os
 import time
 from typing import Any
 
+import httpx
 import segno
-from fastapi import FastAPI, Header, HTTPException, Query, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Header, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .autodj import AutoDJState
 from .config import DATA_DIR, MEDIA_DIR, STATIC_DIR, get_local_ip, save_settings
-from .downloader import prepare_on_demand_track, search_youtube
+from .downloader import prepare_on_demand_track, resolve_preview_stream, search_youtube
 from .importer import PlaylistImportManager
 import json
 
@@ -164,6 +165,64 @@ async def serve_media(track_id: str) -> FileResponse:
     if not full_path.exists():
         raise HTTPException(status_code=404, detail="Audio file missing on disk")
     return FileResponse(full_path, media_type="audio/mpeg")
+
+
+@app.get("/api/preview")
+async def preview_audio(
+    request: Request,
+    track_id: str = Query(""),
+    url: str = Query(""),
+    q: str = Query(""),
+):
+    """Stream audio preview directly to DJ/guest device (works even for YouTube without client VPN)."""
+    if track_id and track_id in state.library:
+        track = state.library[track_id]
+        full_path = MEDIA_DIR / track["file"]
+        if full_path.exists():
+            return FileResponse(full_path, media_type="audio/mpeg")
+
+    target = url.strip() or q.strip()
+    if not target and track_id and track_id in state.seed_tracks:
+        st = state.seed_tracks[track_id]
+        target = st.get("search_query") or f"{st['artist']} - {st['title']}"
+    if not target:
+        raise HTTPException(status_code=404, detail="Нечего прослушать")
+
+    info = await resolve_preview_stream(target)
+    if not info:
+        raise HTTPException(status_code=502, detail="Не удалось получить превью с YouTube")
+
+    req_headers: dict[str, str] = {"User-Agent": "Mozilla/5.0"}
+    if "range" in request.headers:
+        req_headers["Range"] = request.headers["range"]
+
+    client = httpx.AsyncClient(timeout=httpx.Timeout(20.0, read=30.0), follow_redirects=True)
+    req = client.build_request("GET", info["url"], headers=req_headers)
+    upstream = await client.send(req, stream=True)
+    if upstream.status_code >= 400:
+        await upstream.aclose()
+        await client.aclose()
+        raise HTTPException(status_code=502, detail="Источник превью недоступен")
+
+    resp_headers: dict[str, str] = {"Accept-Ranges": "bytes"}
+    for hk in ("content-length", "content-range"):
+        if hk in upstream.headers:
+            resp_headers[hk.title()] = upstream.headers[hk]
+
+    async def _gen():
+        try:
+            async for chunk in upstream.aiter_bytes(chunk_size=32768):
+                yield chunk
+        finally:
+            await upstream.aclose()
+            await client.aclose()
+
+    return StreamingResponse(
+        _gen(),
+        status_code=upstream.status_code,
+        media_type=upstream.headers.get("content-type", info["mime"]),
+        headers=resp_headers,
+    )
 
 
 def _public_base_url() -> str:
@@ -809,7 +868,7 @@ async def admin_enqueue(body: EnqueueIn, x_pin: str | None = Header(None)) -> di
             url_or_query=query_or_url,
         )
         if not track:
-            raise HTTPException(status_code=502, detail="Не удалось скачать трек (проверь VPN/YouTube)")
+            raise HTTPException(status_code=502, detail="Не удалось скачать это видео с YouTube (возможно, ограничение или длиннее 11 мин) — попробуй другой вариант")
         state.add_track_to_library(track)
 
     if body.position == "now":

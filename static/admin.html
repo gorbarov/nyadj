@@ -662,9 +662,10 @@
               <div style="font-size:18px; font-weight:900; color:#fbbf24;">🔥 ${r.votes.length}</div>
             </div>
             <div class="item-actions">
-              <button class="btn gold" onclick="approveReq('${r.id}','next')" ${r.status==='downloading'?'disabled':''}>⚡ Прямо следующей</button>
-              <button class="btn primary" onclick="approveReq('${r.id}','back')" ${r.status==='downloading'?'disabled':''}>➕ В конец заказов</button>
-              <button class="btn" style="flex:0.45;" onclick="rejectReq('${r.id}')">❌</button>
+              <button class="btn" style="flex:0.42;" onclick="togglePreview(this, {track_id:'${esc(r.track_id)}', url:${JSON.stringify(r.url || '')}, q:${JSON.stringify(r.artist + ' - ' + r.title)}})" title="Прослушать на телефоне">🎧</button>
+              <button class="btn gold" onclick="approveReq('${r.id}','next')" ${r.status==='downloading'?'disabled':''}>⚡ След.</button>
+              <button class="btn primary" onclick="approveReq('${r.id}','back')" ${r.status==='downloading'?'disabled':''}>➕ В очередь</button>
+              <button class="btn" style="flex:0.42;" onclick="rejectReq('${r.id}')">❌</button>
             </div>
           </div>
         `).join('');
@@ -802,6 +803,7 @@
             ${t.duration ? ' • ' + fmt(t.duration) : ''}
           </div>
           <div class="item-actions">
+            <button class="btn" style="flex:0.45;" onclick="previewSearchIdx(this, ${idx})" title="Прослушать на телефоне">🎧</button>
             <button class="btn gold" onclick="enqueueIdx(${idx},'next')">⚡ След.</button>
             <button class="btn primary" onclick="enqueueIdx(${idx},'back')">➕ Очередь</button>
             <button class="btn pink" style="flex:0.75;" onclick="enqueueIdx(${idx},'now')">▶ Сейчас</button>
@@ -899,6 +901,7 @@
             ${t.downloaded ? '⚡ Скачан' : '📦 В каталоге'} ${t.played ? '• ✔ уже играл' : ''}
           </div>
           <div class="item-actions">
+            <button class="btn" style="flex:0.45;" onclick="previewLibIdx(this, ${i})" title="Прослушать на телефоне">🎧</button>
             <button class="btn gold" onclick="enqueueLib(${i})">⚡ След.</button>
             <button class="btn" style="flex:0.7;" onclick="banLib('${esc(t.id)}')">${t.banned ? '✅ Вернуть' : '🚫 Бан'}</button>
           </div>
@@ -1080,6 +1083,42 @@
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // Local device headphone preview (never touches TV output!)
+    let _pvAudio = null, _pvBtn = null, _pvKey = '';
+    function stopPreview() {
+      if (_pvAudio) { _pvAudio.pause(); _pvAudio.src = ''; }
+      if (_pvBtn) { _pvBtn.textContent = '🎧'; _pvBtn.style.borderColor = ''; }
+      _pvBtn = null; _pvKey = '';
+    }
+    function togglePreview(btn, opts) {
+      const key = `${opts.track_id || ''}|${opts.url || ''}|${opts.q || ''}`;
+      if (_pvKey === key && _pvAudio && !_pvAudio.paused) { stopPreview(); return; }
+      stopPreview();
+      if (!_pvAudio) _pvAudio = new Audio();
+      _pvBtn = btn; _pvKey = key;
+      btn.textContent = '⏳';
+      btn.style.borderColor = '#fbbf24';
+      const qs = new URLSearchParams();
+      if (opts.track_id) qs.set('track_id', opts.track_id);
+      if (opts.url) qs.set('url', opts.url);
+      if (opts.q) qs.set('q', opts.q);
+      _pvAudio.src = `/api/preview?${qs.toString()}`;
+      _pvAudio.onplaying = () => { if (_pvBtn === btn) btn.textContent = '⏹'; };
+      _pvAudio.onended = () => { if (_pvBtn === btn) stopPreview(); };
+      _pvAudio.onerror = () => { if (_pvBtn === btn) { stopPreview(); notify('❌ Не удалось включить превью'); } };
+      _pvAudio.play().catch(() => { if (_pvBtn === btn) { stopPreview(); notify('❌ Нажми ещё раз для прослушки'); } });
+    }
+    function previewSearchIdx(btn, idx) {
+      const t = (window._lastSearch || [])[idx];
+      if (!t) return;
+      togglePreview(btn, { track_id: t.source === 'local' ? t.id : '', url: t.url || '', q: `${t.artist} - ${t.title}` });
+    }
+    function previewLibIdx(btn, idx) {
+      const t = (window._libTracks || [])[idx];
+      if (!t) return;
+      togglePreview(btn, { track_id: t.downloaded ? t.id : '', url: t.url || '', q: `${t.artist} - ${t.title}` });
     }
 
     async function syncStateNow() {

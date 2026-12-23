@@ -192,7 +192,10 @@
             <div style="font-weight:800; word-break:break-word;">${esc(t.artist)} — ${esc(t.title)}</div>
             <div style="font-size:12px; color:#94a3b8;">${t.source === 'local' ? '⚡ Готова сразу' : '🌐 Подкачается за 5 сек'}</div>
           </div>
-          <button class="btn" style="padding:10px 12px; flex-shrink:0;" onclick="sendReqIdx(${idx})">Заказать</button>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="btn" style="padding:10px 11px; background:rgba(255,255,255,0.12);" onclick="previewGuestIdx(this, ${idx})" title="Послушать отрывок">🎧</button>
+            <button class="btn" style="padding:10px 12px;" onclick="sendReqIdx(${idx})">Заказать</button>
+          </div>
         </div>
       `).join('');
     }
@@ -296,6 +299,32 @@
           `;
         }).join('');
       }
+    }
+
+    let _gpAudio = null, _gpBtn = null, _gpKey = '';
+    function stopGuestPreview() {
+      if (_gpAudio) { _gpAudio.pause(); _gpAudio.src = ''; }
+      if (_gpBtn) _gpBtn.textContent = '🎧';
+      _gpBtn = null; _gpKey = '';
+    }
+    function previewGuestIdx(btn, idx) {
+      const t = (window._guestSearch || [])[idx];
+      if (!t) return;
+      const key = `${t.id || ''}|${t.url || ''}`;
+      if (_gpKey === key && _gpAudio && !_gpAudio.paused) { stopGuestPreview(); return; }
+      stopGuestPreview();
+      if (!_gpAudio) _gpAudio = new Audio();
+      _gpBtn = btn; _gpKey = key;
+      btn.textContent = '⏳';
+      const qs = new URLSearchParams();
+      if (t.source === 'local') qs.set('track_id', t.id);
+      if (t.url) qs.set('url', t.url);
+      qs.set('q', `${t.artist} - ${t.title}`);
+      _gpAudio.src = `/api/preview?${qs.toString()}`;
+      _gpAudio.onplaying = () => { if (_gpBtn === btn) btn.textContent = '⏹'; };
+      _gpAudio.onended = () => { if (_gpBtn === btn) stopGuestPreview(); };
+      _gpAudio.onerror = () => { if (_gpBtn === btn) { stopGuestPreview(); showToast('❌ Не удалось включить превью'); } };
+      _gpAudio.play().catch(() => { if (_gpBtn === btn) stopGuestPreview(); });
     }
 
     function connectWS() {

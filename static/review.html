@@ -177,6 +177,7 @@
               <div style="font-size:14px; font-weight:700;">${esc(t.title)}</div>
             </div>
             <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="vbtn" onclick="toggleRevPreview(this, '${esc(t.id)}', '', ${JSON.stringify(t.artist + ' - ' + t.title)})" title="Послушать">🎧</button>
               <button class="vbtn ${isUp?'up-on':''}" onclick="vote('${esc(t.id)}','up')">👍 ${t.up.length || ''}</button>
               <button class="vbtn ${isDn?'dn-on':''}" onclick="vote('${esc(t.id)}','down')">👎 ${t.down.length || ''}</button>
             </div>
@@ -199,7 +200,10 @@
             <div style="font-weight:700;">${esc(h.artist)} — ${esc(h.title)}</div>
             <div style="font-size:12px; color:var(--muted);">${h.source === 'local' ? 'Уже есть в базе!' : '🌐 YouTube'}</div>
           </div>
-          <button class="btn" onclick="submitSug(${i})">➕ Предложить</button>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="vbtn" onclick="previewSugIdx(this, ${i})" title="Послушать">🎧</button>
+            <button class="btn" onclick="submitSug(${i})">➕ Предложить</button>
+          </div>
         </div>
       `).join('') : '<div style="color:var(--muted); font-size:13px;">Ничего не найдено</div>';
     }
@@ -231,6 +235,35 @@
           <span style="font-size:12px; color:var(--gold); font-weight:700;">✨ Новая</span>
         </div>
       `).join('');
+    }
+
+    let _rpAudio = null, _rpBtn = null, _rpKey = '';
+    function stopRevPreview() {
+      if (_rpAudio) { _rpAudio.pause(); _rpAudio.src = ''; }
+      if (_rpBtn) _rpBtn.textContent = '🎧';
+      _rpBtn = null; _rpKey = '';
+    }
+    function toggleRevPreview(btn, tid, url, q) {
+      const key = `${tid}|${url}|${q}`;
+      if (_rpKey === key && _rpAudio && !_rpAudio.paused) { stopRevPreview(); return; }
+      stopRevPreview();
+      if (!_rpAudio) _rpAudio = new Audio();
+      _rpBtn = btn; _rpKey = key;
+      btn.textContent = '⏳';
+      const qs = new URLSearchParams();
+      if (tid) qs.set('track_id', tid);
+      if (url) qs.set('url', url);
+      if (q) qs.set('q', q);
+      _rpAudio.src = `/api/preview?${qs.toString()}`;
+      _rpAudio.onplaying = () => { if (_rpBtn === btn) btn.textContent = '⏹'; };
+      _rpAudio.onended = () => { if (_rpBtn === btn) stopRevPreview(); };
+      _rpAudio.onerror = () => { if (_rpBtn === btn) { stopRevPreview(); toast('❌ Превью недоступно'); } };
+      _rpAudio.play().catch(() => { if (_rpBtn === btn) stopRevPreview(); });
+    }
+    function previewSugIdx(btn, i) {
+      const h = (window._sugHits || [])[i];
+      if (!h) return;
+      toggleRevPreview(btn, h.source === 'local' ? h.id : '', h.url || '', `${h.artist} - ${h.title}`);
     }
 
     load();

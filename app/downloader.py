@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,56 @@ def _yt_proxy_args() -> list[str]:
 def _yt_js_args() -> list[str]:
     node = shutil.which("node") or shutil.which("nodejs")
     return ["--js-runtimes", f"node:{node}"] if node else []
+
+
+_PREVIEW_CACHE: dict[str, tuple[float, dict[str, str]]] = {}
+
+
+def resolve_preview_stream_sync(query_or_url: str) -> dict[str, str] | None:
+    """Resolve a direct audio stream URL (preferring m4a for iOS+Android) with 10-min in-memory cache."""
+    key = query_or_url.strip()
+    now = time.time()
+    cached = _PREVIEW_CACHE.get(key)
+    if cached and (now - cached[0]) < 600:
+        return cached[1]
+
+    ytdlp = find_binary("yt-dlp")
+    target = key if key.startswith("http") else f"ytsearch1:{key}"
+    cmd = [
+        ytdlp,
+        target,
+        "-f",
+        "bestaudio[ext=m4a][abr<=160]/bestaudio[ext=m4a]/bestaudio[abr<=160]/bestaudio",
+        "--no-playlist",
+        "--no-warnings",
+        "--dump-single-json",
+        "--skip-download",
+        "--socket-timeout",
+        "10",
+        *_yt_js_args(),
+        *_yt_proxy_args(),
+    ]
+    try:
+        out = subprocess.check_output(cmd, stderr=subprocess.DEVNULL, timeout=18).decode("utf-8", errors="replace")
+        data = json.loads(out)
+        if "entries" in data and data["entries"]:
+            data = data["entries"][0]
+        stream_url = data.get("url")
+        if not stream_url:
+            return None
+        ext = (data.get("ext") or "m4a").lower()
+        mime = "audio/mp4" if ext in ("m4a", "mp4") else ("audio/webm" if ext == "webm" else "audio/mpeg")
+        info = {"url": stream_url, "mime": mime}
+        if len(_PREVIEW_CACHE) > 200:
+            _PREVIEW_CACHE.clear()
+        _PREVIEW_CACHE[key] = (now, info)
+        return info
+    except Exception:
+        return None
+
+
+async def resolve_preview_stream(query_or_url: str) -> dict[str, str] | None:
+    return await asyncio.to_thread(resolve_preview_stream_sync, query_or_url)
 
 
 def _safe_id(raw: str) -> str:
@@ -119,31 +170,43 @@ def download_track_sync(
     raw_template = str(out_dir / f"{track_id}.raw.%(ext)s")
     target = query_or_url if query_or_url.startswith("http") else f"ytsearch1:{query_or_url}"
 
-    cmd = [
-        ytdlp,
-        target,
-        "-f",
-        "bestaudio[abr<=192]/bestaudio/best",
-        "--no-playlist",
-        "--no-warnings",
-        "--match-filter",
-        "duration < 660 & !is_live",
-        "--retries",
-        "2",
-        "--socket-timeout",
-        "15",
-        *_yt_js_args(),
-        *_yt_cookie_args(),
-        *_yt_proxy_args(),
-        "-o",
-        raw_template,
+    attempts = [
+        ("bestaudio[abr<=192]/bestaudio/best", []),
+        ("bestaudio/best", ["--extractor-args", "youtube:player_client=android_vr,web"]),
     ]
-    if Path(ffmpeg).parent.exists() and Path(ffmpeg).is_file():
-        cmd += ["--ffmpeg-location", str(Path(ffmpeg).parent)]
+    downloaded = False
+    for fmt, extra in attempts:
+        cmd = [
+            ytdlp,
+            target,
+            "-f",
+            fmt,
+            "--no-playlist",
+            "--no-warnings",
+            "--match-filter",
+            "duration < 660 & !is_live",
+            "--retries",
+            "2",
+            "--socket-timeout",
+            "15",
+            *_yt_js_args(),
+            *_yt_cookie_args(),
+            *_yt_proxy_args(),
+            *extra,
+            "-o",
+            raw_template,
+        ]
+        if Path(ffmpeg).parent.exists() and Path(ffmpeg).is_file():
+            cmd += ["--ffmpeg-location", str(Path(ffmpeg).parent)]
+        try:
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+            if list(out_dir.glob(f"{track_id}.raw.*")):
+                downloaded = True
+                break
+        except Exception:
+            continue
 
-    try:
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
-    except Exception:
+    if not downloaded:
         return None
 
     # Find downloaded raw file
