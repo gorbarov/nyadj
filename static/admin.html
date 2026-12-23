@@ -265,11 +265,12 @@
           </div>
           <div class="now-title" id="nowTitle">Ожидаем старт</div>
           <div class="bar" id="progWrap" onclick="seekByBar(event)"><div id="progBar"></div><div id="progChorus"></div><div id="progCut"></div></div>
-          <div class="times">
+          <div class="times" style="align-items:center;">
             <span id="tCur">0:00</span>
+            <button class="owner-only" id="btnToggleCue" onclick="toggleCueBar()" style="background:none; border:none; color:#64748b; font-size:11px; font-weight:700; cursor:pointer; padding:2px 6px;">🎚 Разметка ▾</button>
             <span id="tEnd">0:00</span>
           </div>
-          <div class="owner-only" style="display:flex; gap:6px; margin-top:8px;">
+          <div class="owner-only" id="cueBar" style="display:none; gap:6px; margin-top:8px;">
             <button class="btn sm" style="flex:1; padding:6px 6px; font-size:11.5px; border-color:rgba(16,185,129,0.45);" onclick="setCue('chorus')" title="Запомнить текущую секунду как начало припева">🟢 Припев</button>
             <button class="btn sm" style="flex:1; padding:6px 6px; font-size:11.5px; border-color:rgba(251,191,36,0.45);" onclick="setCue('end')" title="Запомнить текущую секунду как точку сведения">🟡 Свести</button>
             <button class="btn sm" id="btnLike" style="flex:1; padding:6px 6px; font-size:11.5px;" onclick="cmd('like_current'); notify('🔥 Записано в хиты ночи!')" title="Отметить, что трек отлично зашёл залу">🔥 Залетело</button>
@@ -553,6 +554,14 @@
 
     function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
     function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+    function toggleCueBar() {
+      const bar = document.getElementById('cueBar');
+      const btn = document.getElementById('btnToggleCue');
+      if (!bar) return;
+      const open = bar.style.display !== 'flex';
+      bar.style.display = open ? 'flex' : 'none';
+      if (btn) btn.textContent = open ? '🎚 Разметка ▴' : '🎚 Разметка ▾';
+    }
 
     document.getElementById('pinSubmit').onclick = async () => {
       const v = document.getElementById('pinInput').value.trim();
