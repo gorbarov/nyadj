@@ -636,6 +636,16 @@
         if (reqs.length > 0) navigator.setAppBadge(reqs.length).catch(() => {});
         else if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
       }
+      document.title = reqs.length ? `(${reqs.length}) 🎛 Пульт диджея` : '🎛 Пульт диджея';
+      // Sync Android notification badge: auto-close notifications for already processed requests!
+      if (swReg && swReg.getNotifications) {
+        const activeTags = new Set(reqs.map(r => 'nyadj-req-' + r.id));
+        swReg.getNotifications().then(list => {
+          list.forEach(n => {
+            if (n.tag && n.tag.startsWith('nyadj-req-') && !activeTags.has(n.tag)) n.close();
+          });
+        }).catch(() => {});
+      }
       if (!reqsInitialized) {
         reqs.forEach(r => seenReqIds.add(r.id));
         reqsInitialized = true;
