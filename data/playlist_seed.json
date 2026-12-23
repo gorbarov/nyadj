@@ -7453,6 +7453,133 @@
       "search_query": "Владимир Кузьмин - Сказка в моей жизни official audio",
       "karaoke": false,
       "easter_egg": null
+    },
+    {
+      "id": "lyube_kon",
+      "artist": "Любэ",
+      "title": "Конь",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "singalong",
+        "karaoke"
+      ],
+      "search_query": "Любэ Конь official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kino_peremen",
+      "artist": "КИНО",
+      "title": "Перемен",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "rock",
+        "karaoke"
+      ],
+      "search_query": "Кино Хочу перемен official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kino_kukushka",
+      "artist": "КИНО",
+      "title": "Кукушка",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "rock",
+        "karaoke"
+      ],
+      "search_query": "Кино Кукушка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "lyube_pozovi_menya_tiho",
+      "artist": "Любэ",
+      "title": "Позови меня тихо по имени",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "singalong",
+        "karaoke"
+      ],
+      "search_query": "Любэ Позови меня тихо по имени official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nautilus_dyhanie",
+      "artist": "Nautilus Pompilius",
+      "title": "Дыхание",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "rock",
+        "karaoke"
+      ],
+      "search_query": "Nautilus Pompilius Дыхание official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ariya_shtil",
+      "artist": "Ария",
+      "title": "Штиль",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "rock",
+        "karaoke"
+      ],
+      "search_query": "Ария Штиль official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "radio_tapok_fantom",
+      "artist": "RADIO TAPOK",
+      "title": "Фантом",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "rock",
+        "karaoke"
+      ],
+      "search_query": "RADIO TAPOK Фантом official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "chayf_nikto_ne_uslyshit",
+      "artist": "Чайф",
+      "title": "Никто не услышит (Ой-йо)",
+      "block": "singalong",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "singalong",
+        "karaoke"
+      ],
+      "search_query": "Чайф Никто не услышит Ой йо official audio",
+      "karaoke": true,
+      "easter_egg": null
     }
   ]
 }
