@@ -180,6 +180,7 @@
       display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
     }
     .efir-row.req { border-color: rgba(251,191,36,0.55); background: rgba(251,191,36,0.08); }
+    body.is-codj .owner-only { display: none !important; }
     .eta-pill {
       font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
       color: var(--accent); background: rgba(56,189,248,0.14);
@@ -268,7 +269,7 @@
             <span id="tCur">0:00</span>
             <span id="tEnd">0:00</span>
           </div>
-          <div style="display:flex; gap:6px; margin-top:8px;">
+          <div class="owner-only" style="display:flex; gap:6px; margin-top:8px;">
             <button class="btn sm" style="flex:1; padding:6px 6px; font-size:11.5px; border-color:rgba(16,185,129,0.45);" onclick="setCue('chorus')" title="Запомнить текущую секунду как начало припева">🟢 Припев</button>
             <button class="btn sm" style="flex:1; padding:6px 6px; font-size:11.5px; border-color:rgba(251,191,36,0.45);" onclick="setCue('end')" title="Запомнить текущую секунду как точку сведения">🟡 Свести</button>
             <button class="btn sm" id="btnLike" style="flex:1; padding:6px 6px; font-size:11.5px;" onclick="cmd('like_current'); notify('🔥 Записано в хиты ночи!')" title="Отметить, что трек отлично зашёл залу">🔥 Залетело</button>
@@ -278,8 +279,8 @@
         <div class="next-slot">
           <div style="min-width:0; flex:1;">
             <div style="font-size:11px; font-weight:800; letter-spacing:.03em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-              <span style="color:#64748b;">⬆ ДАЛЕЕ</span>
-              <span id="nextArtistRow" style="color:#fbbf24; margin-left:5px;"></span>
+              <span style="color:#64748b;">ДАЛЕЕ</span>
+              <span id="nextArtistRow" style="color:#fbbf24; margin-left:6px;"></span>
             </div>
             <div id="nextHint" style="font-size:14.5px; font-weight:800; color:#f8fafc; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:2px;">—</div>
           </div>
@@ -331,11 +332,10 @@
       <div class="card">
         <div class="sec-title">Волна / Настроение</div>
         <div class="mood-grid" id="moodGrid"></div>
-        <div class="btn-row" style="margin-top:10px;">
-          <button class="btn" id="btnKaraoke" onclick="cmd('toggle_karaoke')">🎤 Караоке ТВ: ВКЛ</button>
-          <button class="btn gold" onclick="cmd('trigger_special','midnight')">🥂 «Новогодняя»!</button>
+        <div style="margin-top:10px;">
+          <button class="btn" id="btnKaraoke" style="width:100%;" onclick="cmd('toggle_karaoke')">🎤 Караоке ТВ: ВКЛ</button>
         </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:8px;">
+        <div class="owner-only" style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:8px;">
           <span style="font-size:12px; color:#94a3b8;">Слова:</span>
           <button class="btn sm" style="flex:1;" onclick="cmd('shift_lyrics',-5)">−5с</button>
           <button class="btn sm" style="flex:1;" onclick="cmd('shift_lyrics',-1)">−1с</button>
@@ -400,13 +400,13 @@
         <div id="searchResults" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
       </div>
 
-      <div class="card" id="reviewAdminCard" style="display:none;">
+      <div class="card owner-only" id="reviewAdminCard" style="display:none;">
         <div class="sec-title">📝 Итоги согласования (/review)</div>
         <div id="reviewSugsBox" style="display:flex; flex-direction:column; gap:8px;"></div>
         <div id="reviewDownsBox" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
       </div>
 
-      <div class="card">
+      <div class="card owner-only">
         <div class="sec-title">📥 Импорт плейлиста (Яндекс Музыка / YouTube)</div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <input class="input" id="impUrl" placeholder="Ссылка на плейлист Я.Музыки или YouTube..." style="min-width:0; width:100%;" />
@@ -547,6 +547,7 @@
       document.getElementById('pinOverlay').classList.add('hidden');
       const sBtn = document.getElementById('btnSettings');
       if (sBtn) sBtn.style.display = role === 'owner' ? 'inline-block' : 'none';
+      document.body.classList.toggle('is-codj', role !== 'owner');
       return true;
     }
 
@@ -1034,7 +1035,7 @@
           <div style="display:flex; gap:5px; flex-shrink:0;">
             <button class="btn sm lib-btn" onclick="previewLibIdx(this, ${i})" title="Прослушать">🎧</button>
             <button class="btn sm lib-btn gold" onclick="enqueueLib(${i})" title="Поставить следующим">⚡</button>
-            <button class="btn sm lib-btn" onclick="banLib('${esc(t.id)}')" title="${t.banned ? 'Вернуть из бана' : 'Забанить'}">${t.banned ? '✅' : '🚫'}</button>
+            <button class="btn sm lib-btn owner-only" onclick="banLib('${esc(t.id)}')" title="${t.banned ? 'Вернуть из бана' : 'Забанить'}">${t.banned ? '✅' : '🚫'}</button>
           </div>
         </div>
       `).join('');
