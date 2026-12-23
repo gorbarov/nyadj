@@ -1082,9 +1082,17 @@
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
+    async function syncStateNow() {
+      try {
+        const r = await fetch('/api/state', { cache: 'no-store' });
+        if (r.ok) renderState(await r.json());
+      } catch (e) {}
+    }
+
     function connectWS() {
       const proto = location.protocol === 'https:' ? 'wss' : 'ws';
       const ws = new WebSocket(`${proto}://${location.host}/ws?role=admin`);
+      ws.onopen = () => syncStateNow();
       ws.onmessage = ev => {
         const msg = JSON.parse(ev.data);
         if (msg.type === 'state') renderState(msg.data);
@@ -1092,6 +1100,10 @@
       };
       ws.onclose = () => setTimeout(connectWS, 2000);
     }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncStateNow();
+    });
+    syncStateNow();
     connectWS();
   </script>
 </body>
