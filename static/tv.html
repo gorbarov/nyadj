@@ -746,9 +746,14 @@
       document.getElementById('timeCur').textContent = fmtTime(t);
       document.getElementById('timeEnd').textContent = end < dur - 5 ? `${fmtTime(end)} / ${fmtTime(dur)}` : fmtTime(dur);
 
-      // Send telemetry to server
+      // Send telemetry to server (include currentItem so server auto-recovers live state after any restart!)
       if (ws && ws.readyState === 1) {
-        ws.send(JSON.stringify({ type: 'progress', sec: t, paused: engine.isPaused() }));
+        ws.send(JSON.stringify({
+          type: 'progress',
+          sec: t,
+          paused: engine.isPaused(),
+          item: engine.currentItem,
+        }));
       }
 
       // Trigger smooth auto-crossfade RIGHT AT end point (or dur - fade if near actual track end)

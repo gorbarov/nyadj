@@ -1085,11 +1085,18 @@ async def websocket_endpoint(ws: WebSocket, role: str = "guest") -> None:
             if role == "tv":
                 if mtype == "progress":
                     state.progress_sec = float(msg.get("sec", 0.0))
+                    tv_paused = bool(msg.get("paused", state.paused))
+                    # Auto-recover live playing track after a server restart without interrupting TV audio!
+                    if state.current_item is None and isinstance(msg.get("item"), dict) and msg["item"].get("track_id"):
+                        state.current_item = msg["item"]
+                        state.paused = tv_paused
+                        state.ensure_next_item()
+                        await hub.broadcast_state()
                     # Lightweight progress broadcast to admins & guests
                     await hub.broadcast({
                         "type": "progress",
                         "sec": round(state.progress_sec, 2),
-                        "paused": bool(msg.get("paused", state.paused)),
+                        "paused": tv_paused,
                     })
                 elif mtype == "need_next":
                     item = state.start_or_advance()
