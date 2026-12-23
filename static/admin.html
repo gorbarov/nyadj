@@ -267,7 +267,7 @@
           <div class="bar" id="progWrap" onclick="seekByBar(event)"><div id="progBar"></div><div id="progChorus"></div><div id="progCut"></div></div>
           <div class="times" style="align-items:center;">
             <span id="tCur">0:00</span>
-            <button class="owner-only" id="btnToggleCue" onclick="toggleCueBar()" style="background:none; border:none; color:#64748b; font-size:11px; font-weight:700; cursor:pointer; padding:2px 6px;">🎚 Разметка ▾</button>
+            <button class="owner-only" id="btnToggleCue" onclick="toggleCueBar()" style="background:none; border:none; color:#64748b; font-size:11px; font-weight:700; cursor:pointer; padding:2px 6px;">Разметка ▾</button>
             <span id="tEnd">0:00</span>
           </div>
           <div class="owner-only" id="cueBar" style="display:none; gap:6px; margin-top:8px;">
@@ -560,7 +560,7 @@
       if (!bar) return;
       const open = bar.style.display !== 'flex';
       bar.style.display = open ? 'flex' : 'none';
-      if (btn) btn.textContent = open ? '🎚 Разметка ▴' : '🎚 Разметка ▾';
+      if (btn) btn.textContent = open ? 'Разметка ▴' : 'Разметка ▾';
     }
 
     document.getElementById('pinSubmit').onclick = async () => {
