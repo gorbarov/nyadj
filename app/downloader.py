@@ -5,6 +5,7 @@ import asyncio
 import json
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,11 @@ def _yt_cookie_args() -> list[str]:
 def _yt_proxy_args() -> list[str]:
     proxy = os.environ.get("YT_PROXY", "").strip() or str(load_settings().get("yt_proxy", "")).strip()
     return ["--proxy", proxy] if proxy else []
+
+
+def _yt_js_args() -> list[str]:
+    node = shutil.which("node") or shutil.which("nodejs")
+    return ["--js-runtimes", f"node:{node}"] if node else []
 
 
 def _safe_id(raw: str) -> str:
@@ -53,6 +59,9 @@ def search_youtube_sync(query: str, limit: int = 8) -> list[dict[str, Any]]:
         "--flat-playlist",
         "--no-warnings",
         "--skip-download",
+        "--socket-timeout",
+        "12",
+        *_yt_js_args(),
         *_yt_proxy_args(),
     ]
     try:
@@ -119,6 +128,11 @@ def download_track_sync(
         "--no-warnings",
         "--match-filter",
         "duration < 660 & !is_live",
+        "--retries",
+        "2",
+        "--socket-timeout",
+        "15",
+        *_yt_js_args(),
         *_yt_cookie_args(),
         *_yt_proxy_args(),
         "-o",
