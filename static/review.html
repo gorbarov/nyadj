@@ -91,6 +91,14 @@
     </div>
   </div>
 
+  <div id="revPvDock" style="position:fixed; left:12px; right:12px; bottom:12px; z-index:40; max-width:520px; margin:0 auto; background:rgba(15,23,42,0.96); border:1px solid rgba(251,191,36,0.5); border-radius:16px; padding:8px 12px; display:none; flex-direction:column; gap:6px; box-shadow:0 12px 32px rgba(0,0,0,0.6); backdrop-filter:blur(12px);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <div id="revPvTitle" style="font-size:12px; font-weight:800; color:#fbbf24; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🎧 Превью</div>
+      <button class="vbtn" style="padding:3px 8px;" onclick="stopRevPreview()">✕</button>
+    </div>
+    <audio id="revPvAudio" controls playsinline preload="auto" style="width:100%; height:34px;"></audio>
+  </div>
+
   <script>
     let voterId = localStorage.getItem('nydj_voter_id');
     if (!voterId) {
@@ -237,28 +245,38 @@
       `).join('');
     }
 
-    let _rpAudio = null, _rpBtn = null, _rpKey = '';
+    let _rpBtn = null, _rpKey = '', _rpSeq = 0;
     function stopRevPreview() {
-      if (_rpAudio) { _rpAudio.pause(); _rpAudio.src = ''; }
+      _rpSeq++;
+      const a = document.getElementById('revPvAudio');
+      const dock = document.getElementById('revPvDock');
+      if (a) { a.pause(); a.removeAttribute('src'); a.load(); }
+      if (dock) dock.style.display = 'none';
       if (_rpBtn) _rpBtn.textContent = '🎧';
       _rpBtn = null; _rpKey = '';
     }
     function toggleRevPreview(btn, tid, url, q) {
       const key = `${tid}|${url}|${q}`;
-      if (_rpKey === key && _rpAudio && !_rpAudio.paused) { stopRevPreview(); return; }
+      const a = document.getElementById('revPvAudio');
+      if (_rpKey === key && a && !a.paused) { stopRevPreview(); return; }
       stopRevPreview();
-      if (!_rpAudio) _rpAudio = new Audio();
+      const seq = ++_rpSeq;
       _rpBtn = btn; _rpKey = key;
       btn.textContent = '⏳';
+      const dock = document.getElementById('revPvDock');
+      const ttl = document.getElementById('revPvTitle');
+      if (ttl) ttl.textContent = `🎧 ${q || 'Превью'}`;
+      if (dock) dock.style.display = 'flex';
       const qs = new URLSearchParams();
       if (tid) qs.set('track_id', tid);
       if (url) qs.set('url', url);
       if (q) qs.set('q', q);
-      _rpAudio.src = `/api/preview?${qs.toString()}`;
-      _rpAudio.onplaying = () => { if (_rpBtn === btn) btn.textContent = '⏹'; };
-      _rpAudio.onended = () => { if (_rpBtn === btn) stopRevPreview(); };
-      _rpAudio.onerror = () => { if (_rpBtn === btn) { stopRevPreview(); toast('❌ Превью недоступно'); } };
-      _rpAudio.play().catch(() => { if (_rpBtn === btn) stopRevPreview(); });
+      a.onplaying = () => { if (_rpSeq === seq && _rpBtn === btn) btn.textContent = '⏹'; };
+      a.onended = () => { if (_rpSeq === seq) stopRevPreview(); };
+      a.onerror = () => { if (_rpSeq === seq && _rpBtn === btn) { btn.textContent = '🎧'; toast('❌ Превью недоступно'); } };
+      a.src = `/api/preview?${qs.toString()}`;
+      a.load();
+      a.play().catch(() => { if (_rpSeq === seq && _rpBtn === btn) btn.textContent = '▶'; });
     }
     function previewSugIdx(btn, i) {
       const h = (window._sugHits || [])[i];
