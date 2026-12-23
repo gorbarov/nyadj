@@ -496,7 +496,10 @@
         headers: { 'Content-Type': 'application/json', 'X-Pin': pin },
         body: JSON.stringify({ action, value }),
       });
-      if (!r.ok) {
+      if (r.ok) {
+        const data = await r.json().catch(() => null);
+        if (data && data.state) renderState(data.state);
+      } else {
         const err = await r.json().catch(() => ({ detail: 'Ошибка' }));
         notify('❌ ' + (err.detail || 'Ошибка'));
         if (r.status === 401 || r.status === 403) {
@@ -547,8 +550,9 @@
       }
 
       document.getElementById('btnPlayPause').textContent = st.paused ? '▶ Старт' : '⏸ Пауза';
-      document.getElementById('nextHint').textContent = st.next
-        ? `Далее: ${st.next.artist} — ${st.next.title}`
+      const nextIt = (st.upcoming && st.upcoming.length) ? st.upcoming[0] : st.next;
+      document.getElementById('nextHint').textContent = nextIt
+        ? `Далее: ${nextIt.artist} — ${nextIt.title}`
         : 'Далее: —';
 
       const btnToast = document.getElementById('btnToast');

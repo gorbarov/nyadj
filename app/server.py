@@ -797,8 +797,9 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
     else:
         raise HTTPException(status_code=400, detail=f"Неизвестная команда: {act}")
 
-    await hub.broadcast_state()
-    return {"ok": True}
+    st = state.get_public_state()
+    await hub.broadcast({"type": "state", "data": st})
+    return {"ok": True, "state": st}
 
 
 async def _trigger_special_button(btn_id: str) -> None:
@@ -878,8 +879,9 @@ async def admin_enqueue(body: EnqueueIn, x_pin: str | None = Header(None)) -> di
     else:
         state.enqueue_priority(track, requested_by=body.requested_by, position=body.position)
 
-    await hub.broadcast_state()
-    return {"ok": True}
+    st = state.get_public_state()
+    await hub.broadcast({"type": "state", "data": st})
+    return {"ok": True, "state": st}
 
 
 class LibraryAddIn(BaseModel):
@@ -1047,8 +1049,9 @@ async def admin_approve_request(req_id: str, body: ApproveIn, x_pin: str | None 
     banner = "🐟 Привет Олейнику!" if "ОЛЕЙНИК" in (req.get("guest_name") or "").upper() else None
     state.enqueue_priority(track, requested_by=req["guest_name"], position=body.position, banner=banner)
     state.save_runtime_state()
-    await hub.broadcast_state()
-    return {"ok": True}
+    st = state.get_public_state()
+    await hub.broadcast({"type": "state", "data": st})
+    return {"ok": True, "state": st}
 
 
 @app.post("/api/admin/requests/{req_id}/reject")
@@ -1059,8 +1062,9 @@ async def admin_reject_request(req_id: str, x_pin: str | None = Header(None)) ->
         raise HTTPException(status_code=404, detail="Заявка не найдена")
     req["status"] = "rejected"
     state.save_runtime_state()
-    await hub.broadcast_state()
-    return {"ok": True}
+    st = state.get_public_state()
+    await hub.broadcast({"type": "state", "data": st})
+    return {"ok": True, "state": st}
 
 
 # --- WebSocket ---
