@@ -597,7 +597,7 @@
         bannerEl.classList.remove('show');
       }
 
-      const cur = st.current;
+      const cur = st.current || (engine.currentItem && !engine.isPaused() ? engine.currentItem : null);
       const metaEl = document.getElementById('nowMeta');
       if (cur) {
         document.getElementById('artist').textContent = cur.artist;

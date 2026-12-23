@@ -583,7 +583,7 @@ class AutoDJState:
         self.extended_to_end = False
         self.current_liked = False
         self.current_started_at = time.time()
-        self.lyrics_offset = 0.0
+        self.lyrics_offset = float((self.library.get(item["track_id"]) or {}).get("lyrics_offset") or 0.0)
         self.progress_sec = item["start_sec"]
         self.play_nonce += 1
         self.paused = False

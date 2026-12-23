@@ -3,12 +3,12 @@ set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
-echo ">>> Syncing only missing MP3 media to grbrv..."
-rsync -avz --ignore-existing --rsync-path="sudo rsync" --exclude='*.raw.*' --exclude='*.tmp.*' \
+echo ">>> Syncing new & updated MP3 media to grbrv..."
+rsync -avz --update --rsync-path="sudo rsync" --exclude='*.raw.*' --exclude='*.tmp.*' \
   "${PROJECT_DIR}/data/media/" "grbrv:/var/lib/nyadj/media/"
 
-echo ">>> Syncing only missing lyrics to grbrv..."
-rsync -avz --ignore-existing --rsync-path="sudo rsync" \
+echo ">>> Syncing new & updated lyrics to grbrv..."
+rsync -avz --update --rsync-path="sudo rsync" \
   "${PROJECT_DIR}/data/lyrics/" "grbrv:/var/lib/nyadj/lyrics/"
 
 echo ">>> Uploading library.json..."

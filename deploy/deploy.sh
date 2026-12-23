@@ -8,7 +8,7 @@ TMP_TGZ="/tmp/nyadj-${TAG}.tgz"
 
 echo ">>> Packing release ${TAG}..."
 COPYFILE_DISABLE=1 tar --no-xattrs \
-  --exclude='.git' --exclude='.venv' --exclude='__pycache__' \
+  --exclude='.git' --exclude='.venv' --exclude='.venv_cal' --exclude='__pycache__' \
   --exclude='data/media' --exclude='data/lyrics' --exclude='data/library.json' \
   --exclude='data/runtime_state.json' --exclude='data/review_votes.json' \
   -czf "${TMP_TGZ}" -C "${ROOT}" .
