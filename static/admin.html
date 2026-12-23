@@ -47,7 +47,21 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px;
     }
     .now-artist { font-size: 15px; font-weight: 700; color: var(--gold); }
-    .now-title { font-size: 22px; font-weight: 900; margin: 4px 0 10px; line-height: 1.2; }
+    .now-title { font-size: 22px; font-weight: 900; margin: 4px 0 8px; line-height: 1.2; }
+    .now-box {
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 12px;
+    }
+    @keyframes deckSlideUp {
+      0% { transform: translateY(12px); opacity: 0.55; box-shadow: 0 0 0 2px rgba(251,191,36,0.55); }
+      100% { transform: translateY(0); opacity: 1; box-shadow: 0 0 0 0 rgba(251,191,36,0); }
+    }
+    .now-box.flash { animation: deckSlideUp 0.35s ease-out; }
+    .next-slot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 8px; padding: 9px 12px; border-radius: 14px;
+      background: rgba(2,6,23,0.55); border: 1px dashed rgba(255,255,255,0.16);
+    }
     .bar {
       position: relative; height: 24px; background: rgba(255,255,255,0.12);
       border-radius: 999px; overflow: hidden; cursor: pointer; margin: 6px 0;
@@ -228,24 +242,31 @@
     <!-- TAB 1: DECK -->
     <div class="tab-panel active" id="tab-deck">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div class="now-artist" id="nowArtist">—</div>
-          <div style="font-size:12px; color:#38bdf8; font-weight:700;" id="nowMode">—</div>
-        </div>
-        <div class="now-title" id="nowTitle">Ожидаем старт</div>
-        <div class="bar" id="progWrap" onclick="seekByBar(event)"><div id="progBar"></div><div id="progChorus"></div><div id="progCut"></div></div>
-        <div class="times">
-          <span id="tCur">0:00</span>
-          <span id="nextHint" style="color:#cbd5e1; max-width:52%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Далее: —</span>
-          <span id="tEnd">0:00</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:8px;">
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn sm" style="padding:6px 9px; font-size:12px;" onclick="setCue('chorus')" title="Запомнить текущую секунду как начало припева">📍 Припев</button>
-            <button class="btn sm" style="padding:6px 9px; font-size:12px;" onclick="setCue('end')" title="Запомнить текущую секунду как точку сведения">🏁 Свести</button>
-            <button class="btn sm" id="btnLike" style="padding:6px 9px; font-size:12px;" onclick="cmd('like_current'); notify('🔥 Записано в хиты ночи!')" title="Отметить, что трек отлично зашёл залу">🔥 Залетело</button>
+        <div class="now-box" id="nowBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="now-artist" id="nowArtist" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">—</div>
+            <div style="font-size:12px; color:#38bdf8; font-weight:700; flex-shrink:0;" id="nowMode">—</div>
           </div>
-          <button class="btn sm" style="padding:6px 10px; font-size:12px;" onclick="cmd('reroll_next')">🎲 Другая</button>
+          <div class="now-title" id="nowTitle">Ожидаем старт</div>
+          <div class="bar" id="progWrap" onclick="seekByBar(event)"><div id="progBar"></div><div id="progChorus"></div><div id="progCut"></div></div>
+          <div class="times">
+            <span id="tCur">0:00</span>
+            <span id="tEnd">0:00</span>
+          </div>
+        </div>
+
+        <div class="next-slot">
+          <div style="min-width:0;">
+            <div style="font-size:10.5px; font-weight:800; color:#94a3b8; letter-spacing:.05em;">⬆ ДАЛЕЕ</div>
+            <div id="nextHint" style="font-size:14px; font-weight:800; color:#f8fafc; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:2px;">—</div>
+          </div>
+          <button class="btn sm" style="padding:7px 10px; font-size:12px; flex-shrink:0;" onclick="cmd('reroll_next')">🎲 Другая</button>
+        </div>
+
+        <div style="display:flex; gap:6px; margin-top:10px;">
+          <button class="btn sm" style="flex:1; padding:7px 8px; font-size:12px;" onclick="setCue('chorus')" title="Запомнить текущую секунду как начало припева">📍 Припев</button>
+          <button class="btn sm" style="flex:1; padding:7px 8px; font-size:12px;" onclick="setCue('end')" title="Запомнить текущую секунду как точку сведения">🏁 Свести</button>
+          <button class="btn sm" id="btnLike" style="flex:1; padding:7px 8px; font-size:12px;" onclick="cmd('like_current'); notify('🔥 Записано в хиты ночи!')" title="Отметить, что трек отлично зашёл залу">🔥 Залетело</button>
         </div>
 
         <div class="btn-row">
@@ -560,8 +581,13 @@
         document.getElementById('nowArtist').textContent = st.current.artist;
         document.getElementById('nowTitle').textContent = st.current.title;
         document.getElementById('nowMode').textContent = st.extended_to_end ? '▶ До конца' : `Режим: ${MODE_RU[st.current.mode] || st.current.mode}`;
+        const changed = lastTrackUid && lastTrackUid !== st.current.uid;
         const secToShow = (lastTrackUid !== st.current.uid) ? (st.current.start_sec || 0) : st.progress_sec;
         lastTrackUid = st.current.uid;
+        if (changed) {
+          const nb = document.getElementById('nowBox');
+          if (nb) { nb.classList.remove('flash'); void nb.offsetWidth; nb.classList.add('flash'); }
+        }
         updateProgress(secToShow, st.paused);
       } else {
         document.getElementById('nowArtist').textContent = 'Готово к запуску';
@@ -571,8 +597,8 @@
       document.getElementById('btnPlayPause').textContent = st.paused ? '▶ Старт' : '⏸ Пауза';
       const nextIt = (st.upcoming && st.upcoming.length) ? st.upcoming[0] : st.next;
       document.getElementById('nextHint').textContent = nextIt
-        ? `Далее: ${nextIt.artist} — ${nextIt.title}`
-        : 'Далее: —';
+        ? `${nextIt.artist} — ${nextIt.title}`
+        : '—';
 
       const btnToast = document.getElementById('btnToast');
       btnToast.classList.toggle('ducked', !!st.ducked);
