@@ -204,7 +204,7 @@ async def preview_audio(
         await client.aclose()
         raise HTTPException(status_code=502, detail="Источник превью недоступен")
 
-    resp_headers: dict[str, str] = {"Accept-Ranges": "bytes"}
+    resp_headers: dict[str, str] = {"Accept-Ranges": "bytes", "X-Accel-Buffering": "no"}
     for hk in ("content-length", "content-range"):
         if hk in upstream.headers:
             resp_headers[hk.title()] = upstream.headers[hk]
