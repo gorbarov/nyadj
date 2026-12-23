@@ -172,8 +172,12 @@
       border-radius: 14px; padding: 10px 12px;
     }
     .efir-btn {
-      width: 34px; height: 32px; padding: 0; border-radius: 9px;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+      width: 36px; height: 40px; padding: 0; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .lib-btn {
+      width: 38px; height: 42px; padding: 0; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
     }
     .efir-row.req { border-color: rgba(251,191,36,0.55); background: rgba(251,191,36,0.08); }
     .eta-pill {
@@ -405,10 +409,10 @@
       <div class="card">
         <div class="sec-title">📥 Импорт плейлиста (Яндекс Музыка / YouTube)</div>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <input class="input" id="impUrl" placeholder="Ссылка на публичный плейлист Я.Музыки или YouTube..." />
+          <input class="input" id="impUrl" placeholder="Ссылка на плейлист Я.Музыки или YouTube..." style="min-width:0; width:100%;" />
           <div style="display:flex; gap:8px;">
-            <input class="input" id="impLabel" placeholder="Метка (напр. От директора)" />
-            <button class="btn gold" onclick="startImport()" style="white-space:nowrap;">📥 Импорт</button>
+            <input class="input" id="impLabel" placeholder="Метка (напр. От директора)" style="min-width:0; flex:1;" />
+            <button class="btn gold" onclick="startImport()" style="white-space:nowrap; flex-shrink:0; padding:10px 14px;">📥 Импорт</button>
           </div>
         </div>
         <div id="impProgress" style="font-size:12px; color:#38bdf8; margin-top:8px;"></div>
@@ -816,12 +820,14 @@
           return `
             <div class="efir-row ${isReq ? 'req' : ''}">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                <div style="display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden;">
-                  <span class="eta-pill">${etaStr}</span>
-                  ${i === 0 ? '<span style="font-size:10px; font-weight:800; color:#10b981; background:rgba(16,185,129,0.16); padding:2px 6px; border-radius:999px; flex-shrink:0;">СЛЕД.</span>' : ''}
-                  <span style="font-size:11px; font-weight:700; color:${isReq ? '#fbbf24' : '#94a3b8'}; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                <div style="display:flex; flex-direction:column; gap:3px; min-width:0; flex:1;">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="eta-pill">${etaStr}</span>
+                    ${i === 0 ? '<span style="font-size:10px; font-weight:800; color:#10b981; background:rgba(16,185,129,0.16); padding:2px 6px; border-radius:999px;">СЛЕД.</span>' : ''}
+                  </div>
+                  <div style="font-size:11.5px; font-weight:700; color:${isReq ? '#fbbf24' : '#94a3b8'}; line-height:1.2;">
                     ${isReq ? (u.requested_by ? '🎁 ' + esc(u.requested_by) : '🎁 Заказ') : esc(u.block_label || 'Авто')}
-                  </span>
+                  </div>
                 </div>
                 <div style="display:flex; gap:5px; flex-shrink:0;">
                   <button class="btn sm efir-btn" onclick="cmd('play_upcoming','${u.uid}')" title="Включить прямо сейчас">▶</button>
@@ -1018,18 +1024,18 @@
         return;
       }
       box.innerHTML = window._libTracks.map((t, i) => `
-        <div class="efir-row" style="padding:8px 10px; gap:4px; ${t.banned ? 'opacity:0.55; border-color:rgba(239,68,68,0.45);' : ''}">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <div style="font-size:12px; font-weight:700; color:#fbbf24; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+        <div class="efir-row" style="flex-direction:row; align-items:center; justify-content:space-between; padding:8px 10px; gap:8px; ${t.banned ? 'opacity:0.55; border-color:rgba(239,68,68,0.45);' : ''}">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:12px; font-weight:700; color:#fbbf24; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
               ${t.banned ? '🚫 ' : (t.downloaded ? '⚡ ' : '📦 ')}${esc(t.artist)}${t.played ? ' <span style="color:#64748b;">• ✔</span>' : ''}
             </div>
-            <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button class="btn sm efir-btn" onclick="previewLibIdx(this, ${i})" title="Прослушать">🎧</button>
-              <button class="btn sm efir-btn gold" onclick="enqueueLib(${i})" title="Поставить следующим">⚡</button>
-              <button class="btn sm efir-btn" onclick="banLib('${esc(t.id)}')" title="${t.banned ? 'Вернуть из бана' : 'Забанить'}">${t.banned ? '✅' : '🚫'}</button>
-            </div>
+            <div style="font-weight:800; font-size:14px; line-height:1.25; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(t.title)}</div>
           </div>
-          <div style="font-weight:800; font-size:14px; line-height:1.2;">${esc(t.title)}</div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button class="btn sm lib-btn" onclick="previewLibIdx(this, ${i})" title="Прослушать">🎧</button>
+            <button class="btn sm lib-btn gold" onclick="enqueueLib(${i})" title="Поставить следующим">⚡</button>
+            <button class="btn sm lib-btn" onclick="banLib('${esc(t.id)}')" title="${t.banned ? 'Вернуть из бана' : 'Забанить'}">${t.banned ? '✅' : '🚫'}</button>
+          </div>
         </div>
       `).join('');
     }
