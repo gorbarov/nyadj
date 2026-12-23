@@ -658,6 +658,11 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
         if item:
             await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": item, "nonce": state.play_nonce})
 
+    elif act == "prev":
+        item = state.play_previous()
+        if item:
+            await hub.send_to_tv({"type": "tv_cmd", "action": "crossfade_to", "item": item, "nonce": state.play_nonce})
+
     elif act == "jump_chorus":
         if state.current_item:
             target_sec = max(state.current_item.get("chorus_start", 0.0), state.current_item.get("start_sec", 0.0))

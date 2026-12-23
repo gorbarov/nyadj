@@ -89,6 +89,7 @@ class AutoDJState:
         self.crossfade_sec: float = float(self.settings.get("crossfade_sec", 5.0))
 
         self.current_item: dict[str, Any] | None = None
+        self.prev_items: list[dict[str, Any]] = []  # Stack of recently played items for ⏮ Prev
         self.next_item: dict[str, Any] | None = None
         self.upcoming_auto: list[dict[str, Any]] = []  # Pre-planned upcoming autopilot queue
         self.extended_to_end: bool = False
@@ -588,6 +589,7 @@ class AutoDJState:
         force_item: dict[str, Any] | None = None,
         *,
         was_manual_skip: bool = False,
+        push_history: bool = True,
     ) -> dict[str, Any] | None:
         """Advance playback to next track respecting interleave_mode (all | 2:1 | 1:1)."""
         prev_item = self.current_item
@@ -596,6 +598,10 @@ class AutoDJState:
             elapsed_wall = (time.time() - self.current_started_at) if self.current_started_at else 0.0
             played_sec = max(elapsed_prog, min(elapsed_wall, float(prev_item.get("duration", 300.0))))
             self.stats.record_track_finish(prev_item, played_sec=played_sec, was_manual_skip=was_manual_skip)
+            if push_history:
+                self.prev_items.append(dict(prev_item))
+                if len(self.prev_items) > 15:
+                    self.prev_items = self.prev_items[-15:]
 
         if force_item is not None:
             item = force_item
@@ -639,6 +645,24 @@ class AutoDJState:
         self.ensure_next_item()
         self.save_runtime_state()
         return self.current_item
+
+    def play_previous(self) -> dict[str, Any] | None:
+        """Return to the previously played track (⏮ Prev)."""
+        if not self.prev_items:
+            return None
+        prev = self.prev_items.pop()
+        # Re-build fresh uid so TV always crossfades cleanly back to it
+        track = self.library.get(prev["track_id"])
+        if track:
+            prev = self._build_queue_item(
+                track,
+                requested_by=prev.get("requested_by"),
+                mode_override=prev.get("mode", "full"),
+                is_priority=False,
+            )
+        else:
+            prev["uid"] = uuid.uuid4().hex[:10]
+        return self.start_or_advance(force_item=prev, was_manual_skip=False, push_history=False)
 
     def reroll_next(self) -> dict[str, Any] | None:
         """Drop first autopilot upcoming track and roll a fresh one."""
@@ -899,6 +923,7 @@ class AutoDJState:
             "extended_to_end": self.extended_to_end,
             "current_liked": self.current_liked,
             "current": self.current_item,
+            "prev_item": self.prev_items[-1] if self.prev_items else None,
             "next": self.next_item,
             "progress_sec": round(self.progress_sec, 2),
             "play_nonce": self.play_nonce,
