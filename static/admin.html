@@ -258,6 +258,16 @@
         </div>
       </div>
 
+      <div class="card" style="padding:12px 14px;">
+        <details id="insertNextDetails">
+          <summary style="cursor:pointer; font-size:11.5px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:.04em; list-style:none; display:flex; justify-content:space-between; align-items:center; white-space:nowrap;">
+            <span>🎯 Вставить следующим (не меняя волну)</span>
+            <span style="font-size:14px;">▾</span>
+          </summary>
+          <div class="mood-grid" id="insertNextGrid" style="margin-top:10px;"></div>
+        </details>
+      </div>
+
       <button class="btn toast-btn" id="btnToast" onclick="cmd('toast_duck')">
         🥂 Приглушить для тоста (15%)
       </button>
@@ -278,16 +288,6 @@
           <button class="btn sm" data-mode="full" onclick="cmd('set_mode','full')">💿 Целиком<div style="font-size:10px; font-weight:500; opacity:0.8; margin-top:2px;">От начала до конца</div></button>
           <button class="btn sm" data-mode="popurri" onclick="cmd('set_mode','popurri')">🔥 Хитовая<div style="font-size:10px; font-weight:500; opacity:0.8; margin-top:2px;">~75с самого мяса</div></button>
         </div>
-      </div>
-
-      <div class="card">
-        <details id="insertNextDetails">
-          <summary style="cursor:pointer; font-size:12px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:.06em; list-style:none; display:flex; justify-content:space-between; align-items:center;">
-            <span>🎯 Вставить 1 трек следующим (не меняя волну)</span>
-            <span style="font-size:14px;">▾</span>
-          </summary>
-          <div class="mood-grid" id="insertNextGrid" style="margin-top:10px;"></div>
-        </details>
       </div>
 
       <div class="card">
