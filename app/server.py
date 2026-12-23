@@ -1033,6 +1033,26 @@ async def websocket_endpoint(ws: WebSocket, role: str = "guest") -> None:
                 elif mtype == "tv_ready":
                     if state.current_item and not state.paused:
                         await hub.send_to_tv({"type": "tv_cmd", "action": "load_and_play", "item": state.current_item, "nonce": state.play_nonce})
+                elif mtype == "tv_hotkey":
+                    hact = msg.get("action")
+                    if hact == "toggle_play":
+                        if not state.current_item:
+                            if state.start_or_advance():
+                                await hub.send_to_tv({"type": "tv_cmd", "action": "load_and_play", "item": state.current_item, "nonce": state.play_nonce})
+                                await hub.broadcast_state()
+                        else:
+                            state.paused = not state.paused
+                            await hub.send_to_tv({"type": "tv_cmd", "action": "pause" if state.paused else "resume"})
+                            await hub.broadcast_state()
+                    elif hact == "toast_duck":
+                        state.ducked = not state.ducked
+                        await hub.send_to_tv({
+                            "type": "tv_cmd",
+                            "action": "set_duck",
+                            "ducked": state.ducked,
+                            "duck_volume": state.settings.get("duck_volume", 0.15),
+                        })
+                        await hub.broadcast_state()
             elif mtype == "ping":
                 await ws.send_json({"type": "pong", "ts": time.time()})
     except WebSocketDisconnect:

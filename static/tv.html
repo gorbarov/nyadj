@@ -1038,6 +1038,23 @@
       _kFast = setTimeout(() => kioskSearch(false), 180);
       _kYt = setTimeout(() => kioskSearch(true), 700);
     });
+
+    // Hidden DJ hotkeys on laptop keyboard: P (Pause/Play), T (Toast 15% duck) — works in RU & EN layouts!
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const modal = document.getElementById('kioskModal');
+      if (modal && modal.classList.contains('open')) return;
+      if (!ws || ws.readyState !== 1) return;
+      if (e.code === 'KeyP') {
+        e.preventDefault();
+        ws.send(JSON.stringify({ type: 'tv_hotkey', action: 'toggle_play' }));
+      } else if (e.code === 'KeyT') {
+        e.preventDefault();
+        ws.send(JSON.stringify({ type: 'tv_hotkey', action: 'toast_duck' }));
+      }
+    });
   </script>
 </body>
 </html>
