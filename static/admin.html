@@ -280,6 +280,16 @@
       </div>
 
       <div class="card">
+        <details id="insertNextDetails">
+          <summary style="cursor:pointer; font-size:12px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:.06em; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+            <span>🎯 Вставить 1 трек следующим (не меняя волну)</span>
+            <span style="font-size:14px;">▾</span>
+          </summary>
+          <div class="mood-grid" id="insertNextGrid" style="margin-top:10px;"></div>
+        </details>
+      </div>
+
+      <div class="card">
         <div class="sec-title">Волна / Настроение</div>
         <div class="mood-grid" id="moodGrid"></div>
         <div class="btn-row" style="margin-top:10px;">
@@ -490,6 +500,14 @@
 
     if (pin) verifyPin(pin);
 
+    async function insertNextMood(id, label) {
+      await cmd('insert_next_mood', id);
+      const det = document.getElementById('insertNextDetails');
+      if (det) det.open = false;
+      const nx = curState && curState.upcoming && curState.upcoming[0];
+      notify(nx ? `🎯 След.: ${nx.artist} — ${nx.title}` : `🎯 Следующий трек: ${label}`);
+    }
+
     async function cmd(action, value = null) {
       const r = await fetch('/api/admin/command', {
         method: 'POST',
@@ -624,11 +642,20 @@
         b.classList.toggle('active', b.dataset.mode === st.playback_mode);
       });
 
-      // Mood grid
+      // Mood grid + collapsed "Insert 1 track next" grid
       const mGrid = document.getElementById('moodGrid');
       mGrid.innerHTML = Object.entries(st.mood_presets || {}).map(([id, label]) => `
         <button class="btn sm ${st.mood === id ? 'active' : ''}" onclick="cmd('set_mood','${id}')">${label}</button>
       `).join('');
+
+      const insGrid = document.getElementById('insertNextGrid');
+      if (insGrid) {
+        insGrid.innerHTML = Object.entries(st.mood_presets || {})
+          .filter(([id]) => id !== 'autopilot')
+          .map(([id, label]) => `
+            <button class="btn sm" onclick="insertNextMood('${id}','${esc(label)}')">${label}</button>
+          `).join('');
+      }
 
       // Guest requests + PWA App Icon Badge + Push Alerts
       const reqs = st.pending_requests || [];

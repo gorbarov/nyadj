@@ -701,6 +701,9 @@ async def admin_command(body: AdminCommandIn, x_pin: str | None = Header(None)) 
     elif act == "set_mood":
         state.set_mood(str(val))
 
+    elif act == "insert_next_mood":
+        state.insert_one_by_mood(str(val))
+
     elif act == "set_mode":
         state.set_playback_mode(str(val))
 

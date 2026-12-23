@@ -17,6 +17,7 @@ from .stats import PartyStats
 MOOD_PRESETS: dict[str, dict[str, Any]] = {
     "autopilot": {"label": "🤖 Автопилот", "blocks": [], "suggested_mode": None},
     "hot": {"label": "🔥 Ещё жарче", "blocks": ["alt_drive", "electronic", "ru_rock"], "suggested_mode": "dance"},
+    "80s": {"label": "🪩 Диско 80-х", "blocks": ["eurodance", "school_90s", "bg", "singalong"], "suggested_mode": "dance", "match_80s": True},
     "90s": {"label": "🕺 Девяностые", "blocks": ["school_90s", "eurodance", "wild_angel"], "suggested_mode": "popurri"},
     "rock": {"label": "🎸 Рок", "blocks": ["ru_rock", "alt_drive"], "suggested_mode": "dance"},
     "karaoke": {
@@ -33,6 +34,17 @@ MOOD_PRESETS: dict[str, dict[str, Any]] = {
     "bg": {"label": "🍽 На фоне", "blocks": ["bg"], "suggested_mode": "full"},
     "newyear": {"label": "🎄 Новый год", "blocks": ["newyear", "singalong"], "suggested_mode": "full"},
 }
+
+ARTISTS_80S = (
+    "abba", "boney m", "modern talking", "c.c. catch", "ricchi e poveri", "adriano celentano",
+    "мираж", "ласковый май", "a-ha", "bad boys blue", "sandra", "ottawan", "michael jackson",
+    "tina turner", "bon jovi", "queen", "ac/dc", "scorpions", "europe", "roxette", "depeche mode",
+    "кино", "технология", "кар-мэн", "комбинация", "юрий шатунов", "игорь николаев",
+    "валерий леонтьев", "алла пугач", "софия ротару", "земляне", "браво", "секрет", "машина времени",
+    "антонов", "toto cutugno", "al bano", "alphaville", "madonna", "whitney houston",
+    "rick astley", "cyndi lauper", "eurythmics", "pet shop boys", "kaoma", "sabrina", "desireless",
+    "laura branigan", "george michael", "wham",
+)
 
 # Hard/intense dance blocks & tags forbidden during calm evening hours (20:00 - 23:30)
 HARD_BLOCKS = {"alt_drive", "electronic", "reels"}
@@ -303,18 +315,28 @@ class AutoDJState:
             return True
         return False
 
+    def _is_80s_track(self, t: dict[str, Any]) -> bool:
+        tags = {str(x).lower() for x in (t.get("tags") or [])}
+        if "80s" in tags:
+            return True
+        art = (t.get("artist") or "").lower()
+        return any(k in art for k in ARTISTS_80S)
+
     def _pick_auto_track(
         self,
         exclude_ids: set[str],
         recent_langs: list[str] | None = None,
+        mood_override: str | None = None,
     ) -> tuple[dict[str, Any] | None, str | None]:
         if not self.library:
             return None, None
 
+        eff_mood = mood_override or self.mood
         calm_guard = False
         require_lyrics = False
+        require_80s = False
         wave_mode: str | None = None
-        if self.mood == "autopilot":
+        if eff_mood == "autopilot":
             _, target_blocks, wave_mode = self.current_schedule_phase()
             calm_guard = self._is_calm_time()
             self.wave_index += 1
@@ -339,10 +361,11 @@ class AutoDJState:
                         chosen_b = random.choices(pool_b, weights=weights_b, k=1)[0]
                         target_blocks = [chosen_b] + [b for b in target_blocks if b != chosen_b]
         else:
-            preset = MOOD_PRESETS.get(self.mood, MOOD_PRESETS["autopilot"])
+            preset = MOOD_PRESETS.get(eff_mood, MOOD_PRESETS["autopilot"])
             target_blocks = preset.get("blocks", [])
             wave_mode = preset.get("suggested_mode")
             require_lyrics = bool(preset.get("require_lyrics", False))
+            require_80s = bool(preset.get("match_80s", False))
 
         now_ts = time.time()
         replay_window_sec = 12 * 3600.0  # Auto-forget after 12h so next day (Jan 1) plays fresh!
@@ -369,6 +392,8 @@ class AutoDJState:
             if strict_calm and calm_guard and self._is_hard_track(t):
                 return False
             if require_lyrics and not get_cached_lyrics(tid):
+                return False
+            if require_80s and not self._is_80s_track(t):
                 return False
             last_ts = self.played_timestamps.get(tid, 0.0)
             if last_ts and (now_ts - last_ts) < min_repeat_sec:
@@ -413,7 +438,13 @@ class AutoDJState:
         if not candidates:
             candidates = [t for t in fallback_pool if is_valid(t, allow_played=True, strict_calm=True)]
         if not candidates:
-            candidates = [t for t in all_tracks if t["id"] not in banned_set and t["id"] not in exclude_ids and (not require_lyrics or get_cached_lyrics(t["id"]))] or all_tracks
+            candidates = [
+                t for t in all_tracks
+                if t["id"] not in banned_set
+                and t["id"] not in exclude_ids
+                and (not require_lyrics or get_cached_lyrics(t["id"]))
+                and (not require_80s or self._is_80s_track(t))
+            ] or all_tracks
 
         no_repeat_artist = [c for c in candidates if (c.get("artist") or "").lower() not in recent_artists]
         if no_repeat_artist:
@@ -671,6 +702,20 @@ class AutoDJState:
         self.upcoming_auto = []
         self.ensure_next_item()
         self.save_runtime_state()
+
+    def insert_one_by_mood(self, mood_id: str) -> dict[str, Any] | None:
+        """Insert a single track matching mood_id as the very next song without changing autopilot mood."""
+        if mood_id not in MOOD_PRESETS or mood_id == "autopilot":
+            return None
+        exclude = {q["track_id"] for q in self.priority_queue}
+        if self.current_item:
+            exclude.add(self.current_item["track_id"])
+        track, wave_mode = self._pick_auto_track(exclude, mood_override=mood_id)
+        if not track:
+            return None
+        if MOOD_PRESETS[mood_id].get("require_lyrics"):
+            self.karaoke_enabled = True
+        return self.enqueue_priority(track, position="next", mode_override=wave_mode)
 
     def set_playback_mode(self, mode: str) -> None:
         if mode not in ("auto", "full", "dance", "popurri", "reels"):
