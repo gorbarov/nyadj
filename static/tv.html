@@ -92,6 +92,11 @@
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       text-align: center; gap: 18px; min-height: 0;
     }
+    .center.karaoke-mode { gap: 10px; }
+    .center.karaoke-mode .artist { font-size: clamp(20px, 2.2vw, 30px); }
+    .center.karaoke-mode .title { font-size: clamp(24px, 3vw, 42px); }
+    .center.karaoke-mode .karaoke { padding: 18px 30px; min-height: 160px; gap: 12px; }
+    .center.karaoke-mode .k-curr { font-size: clamp(32px, 3.8vw, 52px); }
     .now-meta {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
     }
@@ -641,10 +646,12 @@
         reqPanel.style.display = 'none';
       }
 
-      // Karaoke visibility (hide progress bar when karaoke is active; strictly clear old lyrics when track has none!)
+      // Karaoke visibility (hide progress bar when karaoke is active; shrink title so lyrics take center stage!)
       const kBox = document.getElementById('karaokeBox');
       const pWrap = document.getElementById('progressWrap');
+      const centerEl = document.querySelector('.center');
       const hasKaraoke = !!(st.karaoke_enabled && st.lyrics && st.lyrics.length > 0);
+      if (centerEl) centerEl.classList.toggle('karaoke-mode', hasKaraoke);
       kBox.classList.toggle('hidden', !hasKaraoke);
       kBox.style.display = hasKaraoke ? '' : 'none';
       if (!hasKaraoke || (cur && window._lastLyricsUid !== cur.uid)) {
