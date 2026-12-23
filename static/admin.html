@@ -514,6 +514,12 @@
         badge: '/static/icon-192.png',
         tag: 'nyadj-req-' + req.id,
         vibrate: [150, 80, 150],
+        data: { reqId: req.id, pin: pin },
+        actions: [
+          { action: 'approve_next', title: '⚡ След.' },
+          { action: 'approve_back', title: '➕ Очередь' },
+          { action: 'reject', title: '❌ Нет' },
+        ],
       };
       if (swReg && swReg.showNotification) swReg.showNotification(title, opts);
       else new Notification(title, opts);
