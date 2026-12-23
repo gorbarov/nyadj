@@ -417,16 +417,16 @@
 
       <div class="card">
         <div class="sec-title">📚 Все треки базы (просмотр и бан)</div>
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <select class="input" id="libBlock" onchange="loadLibrary()" style="max-width:52%;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+          <select class="input" id="libBlock" onchange="loadLibrary()" style="min-width:0; width:100%;">
             <option value="all">Все треки</option>
             <option value="downloaded">⚡ Только скачанные</option>
             <option value="banned">🚫 Забаненные</option>
           </select>
-          <input class="input" id="libFilter" placeholder="Фильтр..." oninput="loadLibraryDebounced()" />
+          <input class="input" id="libFilter" placeholder="Фильтр..." oninput="loadLibraryDebounced()" style="min-width:0; width:100%;" />
         </div>
-        <div id="libSummary" style="font-size:12px; color:#94a3b8; margin-bottom:10px;"></div>
-        <div id="libList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="libSummary" style="font-size:12px; color:#94a3b8; margin-bottom:8px;"></div>
+        <div id="libList" style="display:flex; flex-direction:column; gap:6px;"></div>
       </div>
     </div>
   </div>
@@ -1018,16 +1018,18 @@
         return;
       }
       box.innerHTML = window._libTracks.map((t, i) => `
-        <div class="item-row" style="${t.banned ? 'opacity:0.55; border-color:rgba(239,68,68,0.45);' : ''}">
-          <div style="font-weight:700;">${t.banned ? '🚫 ' : ''}${esc(t.artist)} — ${esc(t.title)}</div>
-          <div style="font-size:12px; color:#94a3b8;">
-            ${t.downloaded ? '⚡ Скачан' : '📦 В каталоге'} ${t.played ? '• ✔ уже играл' : ''}
+        <div class="efir-row" style="padding:8px 10px; gap:4px; ${t.banned ? 'opacity:0.55; border-color:rgba(239,68,68,0.45);' : ''}">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="font-size:12px; font-weight:700; color:#fbbf24; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              ${t.banned ? '🚫 ' : (t.downloaded ? '⚡ ' : '📦 ')}${esc(t.artist)}${t.played ? ' <span style="color:#64748b;">• ✔</span>' : ''}
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="btn sm efir-btn" onclick="previewLibIdx(this, ${i})" title="Прослушать">🎧</button>
+              <button class="btn sm efir-btn gold" onclick="enqueueLib(${i})" title="Поставить следующим">⚡</button>
+              <button class="btn sm efir-btn" onclick="banLib('${esc(t.id)}')" title="${t.banned ? 'Вернуть из бана' : 'Забанить'}">${t.banned ? '✅' : '🚫'}</button>
+            </div>
           </div>
-          <div class="item-actions">
-            <button class="btn" style="flex:0.45;" onclick="previewLibIdx(this, ${i})" title="Прослушать на телефоне">🎧</button>
-            <button class="btn gold" onclick="enqueueLib(${i})">⚡ След.</button>
-            <button class="btn" style="flex:0.7;" onclick="banLib('${esc(t.id)}')">${t.banned ? '✅ Вернуть' : '🚫 Бан'}</button>
-          </div>
+          <div style="font-weight:800; font-size:14px; line-height:1.2;">${esc(t.title)}</div>
         </div>
       `).join('');
     }
