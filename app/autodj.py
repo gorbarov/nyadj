@@ -903,6 +903,9 @@ class AutoDJState:
         if self.current_item and self.karaoke_enabled:
             lyrics = get_cached_lyrics(self.current_item["track_id"])
 
+        upcoming = self.get_combined_upcoming(16)
+        self.next_item = upcoming[0] if upcoming else None
+
         return {
             "party_title": self.settings.get("party_title", "Включи Би-2"),
             "mood": self.mood,
@@ -929,7 +932,7 @@ class AutoDJState:
             "play_nonce": self.play_nonce,
             "lyrics_offset": round(self.lyrics_offset, 1),
             "priority_queue": self.priority_queue,
-            "upcoming": self.get_combined_upcoming(16),
+            "upcoming": upcoming,
             "pending_requests": self.get_pending_requests(),
             "recent_requests": self.guest_requests[-15:][::-1],
             "banner": banner,
