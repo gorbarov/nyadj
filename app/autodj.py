@@ -27,7 +27,7 @@ MOOD_PRESETS: dict[str, dict[str, Any]] = {
         "require_lyrics": True,
     },
     "singalong": {"label": "🗣 Поорать", "blocks": ["singalong", "ru_rock", "school_90s"], "suggested_mode": "full"},
-    "modern": {"label": "✨ Посвежее", "blocks": ["modern", "electronic"], "suggested_mode": "dance"},
+    "modern": {"label": "✨ Посвежее", "blocks": ["modern"], "suggested_mode": "dance"},
     "electronic": {"label": "⚡ Клуб / Рейв", "blocks": ["electronic", "eurodance"], "suggested_mode": "dance"},
     "popurri": {"label": "🤪 Попурри / Рилсы", "blocks": ["school_90s", "eurodance", "reels", "wild_angel"], "suggested_mode": "popurri"},
     "slow": {"label": "❤️ Медляк", "blocks": ["slow"], "suggested_mode": "full"},
