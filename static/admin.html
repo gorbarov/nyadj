@@ -167,9 +167,13 @@
       border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
     }
     .efir-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex; flex-direction: column; gap: 6px;
       background: rgba(255,255,255,0.04); border: 1px solid var(--border);
       border-radius: 14px; padding: 10px 12px;
+    }
+    .efir-btn {
+      width: 34px; height: 32px; padding: 0; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
     }
     .efir-row.req { border-color: rgba(251,191,36,0.55); background: rgba(251,191,36,0.08); }
     .eta-pill {
@@ -811,21 +815,22 @@
           const dropAct = isReq ? 'remove_queue' : 'drop_upcoming';
           return `
             <div class="efir-row ${isReq ? 'req' : ''}">
-              <div style="min-width:0; flex:1;">
-                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <div style="display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden;">
                   <span class="eta-pill">${etaStr}</span>
-                  <span style="font-size:11px; font-weight:700; color:${isReq ? '#fbbf24' : '#94a3b8'};">
-                    ${isReq ? (u.requested_by ? '🎁 ' + esc(u.requested_by) : '🎁 Заказ') : '🤖 ' + esc(u.block_label || 'Авто')}
+                  ${i === 0 ? '<span style="font-size:10px; font-weight:800; color:#10b981; background:rgba(16,185,129,0.16); padding:2px 6px; border-radius:999px; flex-shrink:0;">СЛЕД.</span>' : ''}
+                  <span style="font-size:11px; font-weight:700; color:${isReq ? '#fbbf24' : '#94a3b8'}; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                    ${isReq ? (u.requested_by ? '🎁 ' + esc(u.requested_by) : '🎁 Заказ') : esc(u.block_label || 'Авто')}
                   </span>
                 </div>
-                <div style="font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(u.artist)} — ${esc(u.title)}</div>
+                <div style="display:flex; gap:5px; flex-shrink:0;">
+                  <button class="btn sm efir-btn" onclick="cmd('play_upcoming','${u.uid}')" title="Включить прямо сейчас">▶</button>
+                  <button class="btn sm efir-btn" onclick="cmd('${moveAct}',{uid:'${u.uid}',delta:-1})" title="Выше">⬆</button>
+                  <button class="btn sm efir-btn" onclick="cmd('${moveAct}',{uid:'${u.uid}',delta:1})" title="Ниже">⬇</button>
+                  <button class="btn sm efir-btn" onclick="cmd('${dropAct}','${u.uid}')" title="Убрать">✕</button>
+                </div>
               </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button class="btn sm" style="padding:6px 8px;" onclick="cmd('play_upcoming','${u.uid}')" title="Включить прямо сейчас">▶</button>
-                <button class="btn sm" style="padding:6px 8px;" onclick="cmd('${moveAct}',{uid:'${u.uid}',delta:-1})">⬆</button>
-                <button class="btn sm" style="padding:6px 8px;" onclick="cmd('${moveAct}',{uid:'${u.uid}',delta:1})">⬇</button>
-                <button class="btn sm" style="padding:6px 8px;" onclick="cmd('${dropAct}','${u.uid}')">✕</button>
-              </div>
+              <div style="font-weight:800; font-size:14.5px; line-height:1.25;">${esc(u.artist)} — ${esc(u.title)}</div>
             </div>
           `;
         }).join('') : '<div style="color:#94a3b8; text-align:center; padding:18px;">Колода формируется...</div>';
