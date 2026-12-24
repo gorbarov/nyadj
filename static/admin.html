@@ -401,23 +401,33 @@
         <div id="searchResults" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
       </div>
 
-      <div class="card owner-only" id="reviewAdminCard" style="display:none;">
-        <div class="sec-title">📝 Итоги согласования (/review)</div>
-        <div id="reviewSugsBox" style="display:flex; flex-direction:column; gap:8px;"></div>
-        <div id="reviewDownsBox" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+      <div class="card owner-only" id="reviewAdminCard" style="display:none; padding:11px 14px;">
+        <details id="reviewAdminDetails">
+          <summary style="cursor:pointer; font-size:12px; font-weight:800; color:#fbbf24; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+            <span id="reviewAdminSummary">📝 Итоги согласования (/review)</span>
+            <span style="font-size:14px;">▾</span>
+          </summary>
+          <div id="reviewSugsBox" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+          <div id="reviewDownsBox" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+        </details>
       </div>
 
-      <div class="card owner-only">
-        <div class="sec-title">📥 Импорт плейлиста (Яндекс Музыка / YouTube)</div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <input class="input" id="impUrl" placeholder="Ссылка на плейлист Я.Музыки или YouTube..." style="min-width:0; width:100%;" />
-          <div style="display:flex; gap:8px;">
-            <input class="input" id="impLabel" placeholder="Метка (напр. От директора)" style="min-width:0; flex:1;" />
-            <button class="btn gold" onclick="startImport()" style="white-space:nowrap; flex-shrink:0; padding:10px 14px;">📥 Импорт</button>
+      <div class="card owner-only" style="padding:11px 14px;">
+        <details id="importDetails">
+          <summary style="cursor:pointer; font-size:12px; font-weight:800; color:#94a3b8; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+            <span>📥 Импорт плейлиста (Яндекс / YouTube)</span>
+            <span style="font-size:14px;">▾</span>
+          </summary>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+            <input class="input" id="impUrl" placeholder="Ссылка на плейлист Я.Музыки или YouTube..." style="min-width:0; width:100%;" />
+            <div style="display:flex; gap:8px;">
+              <input class="input" id="impLabel" placeholder="Метка (напр. От директора)" style="min-width:0; flex:1;" />
+              <button class="btn gold" onclick="startImport()" style="white-space:nowrap; flex-shrink:0; padding:10px 14px;">📥 Импорт</button>
+            </div>
           </div>
-        </div>
-        <div id="impProgress" style="font-size:12px; color:#38bdf8; margin-top:8px;"></div>
-        <div id="impGroups" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+          <div id="impProgress" style="font-size:12px; color:#38bdf8; margin-top:8px;"></div>
+          <div id="impGroups" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+        </details>
       </div>
 
       <div class="card">
@@ -1176,6 +1186,13 @@
         return;
       }
       card.style.display = 'block';
+      const sumEl = document.getElementById('reviewAdminSummary');
+      if (sumEl) {
+        const parts = [];
+        if (sugs.length) parts.push(`✨ ${sugs.length} предл.`);
+        if (downs.length) parts.push(`👎 ${downs.length} против`);
+        sumEl.textContent = `📝 Согласование (/review): ${parts.join(' • ')}`;
+      }
       document.getElementById('reviewSugsBox').innerHTML = sugs.length
         ? '<div style="font-size:12px; color:#fbbf24; font-weight:700;">Предложенные новые песни:</div>' + sugs.map(s => `
           <div class="item-row">
