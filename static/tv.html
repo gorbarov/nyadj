@@ -871,9 +871,10 @@
           kCurr.textContent = txt;
           const t0 = lines[idx].t;
           const nextT = (idx + 1 < lines.length) ? lines[idx + 1].t : (t0 + 4.0);
-          // Natural vocal pace: ~85ms per char, capped by actual gap to next line (avoids dragging across instrumental breaks!)
-          const vocalDur = Math.max(1.2, Math.min(nextT - t0 - 0.15, Math.max(1.6, txt.length * 0.085)));
-          const pct = Math.max(0, Math.min(106, ((tLrc - t0) / Math.max(0.5, vocalDur)) * 106));
+          // Line appears 0.65s early so singers can read ahead, while paint starts right on actual vocal (t + offset)!
+          const tPaint = t + (appState.lyrics_offset || 0);
+          const vocalDur = Math.max(1.5, Math.min(nextT - t0 - 0.15, Math.max(2.0, txt.length * 0.105)));
+          const pct = Math.max(0, Math.min(104, ((tPaint - t0) / Math.max(0.6, vocalDur)) * 104));
           kCurr.style.setProperty('--kp', pct.toFixed(1) + '%');
         } else {
           kCurr.textContent = '🎤 ...';
