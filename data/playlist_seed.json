@@ -7580,6 +7580,668 @@
       "search_query": "Чайф Никто не услышит Ой йо official audio",
       "karaoke": true,
       "easter_egg": null
+    },
+    {
+      "id": "elton_john_dua_lipa_cold_heart",
+      "artist": "Elton John & Dua Lipa",
+      "title": "Cold Heart (PNAU Remix)",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "bg"
+      ],
+      "search_query": "Elton John Dua Lipa Cold Heart PNAU Remix official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kool_and_the_gang_celebration",
+      "artist": "Kool & The Gang",
+      "title": "Celebration",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "80s",
+        "bg"
+      ],
+      "search_query": "Kool The Gang Celebration official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "toto_africa",
+      "artist": "Toto",
+      "title": "Africa",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "80s",
+        "bg"
+      ],
+      "search_query": "Toto Africa official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "stardust_music_sounds_better_with_you",
+      "artist": "Stardust",
+      "title": "Music Sounds Better With You",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "bg",
+        "electronic"
+      ],
+      "search_query": "Stardust Music Sounds Better With You official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "moloko_sing_it_back",
+      "artist": "Moloko",
+      "title": "Sing It Back",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "bg",
+        "electronic"
+      ],
+      "search_query": "Moloko Sing It Back Boris Musical Mix audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "boney_m_rivers_of_babylon",
+      "artist": "Boney M.",
+      "title": "Rivers of Babylon",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "80s",
+        "bg"
+      ],
+      "search_query": "Boney M Rivers of Babylon official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "chris_rea_looking_for_the_summer",
+      "artist": "Chris Rea",
+      "title": "Looking for the Summer",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "bg"
+      ],
+      "search_query": "Chris Rea Looking for the Summer official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "sade_no_ordinary_love",
+      "artist": "Sade",
+      "title": "No Ordinary Love",
+      "block": "bg",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "bg",
+        "slow"
+      ],
+      "search_query": "Sade No Ordinary Love official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "yuriy_antonov_letyaschey_pohodkoy",
+      "artist": "Юрий Антонов",
+      "title": "Летящей походкой",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "80s",
+        "bg"
+      ],
+      "search_query": "Юрий Антонов Летящей походкой audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "valeriy_syutkin_moskovskiy_bit",
+      "artist": "Валерий Сюткин",
+      "title": "Московский бит",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "bg"
+      ],
+      "search_query": "Валерий Сюткин Браво Московский бит audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "agutin_varum_vse_v_tvoih_rukah",
+      "artist": "Леонид Агутин и Анжелика Варум",
+      "title": "Всё в твоих руках",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "bg"
+      ],
+      "search_query": "Леонид Агутин Анжелика Варум Всё в твоих руках audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "anzhelika_varum_zimnyaya_vishnya",
+      "artist": "Анжелика Варум",
+      "title": "Зимняя вишня",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "bg"
+      ],
+      "search_query": "Анжелика Варум Зимняя вишня audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mashina_vremeni_povorot",
+      "artist": "Машина Времени",
+      "title": "Поворот",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "80s",
+        "bg",
+        "singalong"
+      ],
+      "search_query": "Машина Времени Поворот audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "vladimir_presnyakov_styuardessa",
+      "artist": "Владимир Пресняков",
+      "title": "Стюардесса по имени Жанна",
+      "block": "bg",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "bg"
+      ],
+      "search_query": "Владимир Пресняков Стюардесса по имени Жанна audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "alizee_moi_lolita",
+      "artist": "Alizée",
+      "title": "Moi... Lolita",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit"
+      ],
+      "search_query": "Alizee Moi Lolita official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "gala_freed_from_desire",
+      "artist": "Gala",
+      "title": "Freed from Desire",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "eurodance"
+      ],
+      "search_query": "Gala Freed from Desire official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mylene_farmer_desenchantee",
+      "artist": "Mylène Farmer",
+      "title": "Désenchantée",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit"
+      ],
+      "search_query": "Mylene Farmer Desenchantee official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mylene_farmer_california",
+      "artist": "Mylène Farmer",
+      "title": "California",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit"
+      ],
+      "search_query": "Mylene Farmer California official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ricchi_e_poveri_mamma_maria",
+      "artist": "Ricchi e Poveri",
+      "title": "Mamma Maria",
+      "block": "wild_angel",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "80s"
+      ],
+      "search_query": "Ricchi e Poveri Mamma Maria official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "avraam_russo_daleko_daleko",
+      "artist": "Авраам Руссо",
+      "title": "Далеко-далёко",
+      "block": "wild_angel",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit"
+      ],
+      "search_query": "Авраам Руссо Далеко далёко audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "enrique_iglesias_hero",
+      "artist": "Enrique Iglesias",
+      "title": "Hero",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "slow"
+      ],
+      "search_query": "Enrique Iglesias Hero official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "rihanna_diamonds",
+      "artist": "Rihanna",
+      "title": "Diamonds",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "slow"
+      ],
+      "search_query": "Rihanna Diamonds official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "adele_set_fire_to_the_rain",
+      "artist": "Adele",
+      "title": "Set Fire to the Rain",
+      "block": "slow",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "slow"
+      ],
+      "search_query": "Adele Set Fire to the Rain official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "gradusy_rezhisser",
+      "artist": "Градусы",
+      "title": "Режиссёр",
+      "block": "slow",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "slow"
+      ],
+      "search_query": "Градусы Режиссёр official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "jose_feliciano_feliz_navidad",
+      "artist": "José Feliciano",
+      "title": "Feliz Navidad",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "newyear"
+      ],
+      "search_query": "Jose Feliciano Feliz Navidad official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "shakin_stevens_merry_christmas_everyone",
+      "artist": "Shakin' Stevens",
+      "title": "Merry Christmas Everyone",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "80s",
+        "newyear"
+      ],
+      "search_query": "Shakin Stevens Merry Christmas Everyone official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "queen_thank_god_its_christmas",
+      "artist": "Queen",
+      "title": "Thank God It's Christmas",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "80s",
+        "newyear"
+      ],
+      "search_query": "Queen Thank God Its Christmas official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "kylie_minogue_santa_baby",
+      "artist": "Kylie Minogue",
+      "title": "Santa Baby",
+      "block": "newyear",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "newyear"
+      ],
+      "search_query": "Kylie Minogue Santa Baby official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "ivanushki_snegiri",
+      "artist": "Иванушки International",
+      "title": "Снегири",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "newyear"
+      ],
+      "search_query": "Иванушки International Снегири audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "natali_novogodnie_igrushki",
+      "artist": "Натали",
+      "title": "Новогодние игрушки",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "newyear"
+      ],
+      "search_query": "Натали Новогодние игрушки audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "purple_disco_machine_hypnotized",
+      "artist": "Purple Disco Machine",
+      "title": "Hypnotized",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Purple Disco Machine Sophie and the Giants Hypnotized official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "saint_jhn_roses_imanbek",
+      "artist": "SAINt JHN",
+      "title": "Roses (Imanbek Remix)",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "SAINt JHN Roses Imanbek Remix official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "teddy_swims_lose_control",
+      "artist": "Teddy Swims",
+      "title": "Lose Control",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Teddy Swims Lose Control official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "artemas_i_like_the_way_you_kiss_me",
+      "artist": "Artemas",
+      "title": "i like the way you kiss me",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Artemas i like the way you kiss me official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "chappell_roan_good_luck_babe",
+      "artist": "Chappell Roan",
+      "title": "Good Luck, Babe!",
+      "block": "modern",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Chappell Roan Good Luck Babe official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "moya_mishel_zima_v_serdtse",
+      "artist": "Моя Мишель",
+      "title": "Зима в сердце",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Моя Мишель Зима в сердце official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "vanya_dmitrienko_venera_yupiter",
+      "artist": "Ваня Дмитриенко",
+      "title": "Венера-Юпитер",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Ваня Дмитриенко Венера Юпитер official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "miyagi_andy_panda_minor",
+      "artist": "Miyagi & Andy Panda",
+      "title": "Minor",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Miyagi Andy Panda Minor official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mari_kraymbreri_pryatalsya_v_vannoy",
+      "artist": "Мари Краймбрери",
+      "title": "Пряталась в ванной",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Мари Краймбрери Пряталась в ванной official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "zivert_wake_up",
+      "artist": "Zivert",
+      "title": "WAKE UP!",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Zivert Wake Up official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "mot_kapkan",
+      "artist": "Мот",
+      "title": "Капкан",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Мот Капкан official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "basta_medlyachok",
+      "artist": "Баста",
+      "title": "Выпускной (Медлячок)",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "modern",
+        "singalong"
+      ],
+      "search_query": "Баста Выпускной Медлячок official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "hammali_navai_ptichka",
+      "artist": "HammAli & Navai",
+      "title": "Птичка",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "HammAli Navai Птичка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "dima_bilan_derzhi",
+      "artist": "Дима Билан",
+      "title": "Держи",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern"
+      ],
+      "search_query": "Дима Билан Держи official audio",
+      "karaoke": true,
+      "easter_egg": null
     }
   ]
 }

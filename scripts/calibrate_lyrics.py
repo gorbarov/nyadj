@@ -89,10 +89,13 @@ def estimate_offset(lrc_lines: list[dict], whisper_words: list[tuple[float, str]
 def main() -> None:
     import mlx_whisper
 
+    only_new = "--only-new" in sys.argv
     lib_data = json.loads(LIB_PATH.read_text(encoding="utf-8"))
     tracks = lib_data["tracks"]
     todo = []
     for t in tracks:
+        if only_new and "lyrics_offset" in t:
+            continue
         lp = LYRICS_DIR / f"{t['id']}.json"
         if lp.exists() and (MEDIA_DIR / t["file"]).exists():
             try:
