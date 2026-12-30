@@ -562,9 +562,15 @@ async def api_review_data() -> dict[str, Any]:
     rev = _load_review()
     votes_map = rev.get("votes", {})
     banned = set(state.settings.get("banned_ids", []))
-    tracks = []
+    merged: dict[str, dict[str, Any]] = {}
     for tid, t in state.seed_tracks.items():
+        merged[tid] = t
+    for tid, t in state.library.items():
+        merged[tid] = t
+    tracks = []
+    for tid, t in merged.items():
         tv = votes_map.get(tid, {})
+        tags = t.get("tags") or []
         tracks.append({
             "id": tid,
             "artist": t["artist"],
@@ -573,6 +579,7 @@ async def api_review_data() -> dict[str, Any]:
             "lang": t.get("lang", "ru"),
             "downloaded": tid in state.library,
             "banned": tid in banned,
+            "from_review": ("from_review" in tags) or tid.startswith("rev_"),
             "up": tv.get("up", []),
             "down": tv.get("down", []),
         })
@@ -650,6 +657,10 @@ async def admin_approve_review_suggestion(
         )
         if not track:
             raise HTTPException(status_code=502, detail="Не удалось скачать трек с YouTube")
+    tags = list(track.get("tags") or [])
+    if "from_review" not in tags:
+        tags.append("from_review")
+    track["tags"] = tags
     state.add_track_permanently(track, body.block)
     rev["suggestions"] = [s for s in sugs if s.get("id") != sug_id]
     _save_review(rev)

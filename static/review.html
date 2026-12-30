@@ -66,6 +66,12 @@
       border: 1px solid rgba(255,255,255,0.08);
     }
     .item.banned { opacity: 0.45; border-color: rgba(239,68,68,0.45); text-decoration: line-through; }
+    .item.guest-added { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.38); }
+    .guest-tag {
+      display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(251,191,36,0.18); border: 1px solid rgba(251,191,36,0.45);
+      color: #fde68a; font-size: 10px; font-weight: 800; vertical-align: middle;
+    }
     .vbtn {
       border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #e2e8f0;
       border-radius: 10px; padding: 6px 9px; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -85,6 +91,7 @@
     <div>
       <h1>🎄 Согласование новогоднего плейлиста</h1>
       <p class="sub">Ставь 👍 любимым хитам, 👎 тем, что лучше убрать, или добавь свои песни прямо через поиск ниже!</p>
+      <div id="totalBadge" style="display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 13px; border-radius:999px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.42); color:#6ee7b7; font-size:13px; font-weight:800;">🎵 Загружаю список...</div>
     </div>
 
     <!-- Suggest new song -->
@@ -144,8 +151,22 @@
       clearTimeout(window._rt); window._rt = setTimeout(() => t.style.display = 'none', 2800);
     }
 
+    function pluralTracks(n) {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return 'трек';
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'трека';
+      return 'треков';
+    }
+
     async function load() {
       data = await fetch('/api/review/data').then(r => r.json());
+      const active = (data.tracks || []).filter(t => !t.banned);
+      const guestCnt = active.filter(t => t.from_review).length;
+      const badge = document.getElementById('totalBadge');
+      if (badge) {
+        badge.textContent = `🎵 В плейлисте ${active.length} ${pluralTracks(active.length)}`
+          + (guestCnt ? ` • ✨ ${guestCnt} от гостей` : '');
+      }
       renderChips();
       renderSuggestions();
       render();
@@ -169,8 +190,9 @@
     }
 
     function cycleFilter() {
-      voteFilter = voteFilter === 'all' ? 'up' : (voteFilter === 'up' ? 'down' : 'all');
-      const labels = { all: 'Все', up: 'Только с 👍', down: 'Только с 👎' };
+      const order = ['all', 'guest', 'up', 'down'];
+      voteFilter = order[(order.indexOf(voteFilter) + 1) % order.length];
+      const labels = { all: 'Все', guest: '✨ От гостей', up: 'Только с 👍', down: 'Только с 👎' };
       document.getElementById('modeBtn').textContent = 'Показать: ' + labels[voteFilter];
       render();
     }
@@ -202,6 +224,7 @@
         if (activeBlock !== 'all' && t.block !== activeBlock) return false;
         if (langFilter === 'ru' && t.lang !== 'ru') return false;
         if (langFilter === 'en' && t.lang === 'ru') return false;
+        if (voteFilter === 'guest' && !t.from_review) return false;
         if (voteFilter === 'up' && !t.up.length) return false;
         if (voteFilter === 'down' && !t.down.length) return false;
         if (q && !(t.artist + ' ' + t.title).toLowerCase().replace(/ё/g,'е').includes(q)) return false;
@@ -215,9 +238,9 @@
         const isUp = t.up.includes(voterId);
         const isDn = t.down.includes(voterId);
         return `
-          <div class="item ${t.banned?'banned':''}">
+          <div class="item ${t.banned?'banned':''} ${t.from_review?'guest-added':''}">
             <div style="min-width:0;">
-              <div style="font-size:12px; color:var(--gold); font-weight:700;">${esc(t.artist)}</div>
+              <div style="font-size:12px; color:var(--gold); font-weight:700;">${esc(t.artist)}${t.from_review?'<span class="guest-tag">✨ от гостей</span>':''}</div>
               <div style="font-size:14px; font-weight:700;">${esc(t.title)}</div>
             </div>
             <div style="display:flex; gap:5px; flex-shrink:0;">
