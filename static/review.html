@@ -218,7 +218,7 @@
               <div style="font-size:14px; font-weight:700;">${esc(t.title)}</div>
             </div>
             <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button class="vbtn" onclick="toggleRevPreview(this, '${esc(t.id)}', '', ${JSON.stringify(t.artist + ' - ' + t.title)})" title="Послушать">🎧</button>
+              <button class="vbtn" onclick="previewRevById(this, '${esc(t.id)}')" title="Послушать">🎧</button>
               <button class="vbtn ${isUp?'up-on':''}" onclick="vote('${esc(t.id)}','up')">👍 ${t.up.length || ''}</button>
               <button class="vbtn ${isDn?'dn-on':''}" onclick="vote('${esc(t.id)}','down')">👎 ${t.down.length || ''}</button>
             </div>
@@ -310,6 +310,11 @@
       a.src = `/api/preview?${qs.toString()}`;
       a.load();
       a.play().catch(() => { if (_rpSeq === seq && _rpBtn === btn) btn.textContent = '▶'; });
+    }
+    function previewRevById(btn, tid) {
+      const t = (data.tracks || []).find(x => x.id === tid);
+      if (!t) return;
+      toggleRevPreview(btn, t.downloaded ? t.id : '', '', `${t.artist} - ${t.title}`);
     }
     function previewSugIdx(btn, i) {
       const h = (window._sugHits || [])[i];

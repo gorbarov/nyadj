@@ -811,7 +811,7 @@
               <div style="font-size:18px; font-weight:900; color:#fbbf24;">🔥 ${r.votes.length}</div>
             </div>
             <div class="item-actions">
-              <button class="btn" style="flex:0.42;" onclick="togglePreview(this, {track_id:'${esc(r.track_id)}', url:${JSON.stringify(r.url || '')}, q:${JSON.stringify(r.artist + ' - ' + r.title)}})" title="Прослушать на телефоне">🎧</button>
+              <button class="btn" style="flex:0.42;" onclick="previewReqById(this, '${r.id}')" title="Прослушать на телефоне">🎧</button>
               <button class="btn gold" onclick="approveReq('${r.id}','next')" ${r.status==='downloading'?'disabled':''}>⚡ След.</button>
               <button class="btn primary" onclick="approveReq('${r.id}','back')" ${r.status==='downloading'?'disabled':''}>➕ В очередь</button>
               <button class="btn" style="flex:0.42;" onclick="rejectReq('${r.id}')">❌</button>
@@ -1283,6 +1283,11 @@
       a.src = `/api/preview?${qs.toString()}`;
       a.load();
       a.play().catch(() => { if (_pvSeq === seq && _pvBtn === btn) btn.textContent = '▶'; });
+    }
+    function previewReqById(btn, reqId) {
+      const r = (curState && curState.pending_requests || []).find(x => x.id === reqId);
+      if (!r) return;
+      togglePreview(btn, { track_id: r.source === 'local' ? r.track_id : '', url: r.url || '', q: `${r.artist} - ${r.title}` });
     }
     function previewSearchIdx(btn, idx) {
       const t = (window._lastSearch || [])[idx];
