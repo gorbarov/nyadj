@@ -8367,6 +8367,97 @@
       "search_query": "Nirvana Come As You Are official audio",
       "karaoke": true,
       "easter_egg": null
+    },
+    {
+      "id": "priklyucheniya_elektronikov_lesnoy_olen",
+      "artist": "Приключения Электроников",
+      "title": "Лесной олень (Рок)",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "newyear",
+        "rock"
+      ],
+      "search_query": "Приключения Электроников Лесной олень",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "priklyucheniya_elektronikov_snezhinka",
+      "artist": "Приключения Электроников",
+      "title": "Снежинка (Рок)",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "newyear",
+        "rock"
+      ],
+      "search_query": "Приключения Электроников Снежинка Пока часы двенадцать бьют",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "dj_smash_moscow_never_sleeps",
+      "artist": "DJ Smash",
+      "title": "Moscow Never Sleeps",
+      "block": "electronic",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "electronic"
+      ],
+      "search_query": "DJ Smash Moscow Never Sleeps official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "dj_smash_volna",
+      "artist": "DJ Smash",
+      "title": "Волна",
+      "block": "electronic",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "electronic"
+      ],
+      "search_query": "DJ Smash Волна official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "vintazh_plohaya_devochka",
+      "artist": "Винтаж",
+      "title": "Плохая девочка",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit"
+      ],
+      "search_query": "Винтаж Елена Корикова Плохая девочка official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "utinye_istorii_zastavka",
+      "artist": "Утиные истории",
+      "title": "Утиные истории (Заставка)",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "reels"
+      ],
+      "search_query": "Утиные истории русская заставка полная версия",
+      "karaoke": true,
+      "easter_egg": null
     }
   ]
 }
