@@ -144,6 +144,11 @@ async def stats_page() -> HTMLResponse:
     return _serve_page("stats.html")
 
 
+@app.get("/favicon.ico")
+async def favicon() -> FileResponse:
+    return FileResponse(STATIC_DIR / "icon-192.png", media_type="image/png")
+
+
 @app.get("/sw.js")
 async def service_worker() -> Response:
     sw_path = STATIC_DIR / "sw.js"
