@@ -183,48 +183,62 @@ class AutoDJState:
     # --- Schedule & Track Selection ---
 
     def _is_nye_window(self, now: datetime | None = None) -> bool:
-        """Return True when the Dec 31 -> Jan 1 07:00 timed schedule should be active."""
+        """Return True when the Dec 31 18:00 -> Jan 1 07:00 timed schedule should be active."""
         mode = str(self.settings.get("schedule_mode", "auto"))
         if mode == "nye":
             return True
         if mode == "free":
             return False
         dt = now or datetime.now()
-        return (dt.month == 12 and dt.day == 31 and dt.hour >= 19) or (dt.month == 1 and dt.day == 1 and dt.hour < 7)
+        return (dt.month == 12 and dt.day == 31 and dt.hour >= 18) or (dt.month == 1 and dt.day == 1 and dt.hour < 7)
 
     def current_schedule_phase(self, now: datetime | None = None) -> tuple[str, list[str], str]:
         """Return (phase_label, preferred_blocks, suggested_mode) for current wall-clock time."""
         dt = now or datetime.now()
         if not self._is_nye_window(dt):
+            if self.wave_index % 5 == 0:
+                return "Свободные волны (🎄 Новогоднее)", ["newyear"], "full"
             block, wmode = DANCE_WAVES[self.wave_index % len(DANCE_WAVES)]
             return f"Свободные волны ({self._block_label(block)})", [block], wmode
 
         hm = dt.hour * 60 + dt.minute
 
-        # 20:00 - 22:00
-        if 20 * 60 <= hm < 22 * 60:
-            return "20:00–22:00 • Собираемся (Фон)", ["bg"], "full"
-        # 22:00 - 23:30
-        if 22 * 60 <= hm < 23 * 60 + 30:
-            return "22:00–23:30 • Застолье и разогрев", ["singalong", "school_90s", "wild_angel", "bg"], "full"
-        # 23:30 - 00:00 -> Alternate New Year tracks with upbeat universal hits (never pure NY spam!)
-        if 23 * 60 + 30 <= hm < 24 * 60:
-            if self.wave_index % 2 == 0:
-                return "23:30–00:00 • Новогодний отсчёт", ["newyear"], "full"
-            return "23:30–00:00 • Новогодний отсчёт (Микс)", ["singalong", "bg", "eurodance"], "full"
-        # 00:00 - 01:00 -> Festive mix
-        if 0 <= hm < 1 * 60:
-            cycle = ["newyear", "singalong", "school_90s", "newyear", "wild_angel", "electronic"]
-            blk = cycle[self.wave_index % len(cycle)]
-            return "00:00–01:00 • Праздничный старт", [blk], "full"
-        # 01:00 - 03:30 -> Dance waves!
-        if 1 * 60 <= hm < 3 * 60 + 30:
+        # 18:00 - 20:00 -> Pleasant background + NY track every 3rd song
+        if 18 * 60 <= hm < 20 * 60:
+            if self.wave_index % 3 == 0:
+                return "18:00–20:00 • Приятный фон (🎄)", ["newyear", "bg"], "full"
+            return "18:00–20:00 • Приятный фон", ["bg"], "full"
+
+        # 20:00 - 23:00 -> Warmer & livelier + NY track every 3rd song
+        if 20 * 60 <= hm < 23 * 60:
+            if self.wave_index % 3 == 0:
+                return "20:00–23:00 • Вечерний разогрев (🎄)", ["newyear"], "full"
+            warm_cycle = ["singalong", "school_90s", "wild_angel", "modern", "bg"]
+            blk = warm_cycle[self.wave_index % len(warm_cycle)]
+            return "20:00–23:00 • Вечерний разогрев", [blk, "singalong", "bg"], "full"
+
+        # 23:00 - 01:00 -> New Year prime: 1-2 NY tracks per 1 regular upbeat hit
+        if (23 * 60 <= hm < 24 * 60) or (0 <= hm < 1 * 60):
+            prime_cycle = ["newyear", "newyear", "singalong", "newyear", "school_90s", "eurodance"]
+            blk = prime_cycle[self.wave_index % len(prime_cycle)]
+            return "23:00–01:00 • Новогодний прайм 🎄", [blk, "newyear", "singalong"], "full"
+
+        # 01:00 - 04:00 -> Full dance waves + NY sprinkle every 5th track
+        if 1 * 60 <= hm < 4 * 60:
+            if self.wave_index % 5 == 0:
+                return "01:00–04:00 • Танцпол (🎄 Новогоднее)", ["newyear"], "dance"
             block, wmode = DANCE_WAVES[self.wave_index % len(DANCE_WAVES)]
-            return f"01:00–03:30 • Танцевальные волны ({self._block_label(block)})", [block], wmode
-        # 03:30 - 07:00 -> Afterparty
-        if 3 * 60 + 30 <= hm < 7 * 60:
-            return "03:30+ • Кто выжил", ["singalong", "ru_rock", "school_90s", "electronic", "modern", "slow"], "dance"
-        # Outside 20:00-07:00 even in forced NYE mode
+            return f"01:00–04:00 • Танцпол ({self._block_label(block)})", [block], wmode
+
+        # 04:00 - 07:00 -> Calmer soulful afterparty
+        if 4 * 60 <= hm < 7 * 60:
+            after_cycle = ["slow", "bg", "singalong", "ru_rock", "newyear"]
+            blk = after_cycle[self.wave_index % len(after_cycle)]
+            return "04:00+ • Спокойный афтепати", [blk, "slow", "bg"], "full"
+
+        # Outside 18:00-07:00 even in forced NYE mode
+        if self.wave_index % 5 == 0:
+            return "Волны (🎄 Новогоднее)", ["newyear"], "full"
         block, wmode = DANCE_WAVES[self.wave_index % len(DANCE_WAVES)]
         return f"Волны ({self._block_label(block)})", [block], wmode
 
@@ -302,12 +316,12 @@ class AutoDJState:
         self.block_decks = new_decks
 
     def _is_calm_time(self, now: datetime | None = None) -> bool:
-        """Return True during calm evening hours (20:00 - 23:30) ONLY when NYE schedule is active."""
+        """Return True during calm evening hours (18:00 - 23:00) ONLY when NYE schedule is active."""
         dt = now or datetime.now()
         if not self._is_nye_window(dt):
             return False
         hm = dt.hour * 60 + dt.minute
-        return 20 * 60 <= hm < 23 * 60 + 30
+        return 18 * 60 <= hm < 23 * 60
 
     def _is_hard_track(self, t: dict[str, Any]) -> bool:
         if t.get("block") in HARD_BLOCKS:
