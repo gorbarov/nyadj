@@ -93,16 +93,27 @@ deploy/
 
 ## 🚀 Быстрый локальный запуск
 
+### macOS / Linux
+
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+.venv/bin/pip install -r requirements.txt
 
-# Запуск сервера (по умолчанию http://127.0.0.1:8080)
-uvicorn app.server:app --host 0.0.0.0 --port 8080
+# Запуск сервера (автоматически определит LAN IP и откроет http://127.0.0.1:8080)
+.venv/bin/python run.py
 ```
 
-Требуются системные бинарники: `ffmpeg`, `ffprobe`, `yt-dlp` (и `node` для быстрой расшифровки потоков YouTube в `yt-dlp`).
+### Windows (офлайн-резерв / локально)
+
+1. Один раз запусти `install.bat` (создаст `.venv` и поставит зависимости).
+2. Запусти `start.bat` — сервер поднимется на `http://127.0.0.1:8080` и по Wi-Fi на локальном IP компа.
+3. Если телефон по Wi-Fi не видит Windows-комп, открой порт `8080` в PowerShell от имени администратора:
+   ```powershell
+   netsh advfirewall firewall add rule name="NY AutoDJ 8080" dir=in action=allow protocol=TCP localport=8080
+   ```
+   *(На телефоне с включённым WireGuard включи галочку «Exclude private IPs / Исключить локальные сети».)*
+
+Требуются системные бинарники для скачивания новых треков с YouTube: `ffmpeg`, `ffprobe`, `yt-dlp` (и `node`). Для проигрывания уже готовой офлайн-базы они не обязательны.
 
 ### Деплой на VPS (без Docker)
 
