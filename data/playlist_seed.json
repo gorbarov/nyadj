@@ -8242,6 +8242,131 @@
       "search_query": "Дима Билан Держи official audio",
       "karaoke": true,
       "easter_egg": null
+    },
+    {
+      "id": "chip_i_deyl_zastavka",
+      "artist": "Чип и Дейл",
+      "title": "Чип и Дейл спешат на помощь",
+      "block": "reels",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "reels",
+        "karaoke"
+      ],
+      "search_query": "Чип и Дейл спешат на помощь русская заставка полная версия",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "priklyucheniya_elektronikov_zvenit_yanvarskaya_vyuga",
+      "artist": "Приключения Электроников",
+      "title": "Звенит январская вьюга (Рок)",
+      "block": "newyear",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "newyear",
+        "rock"
+      ],
+      "search_query": "Приключения Электроников Звенит январская вьюга",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "priklyucheniya_elektronikov_prekrasnoe_daleko",
+      "artist": "Приключения Электроников",
+      "title": "Прекрасное далёко (Рок)",
+      "block": "ru_rock",
+      "lang": "ru",
+      "default_mode": "full",
+      "tags": [
+        "hit",
+        "rock",
+        "karaoke"
+      ],
+      "search_query": "Приключения Электроников Прекрасное далёко",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "atomic_heart_komarovo_dvrst",
+      "artist": "DVRST & Игорь Скляр",
+      "title": "Комарово (Atomic Heart Phonk Remix)",
+      "block": "electronic",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "electronic",
+        "modern"
+      ],
+      "search_query": "DVRST Igor Sklyar Komarovo Atomic Heart Phonk Remix",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "atomic_heart_trava_u_doma_remix",
+      "artist": "Geoffplaysguitar & Земляне",
+      "title": "Трава у дома (Atomic Heart Remix)",
+      "block": "alt_drive",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "rock",
+        "drive"
+      ],
+      "search_query": "Atomic Heart Trava u Doma Geoffplaysguitar Remix",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "tima_belorusskih_mokrye_krossy",
+      "artist": "Тима Белорусских",
+      "title": "Мокрые кроссы",
+      "block": "modern",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "modern",
+        "karaoke"
+      ],
+      "search_query": "Тима Белорусских Мокрые кроссы official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "band_eros_manhetten",
+      "artist": "Банд'Эрос",
+      "title": "Манхэттен",
+      "block": "school_90s",
+      "lang": "ru",
+      "default_mode": "dance",
+      "tags": [
+        "hit"
+      ],
+      "search_query": "Банд Эрос Манхэттен official audio",
+      "karaoke": true,
+      "easter_egg": null
+    },
+    {
+      "id": "nirvana_come_as_you_are",
+      "artist": "Nirvana",
+      "title": "Come As You Are",
+      "block": "alt_drive",
+      "lang": "en",
+      "default_mode": "dance",
+      "tags": [
+        "hit",
+        "rock"
+      ],
+      "search_query": "Nirvana Come As You Are official audio",
+      "karaoke": true,
+      "easter_egg": null
     }
   ]
 }
