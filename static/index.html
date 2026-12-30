@@ -119,7 +119,7 @@
       document.getElementById('guestUrl').textContent = info.guest_url;
       document.getElementById('stats').innerHTML = `
         <div class="pill">📡 Локальный адрес: <b>${info.ip}:${info.port}</b></div>
-        <div class="pill">🎵 Готовых треков в базе: <b>${st.library_count}</b> / ${st.seed_count}</div>
+        <div class="pill">🎵 Треков в базе: <b>${st.library_count}</b></div>
         <div class="pill">📺 ТВ-плеер: <b>${st.tv_connected ? 'подключён 🟢' : 'ещё не открыт ⚪'}</b></div>
       `;
     }

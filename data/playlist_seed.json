@@ -2,7 +2,7 @@
   "blocks": {
     "bg": {
       "name": "Приятный фон (20:00–22:00)",
-      "emoji": "🍽",
+      "emoji": "🥂",
       "default_mode": "full"
     },
     "newyear": {
@@ -22,7 +22,7 @@
     },
     "eurodance": {
       "name": "Евродэнс и родители в деле",
-      "emoji": "🪩",
+      "emoji": "💿",
       "default_mode": "dance"
     },
     "ru_rock": {

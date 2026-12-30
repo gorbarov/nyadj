@@ -17,7 +17,7 @@ from .stats import PartyStats
 MOOD_PRESETS: dict[str, dict[str, Any]] = {
     "autopilot": {"label": "🤖 Автопилот", "blocks": [], "suggested_mode": None},
     "hot": {"label": "🔥 Ещё жарче", "blocks": ["alt_drive", "electronic", "ru_rock"], "suggested_mode": "dance"},
-    "80s": {"label": "🪩 Диско 80-х", "blocks": ["eurodance", "school_90s", "bg", "singalong"], "suggested_mode": "dance", "match_80s": True},
+    "80s": {"label": "💿 Диско 80-х", "blocks": ["eurodance", "school_90s", "bg", "singalong"], "suggested_mode": "dance", "match_80s": True},
     "90s": {"label": "🕺 Девяностые", "blocks": ["school_90s", "eurodance", "wild_angel"], "suggested_mode": "popurri"},
     "rock": {"label": "🎸 Рок", "blocks": ["ru_rock", "alt_drive"], "suggested_mode": "dance"},
     "karaoke": {

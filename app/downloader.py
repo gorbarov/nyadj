@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import os
 import re
@@ -96,6 +97,89 @@ async def resolve_preview_stream(query_or_url: str) -> dict[str, Any] | None:
         if cached and (time.time() - cached[0]) < 600:
             return cached[1]
         return await asyncio.to_thread(resolve_preview_stream_sync, key)
+
+
+_PREVIEW_CACHE_DIR = Path("/tmp/nyadj_preview_cache")
+_PREVIEW_FILE_LOCKS: dict[str, asyncio.Lock] = {}
+
+
+def _prune_preview_cache(max_files: int = 35) -> None:
+    try:
+        files = sorted(
+            [p for p in _PREVIEW_CACHE_DIR.glob("*") if p.is_file() and not p.name.endswith(".part")],
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        for old in files[max_files:]:
+            old.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def fetch_preview_file_sync(query_or_url: str) -> tuple[Path, str] | None:
+    """Download a lightweight audio preview file to /tmp cache for glitch-free FileResponse streaming."""
+    key = query_or_url.strip()
+    if not key:
+        return None
+    _PREVIEW_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    h = hashlib.md5(key.encode("utf-8")).hexdigest()[:16]
+
+    for ext, mime in (("m4a", "audio/mp4"), ("webm", "audio/webm"), ("mp3", "audio/mpeg"), ("opus", "audio/ogg")):
+        existing = _PREVIEW_CACHE_DIR / f"{h}.{ext}"
+        if existing.exists() and existing.stat().st_size > 10_000:
+            try:
+                existing.touch()
+            except Exception:
+                pass
+            return existing, mime
+
+    ytdlp = find_binary("yt-dlp")
+    target = key if key.startswith("http") else f"ytsearch1:{key}"
+    out_tpl = str(_PREVIEW_CACHE_DIR / f"{h}.%(ext)s")
+    attempts = [
+        ("bestaudio[ext=m4a][abr<=128]/bestaudio[ext=m4a]/bestaudio[abr<=128]/bestaudio", []),
+        ("bestaudio/best", ["--extractor-args", "youtube:player_client=android_vr,web"]),
+    ]
+    for fmt, extra in attempts:
+        cmd = [
+            ytdlp,
+            "-4",
+            target,
+            "-f",
+            fmt,
+            "--no-playlist",
+            "--no-warnings",
+            "--match-filter",
+            "duration < 660 & !is_live",
+            "--retries",
+            "2",
+            "--socket-timeout",
+            "12",
+            *_yt_js_args(),
+            *_yt_proxy_args(),
+            *extra,
+            "-o",
+            out_tpl,
+        ]
+        try:
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=25)
+            for ext, mime in (("m4a", "audio/mp4"), ("webm", "audio/webm"), ("mp3", "audio/mpeg"), ("opus", "audio/ogg")):
+                f = _PREVIEW_CACHE_DIR / f"{h}.{ext}"
+                if f.exists() and f.stat().st_size > 10_000:
+                    _prune_preview_cache()
+                    return f, mime
+        except Exception:
+            continue
+    return None
+
+
+async def fetch_preview_file(query_or_url: str) -> tuple[Path, str] | None:
+    key = query_or_url.strip()
+    if not key:
+        return None
+    lock = _PREVIEW_FILE_LOCKS.setdefault(key, asyncio.Lock())
+    async with lock:
+        return await asyncio.to_thread(fetch_preview_file_sync, key)
 
 
 def _safe_id(raw: str) -> str:

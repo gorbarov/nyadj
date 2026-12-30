@@ -17,7 +17,7 @@ from pydantic import BaseModel
 
 from .autodj import AutoDJState
 from .config import DATA_DIR, MEDIA_DIR, STATIC_DIR, get_local_ip, save_settings
-from .downloader import invalidate_preview_cache, prepare_on_demand_track, resolve_preview_stream, search_youtube
+from .downloader import fetch_preview_file, invalidate_preview_cache, prepare_on_demand_track, resolve_preview_stream, search_youtube
 from .importer import PlaylistImportManager
 import json
 
@@ -193,103 +193,11 @@ async def preview_audio(
     if not target:
         raise HTTPException(status_code=404, detail="Нечего прослушать")
 
-    info = await resolve_preview_stream(target)
-    if not info:
-        raise HTTPException(status_code=502, detail="Не удалось получить превью с YouTube")
-
-    CHUNK_WINDOW = 524288  # 512 KB bounded Range avoids YouTube's 40 KB/s single-GET throttle
-
-    def _base_headers(stream_info: dict[str, Any]) -> dict[str, str]:
-        h: dict[str, str] = {"User-Agent": "Mozilla/5.0"}
-        if isinstance(stream_info.get("headers"), dict):
-            for hk in ("User-Agent", "Accept", "Accept-Language", "Referer"):
-                if hk in stream_info["headers"]:
-                    h[hk] = str(stream_info["headers"][hk])
-        return h
-
-    def _parse_range(raw: str | None, total: int) -> tuple[int, int, bool]:
-        if not raw or not raw.startswith("bytes="):
-            return 0, (total - 1 if total > 0 else CHUNK_WINDOW - 1), False
-        spec = raw[6:].split(",")[0].strip()
-        s_str, _, e_str = spec.partition("-")
-        start = int(s_str) if s_str.isdigit() else 0
-        if e_str.isdigit():
-            end = int(e_str)
-            if total > 0:
-                end = min(end, total - 1)
-        else:
-            end = (total - 1) if total > 0 else (start + CHUNK_WINDOW - 1)
-        return start, max(start, end), True
-
-    async def _fetch_first_chunk(stream_info: dict[str, Any]):
-        hdrs = _base_headers(stream_info)
-        total = int(stream_info.get("filesize") or 0)
-        start, req_end, is_range = _parse_range(request.headers.get("range"), total)
-        first_end = min(start + CHUNK_WINDOW - 1, req_end) if total > 0 or is_range else (start + CHUNK_WINDOW - 1)
-        hdrs["Range"] = f"bytes={start}-{first_end}"
-        c = httpx.AsyncClient(
-            transport=httpx.AsyncHTTPTransport(local_address="0.0.0.0"),
-            timeout=httpx.Timeout(15.0, read=20.0),
-            follow_redirects=True,
-        )
-        r = await c.get(stream_info["url"], headers=hdrs)
-        return c, r, start, req_end, is_range, total
-
-    client, first_resp, start, req_end, is_range, total = await _fetch_first_chunk(info)
-    if first_resp.status_code >= 400:
-        await client.aclose()
-        invalidate_preview_cache(target)
-        info = await resolve_preview_stream(target)
-        if not info:
-            raise HTTPException(status_code=502, detail="Источник превью недоступен")
-        client, first_resp, start, req_end, is_range, total = await _fetch_first_chunk(info)
-        if first_resp.status_code >= 400:
-            await client.aclose()
-            raise HTTPException(status_code=502, detail="Источник превью недоступен")
-
-    # Learn exact total file size from upstream Content-Range: bytes 0-524287/2882700
-    cr = first_resp.headers.get("content-range", "")
-    if "/" in cr:
-        tot_part = cr.rsplit("/", 1)[-1].strip()
-        if tot_part.isdigit():
-            total = int(tot_part)
-            info["filesize"] = total
-            if not is_range or not request.headers.get("range", "").split("-")[-1].strip().isdigit():
-                req_end = total - 1
-
-    first_bytes = first_resp.content
-    content_type = first_resp.headers.get("content-type", info["mime"])
-    resp_headers: dict[str, str] = {"Accept-Ranges": "bytes", "X-Accel-Buffering": "no"}
-    if total > 0:
-        req_end = min(req_end, total - 1)
-        resp_headers["Content-Length"] = str(max(0, req_end - start + 1))
-        if is_range:
-            resp_headers["Content-Range"] = f"bytes {start}-{req_end}/{total}"
-    status_code = 206 if is_range else 200
-    base_hdrs = _base_headers(info)
-    stream_url = info["url"]
-
-    async def _gen():
-        try:
-            yield first_bytes
-            pos = start + len(first_bytes)
-            while pos <= req_end:
-                nxt_end = min(pos + CHUNK_WINDOW - 1, req_end)
-                h = {**base_hdrs, "Range": f"bytes={pos}-{nxt_end}"}
-                r = await client.get(stream_url, headers=h)
-                if r.status_code >= 400 or not r.content:
-                    break
-                yield r.content
-                pos += len(r.content)
-        finally:
-            await client.aclose()
-
-    return StreamingResponse(
-        _gen(),
-        status_code=status_code,
-        media_type=content_type,
-        headers=resp_headers,
-    )
+    cached = await fetch_preview_file(target)
+    if not cached:
+        raise HTTPException(status_code=502, detail="Не удалось загрузить превью с YouTube")
+    file_path, mime = cached
+    return FileResponse(file_path, media_type=mime)
 
 
 def _public_base_url() -> str:
