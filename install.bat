@@ -1,48 +1,81 @@
 @echo off
 chcp 65001 >nul
+setlocal
 cd /d "%~dp0"
 
 echo ============================================================
-echo   Установка «Включи Би-2» (Новогодний Автодиджей)
+echo   Установка NY AutoDJ - Новогодний Автодиджей
 echo ============================================================
 echo.
 
-where python >nul 2>nul
-if errorlevel 1 (
-    echo [ОШИБКА] Python не найден! Установи Python 3.10+ с https://www.python.org/downloads/
-    echo (Не забудь поставить галочку "Add Python to PATH" при установке!)
-    pause
-    exit /b 1
+set "PYCMD="
+python --version >nul 2>nul
+if not errorlevel 1 set "PYCMD=python"
+if not defined PYCMD (
+    py -3 --version >nul 2>nul
+    if not errorlevel 1 set "PYCMD=py -3"
 )
 
-if not exist ".venv" (
-    echo [1/3] Создаю виртуальное окружение Python...
-    python -m venv .venv
-)
+if not defined PYCMD goto :no_python
 
-echo [2/3] Устанавливаю зависимости (FastAPI, yt-dlp, segno)...
-call .venv\Scripts\activate.bat
-python -m pip install --upgrade pip >nul
-pip install -r requirements.txt
+echo Найден Python:
+%PYCMD% --version
+echo.
 
-echo [3/3] Проверяю ffmpeg...
+if exist ".venv\Scripts\python.exe" goto :venv_ok
+echo [1/3] Создаю виртуальное окружение .venv ...
+%PYCMD% -m venv .venv
+if errorlevel 1 goto :venv_fail
+
+:venv_ok
+echo [2/3] Устанавливаю зависимости FastAPI, uvicorn, httpx, yt-dlp, segno ...
+".venv\Scripts\python.exe" -m pip install --upgrade pip --quiet
+".venv\Scripts\python.exe" -m pip install -r requirements.txt
+if errorlevel 1 goto :pip_fail
+
+echo.
+echo [3/3] Проверяю ffmpeg ...
 where ffmpeg >nul 2>nul
-if errorlevel 1 (
-    if not exist "bin\ffmpeg.exe" (
-        echo ffmpeg не найден в PATH — пробую установить через winget...
-        winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
-        echo.
-        echo ВАЖНО: после установки ffmpeg закрой это окно и открой новое (чтобы обновился PATH).
-    )
-) else (
-    echo ffmpeg найден! Всё готово.
-)
+if not errorlevel 1 goto :ffmpeg_ok
+if exist "bin\ffmpeg.exe" goto :ffmpeg_ok
 
+echo ffmpeg не найден в PATH. Пробую установить через winget ...
+where winget >nul 2>nul
+if errorlevel 1 goto :ffmpeg_skip
+winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
+echo Если ffmpeg установился, перезапусти окно перед скачиванием новых треков.
+goto :done
+
+:ffmpeg_skip
+echo [ИНФО] ffmpeg не установлен - для офлайн-проигрывания готовой базы он НЕ обязателен.
+goto :done
+
+:ffmpeg_ok
+echo ffmpeg найден!
+
+:done
 echo.
 echo ============================================================
-echo   Установка завершена!
-echo   Дальше:
-echo     1. Запусти prepare_music.bat  (скачает и выровняет плейлист)
-echo     2. Запусти start.bat          (поднимет сервер и откроет браузер)
+echo   Установка завершена успешно!
+echo   Теперь просто запускай start.bat
 echo ============================================================
 pause
+exit /b 0
+
+:no_python
+echo [ОШИБКА] Python 3.10+ не найден!
+echo Скачай с https://www.python.org/downloads/
+echo При установке ОБЯЗАТЕЛЬНО поставь галочку "Add python.exe to PATH".
+echo.
+pause
+exit /b 1
+
+:venv_fail
+echo [ОШИБКА] Не удалось создать виртуальное окружение .venv
+pause
+exit /b 1
+
+:pip_fail
+echo [ОШИБКА] Не удалось установить Python-библиотеки. Проверь интернет.
+pause
+exit /b 1
