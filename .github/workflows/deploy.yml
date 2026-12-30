@@ -38,6 +38,7 @@ jobs:
             REL_DIR=/opt/nyadj/releases/${RELEASE_TAG}
             mkdir -p \"\${REL_DIR}\"
             tar -xzf \"/tmp/nyadj-${RELEASE_TAG}.tgz\" -C \"\${REL_DIR}\"
+            echo \"${RELEASE_TAG}\" > \"\${REL_DIR}/VERSION\"
             touch \"\${REL_DIR}\"
             rm -f \"/tmp/nyadj-${RELEASE_TAG}.tgz\"
             /opt/nyadj/venv/bin/pip install -q -r \"\${REL_DIR}/requirements.txt\"

@@ -106,6 +106,7 @@
         <code>/review</code>
       </div>
     </div>
+    <div id="verFoot" style="text-align:center; margin-top:26px; font-size:12px; color:var(--muted); opacity:0.65;"></div>
   </div>
 
   <script>
@@ -122,6 +123,10 @@
         <div class="pill">🎵 Треков в базе: <b>${st.library_count}</b></div>
         <div class="pill">📺 ТВ-плеер: <b>${st.tv_connected ? 'подключён 🟢' : 'ещё не открыт ⚪'}</b></div>
       `;
+      if (info.version) {
+        document.getElementById('verFoot').innerHTML =
+          `<a href="https://github.com/gorbarov/nyadj" target="_blank" rel="noopener" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(148,163,184,0.4);">NY AutoDJ • ${info.version}</a>`;
+      }
     }
     init();
   </script>

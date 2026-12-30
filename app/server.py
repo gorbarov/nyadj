@@ -257,6 +257,16 @@ async def download_offline_bundle(pin: str = Query(...)) -> StreamingResponse:
     )
 
 
+def _app_version() -> str:
+    from .config import BASE_DIR
+    vf = BASE_DIR / "VERSION"
+    if vf.exists():
+        v = vf.read_text(encoding="utf-8").strip()
+        if v:
+            return v
+    return "dev"
+
+
 @app.get("/api/info")
 async def get_network_info() -> dict[str, Any]:
     base = _public_base_url()
@@ -265,6 +275,7 @@ async def get_network_info() -> dict[str, Any]:
     return {
         "ip": ip,
         "port": port,
+        "version": _app_version(),
         "guest_url": f"{base}/guest",
         "admin_url": f"{base}/admin",
         "tv_url": f"{base}/tv",
