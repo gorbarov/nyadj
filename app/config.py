@@ -30,7 +30,7 @@ for _d in (DATA_DIR, MEDIA_DIR, CACHE_DIR, LYRICS_DIR, STATIC_DIR):
 DEFAULT_SETTINGS: dict[str, Any] = {
     "party_title": "Включи Би-2 • Новый год 2027",
     "port": 8080,
-    "admin_pin": "2027",
+    "admin_pin": "1234",
     "co_dj_pin": "",
     "co_dj_name": "Второй диджей",
     "co_djs": [],

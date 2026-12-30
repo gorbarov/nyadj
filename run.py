@@ -15,7 +15,7 @@ def main() -> None:
     settings = load_settings()
     port = int(settings.get("port", 8080))
     ip = get_local_ip()
-    pin = settings.get("admin_pin", "2027")
+    pin = settings.get("admin_pin", "1234")
 
     print("=" * 60)
     print("  🎄 «ВКЛЮЧИ БИ-2» — НОВОГОДНИЙ АВТОДИДЖЕЙ")

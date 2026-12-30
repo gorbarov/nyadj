@@ -92,7 +92,7 @@ hub = ConnectionHub()
 def check_admin_pin(pin: str | None, require_owner: bool = False) -> str:
     if not pin:
         raise HTTPException(status_code=401, detail="Нужен PIN-код диджея")
-    owner_pin = str(state.settings.get("admin_pin", "2027"))
+    owner_pin = str(state.settings.get("admin_pin", "1234"))
     if pin == owner_pin:
         return "owner"
     if not require_owner:

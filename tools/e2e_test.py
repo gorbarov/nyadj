@@ -88,13 +88,13 @@ def run_e2e() -> None:
 
         # 2. Auth PIN & Co-DJ
         assert client.post("/api/admin/auth", json={"pin": "0000"}).status_code == 403
-        assert client.post("/api/admin/auth", json={"pin": "2027"}).json()["role"] == "owner"
-        assert client.post("/api/admin/command", headers={"X-Pin": "2027"}, json={"action": "set_co_dj", "value": "9999"}).status_code == 200
+        assert client.post("/api/admin/auth", json={"pin": "1234"}).json()["role"] == "owner"
+        assert client.post("/api/admin/command", headers={"X-Pin": "1234"}, json={"action": "set_co_dj", "value": "9999"}).status_code == 200
         assert client.post("/api/admin/auth", json={"pin": "9999"}).json()["role"] == "co_dj"
         # Co-DJ cannot revoke/reset history
         assert client.post("/api/admin/command", headers={"X-Pin": "9999"}, json={"action": "reset_history"}).status_code == 403
         # Owner revokes Co-DJ
-        assert client.post("/api/admin/command", headers={"X-Pin": "2027"}, json={"action": "set_co_dj", "value": ""}).status_code == 200
+        assert client.post("/api/admin/command", headers={"X-Pin": "1234"}, json={"action": "set_co_dj", "value": ""}).status_code == 200
         assert client.post("/api/admin/auth", json={"pin": "9999"}).status_code == 403
         print("[OK] Admin PIN & temporary Co-DJ access verified")
 
@@ -104,7 +104,7 @@ def run_e2e() -> None:
             assert init_msg["type"] == "state" and init_msg["data"]["tv_connected"] is True
 
             # Start playback
-            r = client.post("/api/admin/command", headers={"X-Pin": "2027"}, json={"action": "toggle_play"})
+            r = client.post("/api/admin/command", headers={"X-Pin": "1234"}, json={"action": "toggle_play"})
             assert r.status_code == 200
             cmd_msg = tv_ws.receive_json()
             assert cmd_msg["type"] == "tv_cmd" and cmd_msg["action"] == "load_and_play"
@@ -117,13 +117,13 @@ def run_e2e() -> None:
             assert mr.status_code == 206 and len(mr.content) == 1024
 
             # Toast ducking (15%)
-            assert client.post("/api/admin/command", headers={"X-Pin": "2027"}, json={"action": "toast_duck"}).status_code == 200
+            assert client.post("/api/admin/command", headers={"X-Pin": "1234"}, json={"action": "toast_duck"}).status_code == 200
             duck_cmd = tv_ws.receive_json()
             assert duck_cmd["action"] == "set_duck" and duck_cmd["ducked"] is True and duck_cmd["duck_volume"] == 0.15
             tv_ws.receive_json()
 
             # Trigger "Я Олейник!" special button
-            assert client.post("/api/admin/command", headers={"X-Pin": "2027"}, json={"action": "trigger_special", "value": "oleynik"}).status_code == 200
+            assert client.post("/api/admin/command", headers={"X-Pin": "1234"}, json={"action": "trigger_special", "value": "oleynik"}).status_code == 200
             ol_cmd = tv_ws.receive_json()
             assert ol_cmd["action"] == "crossfade_to"
             assert ol_cmd["item"]["track_id"] == "scooter_how_much_is_the_fish"
@@ -156,7 +156,7 @@ def run_e2e() -> None:
         assert r_spam.status_code == 429
 
         # Admin approves -> priority queue!
-        ra = client.post(f"/api/admin/requests/{req_id}/approve", headers={"X-Pin": "2027"}, json={"position": "next"})
+        ra = client.post(f"/api/admin/requests/{req_id}/approve", headers={"X-Pin": "1234"}, json={"position": "next"})
         assert ra.status_code == 200
         st_after = client.get("/api/state").json()
         assert st_after["priority_queue"][0]["track_id"] == "bi_2_polkovniku_nikto_ne_pishet"
