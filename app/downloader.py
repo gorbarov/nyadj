@@ -75,7 +75,8 @@ def resolve_preview_stream_sync(query_or_url: str) -> dict[str, Any] | None:
         ext = (data.get("ext") or "m4a").lower()
         mime = "audio/mp4" if ext in ("m4a", "mp4") else ("audio/webm" if ext == "webm" else "audio/mpeg")
         hdrs = data.get("http_headers") if isinstance(data.get("http_headers"), dict) else {}
-        info: dict[str, Any] = {"url": stream_url, "mime": mime, "headers": hdrs}
+        fsize = int(data.get("filesize") or data.get("filesize_approx") or 0)
+        info: dict[str, Any] = {"url": stream_url, "mime": mime, "headers": hdrs, "filesize": fsize}
         if len(_PREVIEW_CACHE) > 200:
             _PREVIEW_CACHE.clear()
         _PREVIEW_CACHE[key] = (now, info)
