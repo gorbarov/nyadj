@@ -17,7 +17,7 @@ from pydantic import BaseModel
 
 from .autodj import AutoDJState
 from .config import DATA_DIR, MEDIA_DIR, STATIC_DIR, get_local_ip, save_settings
-from .downloader import prepare_on_demand_track, resolve_preview_stream, search_youtube
+from .downloader import invalidate_preview_cache, prepare_on_demand_track, resolve_preview_stream, search_youtube
 from .importer import PlaylistImportManager
 import json
 
@@ -197,17 +197,36 @@ async def preview_audio(
     if not info:
         raise HTTPException(status_code=502, detail="Не удалось получить превью с YouTube")
 
-    req_headers: dict[str, str] = {"User-Agent": "Mozilla/5.0"}
-    if "range" in request.headers:
-        req_headers["Range"] = request.headers["range"]
+    async def _open_upstream(stream_info: dict[str, Any]):
+        req_headers: dict[str, str] = {"User-Agent": "Mozilla/5.0"}
+        if isinstance(stream_info.get("headers"), dict):
+            for hk in ("User-Agent", "Accept", "Accept-Language", "Referer"):
+                if hk in stream_info["headers"]:
+                    req_headers[hk] = str(stream_info["headers"][hk])
+        if "range" in request.headers:
+            req_headers["Range"] = request.headers["range"]
+        c = httpx.AsyncClient(
+            transport=httpx.AsyncHTTPTransport(local_address="0.0.0.0"),
+            timeout=httpx.Timeout(15.0, read=30.0),
+            follow_redirects=True,
+        )
+        req = c.build_request("GET", stream_info["url"], headers=req_headers)
+        up = await c.send(req, stream=True)
+        return c, up
 
-    client = httpx.AsyncClient(timeout=httpx.Timeout(20.0, read=30.0), follow_redirects=True)
-    req = client.build_request("GET", info["url"], headers=req_headers)
-    upstream = await client.send(req, stream=True)
+    client, upstream = await _open_upstream(info)
     if upstream.status_code >= 400:
         await upstream.aclose()
         await client.aclose()
-        raise HTTPException(status_code=502, detail="Источник превью недоступен")
+        invalidate_preview_cache(target)
+        info = await resolve_preview_stream(target)
+        if not info:
+            raise HTTPException(status_code=502, detail="Источник превью недоступен")
+        client, upstream = await _open_upstream(info)
+        if upstream.status_code >= 400:
+            await upstream.aclose()
+            await client.aclose()
+            raise HTTPException(status_code=502, detail="Источник превью недоступен")
 
     resp_headers: dict[str, str] = {"Accept-Ranges": "bytes", "X-Accel-Buffering": "no"}
     for hk in ("content-length", "content-range"):

@@ -31,10 +31,15 @@ def _yt_js_args() -> list[str]:
     return ["--js-runtimes", f"node:{node}"] if node else []
 
 
-_PREVIEW_CACHE: dict[str, tuple[float, dict[str, str]]] = {}
+_PREVIEW_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
+_PREVIEW_LOCKS: dict[str, asyncio.Lock] = {}
 
 
-def resolve_preview_stream_sync(query_or_url: str) -> dict[str, str] | None:
+def invalidate_preview_cache(query_or_url: str) -> None:
+    _PREVIEW_CACHE.pop(query_or_url.strip(), None)
+
+
+def resolve_preview_stream_sync(query_or_url: str) -> dict[str, Any] | None:
     """Resolve a direct audio stream URL (preferring m4a for iOS+Android) with 10-min in-memory cache."""
     key = query_or_url.strip()
     now = time.time()
@@ -46,6 +51,7 @@ def resolve_preview_stream_sync(query_or_url: str) -> dict[str, str] | None:
     target = key if key.startswith("http") else f"ytsearch1:{key}"
     cmd = [
         ytdlp,
+        "-4",
         target,
         "-f",
         "bestaudio[ext=m4a][abr<=160]/bestaudio[ext=m4a]/bestaudio[abr<=160]/bestaudio",
@@ -68,7 +74,8 @@ def resolve_preview_stream_sync(query_or_url: str) -> dict[str, str] | None:
             return None
         ext = (data.get("ext") or "m4a").lower()
         mime = "audio/mp4" if ext in ("m4a", "mp4") else ("audio/webm" if ext == "webm" else "audio/mpeg")
-        info = {"url": stream_url, "mime": mime}
+        hdrs = data.get("http_headers") if isinstance(data.get("http_headers"), dict) else {}
+        info: dict[str, Any] = {"url": stream_url, "mime": mime, "headers": hdrs}
         if len(_PREVIEW_CACHE) > 200:
             _PREVIEW_CACHE.clear()
         _PREVIEW_CACHE[key] = (now, info)
@@ -77,8 +84,17 @@ def resolve_preview_stream_sync(query_or_url: str) -> dict[str, str] | None:
         return None
 
 
-async def resolve_preview_stream(query_or_url: str) -> dict[str, str] | None:
-    return await asyncio.to_thread(resolve_preview_stream_sync, query_or_url)
+async def resolve_preview_stream(query_or_url: str) -> dict[str, Any] | None:
+    key = query_or_url.strip()
+    cached = _PREVIEW_CACHE.get(key)
+    if cached and (time.time() - cached[0]) < 600:
+        return cached[1]
+    lock = _PREVIEW_LOCKS.setdefault(key, asyncio.Lock())
+    async with lock:
+        cached = _PREVIEW_CACHE.get(key)
+        if cached and (time.time() - cached[0]) < 600:
+            return cached[1]
+        return await asyncio.to_thread(resolve_preview_stream_sync, key)
 
 
 def _safe_id(raw: str) -> str:
@@ -105,6 +121,7 @@ def search_youtube_sync(query: str, limit: int = 8) -> list[dict[str, Any]]:
     ytdlp = find_binary("yt-dlp")
     cmd = [
         ytdlp,
+        "-4",
         f"ytsearch{limit}:{query}",
         "--dump-single-json",
         "--flat-playlist",
@@ -178,6 +195,7 @@ def download_track_sync(
     for fmt, extra in attempts:
         cmd = [
             ytdlp,
+            "-4",
             target,
             "-f",
             fmt,
