@@ -192,9 +192,22 @@ class AutoDJState:
         dt = now or datetime.now()
         return (dt.month == 12 and dt.day == 31 and dt.hour >= 18) or (dt.month == 1 and dt.day == 1 and dt.hour < 7)
 
+    def _is_olivier_window(self, now: datetime | None = None) -> bool:
+        """Return True during relaxed daytime hours on Jan 1-2 (10:00-17:00) in auto schedule mode."""
+        if str(self.settings.get("schedule_mode", "auto")) != "auto":
+            return False
+        dt = now or datetime.now()
+        return dt.month == 1 and dt.day in (1, 2) and 10 <= dt.hour < 17
+
     def current_schedule_phase(self, now: datetime | None = None) -> tuple[str, list[str], str]:
         """Return (phase_label, preferred_blocks, suggested_mode) for current wall-clock time."""
         dt = now or datetime.now()
+        if self._is_olivier_window(dt):
+            if self.wave_index % 4 == 0:
+                return "10:00–17:00 • ☕ Доедаем оливье (🎄)", ["newyear", "bg"], "full"
+            chill_cycle = ["bg", "bg", "singalong", "slow"]
+            blk = chill_cycle[self.wave_index % len(chill_cycle)]
+            return "10:00–17:00 • ☕ Доедаем оливье", [blk, "bg"], "full"
         if not self._is_nye_window(dt):
             if self.wave_index % 5 == 0:
                 return "Свободные волны (🎄 Новогоднее)", ["newyear"], "full"
@@ -316,8 +329,10 @@ class AutoDJState:
         self.block_decks = new_decks
 
     def _is_calm_time(self, now: datetime | None = None) -> bool:
-        """Return True during calm evening hours (18:00 - 23:00) ONLY when NYE schedule is active."""
+        """Return True during calm evening hours (Dec 31 18:00-23:00) or Jan 1-2 daytime (10:00-17:00)."""
         dt = now or datetime.now()
+        if self._is_olivier_window(dt):
+            return True
         if not self._is_nye_window(dt):
             return False
         hm = dt.hour * 60 + dt.minute
