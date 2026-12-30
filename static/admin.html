@@ -1178,6 +1178,7 @@
       const data = await fetch('/api/review/data').then(r => r.json()).catch(() => null);
       if (!data) return;
       const sugs = data.suggestions || [];
+      window._reviewSugs = sugs;
       const downs = (data.tracks || []).filter(t => !t.banned && (t.down || []).length > 0)
         .sort((a, b) => b.down.length - a.down.length);
       const card = document.getElementById('reviewAdminCard');
@@ -1198,8 +1199,9 @@
           <div class="item-row">
             <div style="font-weight:700;">✨ ${esc(s.artist)} — ${esc(s.title)}</div>
             <div class="item-actions">
+              <button class="btn" style="flex:0.4;" onclick="previewReviewSug(this, '${esc(s.id)}')" title="Послушать отрывок">🎧</button>
               <button class="btn green" onclick="approveReviewSug('${esc(s.id)}')">✅ Скачать в базу</button>
-              <button class="btn" style="flex:0.45;" onclick="rejectReviewSug('${esc(s.id)}')">❌</button>
+              <button class="btn" style="flex:0.4;" onclick="rejectReviewSug('${esc(s.id)}')">❌</button>
             </div>
           </div>
         `).join('')
@@ -1288,6 +1290,11 @@
       const r = (curState && curState.pending_requests || []).find(x => x.id === reqId);
       if (!r) return;
       togglePreview(btn, { track_id: r.source === 'local' ? r.track_id : '', url: r.url || '', q: `${r.artist} - ${r.title}` });
+    }
+    function previewReviewSug(btn, sid) {
+      const s = (window._reviewSugs || []).find(x => x.id === sid);
+      if (!s) return;
+      togglePreview(btn, { url: s.url || '', q: `${s.artist} - ${s.title}` });
     }
     function previewSearchIdx(btn, idx) {
       const t = (window._lastSearch || [])[idx];

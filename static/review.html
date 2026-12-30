@@ -276,7 +276,10 @@
       document.getElementById('sugList').innerHTML = sugs.map(s => `
         <div class="item">
           <div><b>${esc(s.artist)}</b> — ${esc(s.title)}</div>
-          <span style="font-size:12px; color:var(--gold); font-weight:700;">✨ Новая</span>
+          <div class="votes">
+            <button class="vbtn" onclick="previewSavedSug(this, '${esc(s.id)}')" title="Послушать отрывок">🎧</button>
+            <span style="font-size:12px; color:var(--gold); font-weight:700;">✨ Новая</span>
+          </div>
         </div>
       `).join('');
     }
@@ -323,6 +326,11 @@
       const h = (window._sugHits || [])[i];
       if (!h) return;
       toggleRevPreview(btn, h.source === 'local' ? h.id : '', h.url || '', `${h.artist} - ${h.title}`);
+    }
+    function previewSavedSug(btn, sid) {
+      const s = (data.suggestions || []).find(x => x.id === sid);
+      if (!s) return;
+      toggleRevPreview(btn, '', s.url || '', `${s.artist} - ${s.title}`);
     }
 
     load();
