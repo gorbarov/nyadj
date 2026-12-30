@@ -39,11 +39,26 @@
       padding: 8px 14px; border-radius: 999px; font-size: 14px;
     }
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card.hero {
+      grid-column: 1 / -1;
+      flex-direction: row; align-items: center; justify-content: space-between; gap: 20px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(56,189,248,0.08));
+      border-color: rgba(251,191,36,0.32);
+    }
+    .card.hero .hero-body { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+    .card.hero .hero-act { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 220px; }
+    .card .spacer { flex: 1; }
+    .btn.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .card.hero { flex-direction: column; align-items: stretch; }
+      .card.hero .hero-act { min-width: 0; }
     }
     .card h2 { margin: 0; font-size: 21px; }
     .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
@@ -76,34 +91,42 @@
     </div>
 
     <div class="grid">
-      <div class="card">
-        <h2>📺 1. Экран ТВ + Звук</h2>
-        <p>Открывай на Windows-ноуте во весь экран (F11). Играет музыку с кроссфейдом, показывает караоке и QR для гостей.</p>
-        <a class="btn" href="/tv">Открыть экран ТВ →</a>
-        <code id="tvUrl">/tv</code>
+      <div class="card hero">
+        <div class="hero-body">
+          <h2>📺 1. Экран ТВ + Звук</h2>
+          <p>Открывай на ноутбуке во весь экран (F11). Играет музыку с кроссфейдом, показывает караоке, эквалайзер и QR для гостей.</p>
+        </div>
+        <div class="hero-act">
+          <a class="btn" href="/tv">Открыть экран ТВ →</a>
+          <code id="tvUrl" style="text-align:center;">/tv</code>
+        </div>
       </div>
 
       <div class="card">
-        <h2>🎛 2. Пульт диджея (Android)</h2>
-        <p>Отсканируй телефоном и введи PIN-код диджея. Переключение настроений, попурри, тост и модерация заказов.</p>
+        <h2>🎛 2. Пульт диджея</h2>
+        <p>Отсканируй телефоном и введи PIN-код. Переключение волн, попурри, тост и модерация заказов.</p>
+        <div class="spacer"></div>
         <div class="qr-box"><img src="/api/qr/admin.svg" alt="QR Admin" /></div>
         <a class="btn blue" href="/admin">Открыть пульт →</a>
         <code id="adminUrl">/admin</code>
       </div>
 
       <div class="card">
-        <h2>📱 3. Гостевой заказ (QR)</h2>
-        <p>Этот же QR светится на телевизоре. Гости предлагают песни и голосуют 🔥 — без риска сломать музыку.</p>
+        <h2>📱 3. Гостевой заказ</h2>
+        <p>Этот же QR светится на телевизоре. Гости предлагают песни и голосуют 🔥 — без риска сломать эфир.</p>
+        <div class="spacer"></div>
         <div class="qr-box"><img src="/api/qr/guest.svg" alt="QR Guest" /></div>
         <a class="btn green" href="/guest">Открыть страницу гостей →</a>
         <code id="guestUrl">/guest</code>
       </div>
 
       <div class="card">
-        <h2>📝 4. Согласование плейлиста</h2>
-        <p>Отправь хозяину вечеринки и друзьям до 31-го: лайки 👍, дизлайки 👎 и добавление новых песен с YouTube.</p>
-        <a class="btn" href="/review">Открыть согласование →</a>
-        <code>/review</code>
+        <h2>📝 4. Согласование</h2>
+        <p>Отправь друзьям до 31-го: лайки 👍, дизлайки 👎, предпрослушивание и добавление песен с YouTube.</p>
+        <div class="spacer"></div>
+        <div class="qr-box"><img src="/api/qr/review.svg" alt="QR Review" /></div>
+        <a class="btn purple" href="/review">Открыть согласование →</a>
+        <code id="reviewUrl">/review</code>
       </div>
     </div>
     <div id="verFoot" style="text-align:center; margin-top:26px; font-size:12px; color:var(--muted); opacity:0.65;"></div>
@@ -118,6 +141,7 @@
       document.getElementById('tvUrl').textContent = info.tv_url;
       document.getElementById('adminUrl').textContent = info.admin_url;
       document.getElementById('guestUrl').textContent = info.guest_url;
+      document.getElementById('reviewUrl').textContent = info.review_url;
       document.getElementById('stats').innerHTML = `
         <div class="pill">📡 Локальный адрес: <b>${info.ip}:${info.port}</b></div>
         <div class="pill">🎵 Треков в базе: <b>${st.library_count}</b></div>
