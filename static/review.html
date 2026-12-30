@@ -91,7 +91,10 @@
     <div>
       <h1>🎄 Согласование новогоднего плейлиста</h1>
       <p class="sub">Ставь 👍 любимым хитам, 👎 тем, что лучше убрать, или добавь свои песни прямо через поиск ниже!</p>
-      <div id="totalBadge" style="display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 13px; border-radius:999px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.42); color:#6ee7b7; font-size:13px; font-weight:800;">🎵 Загружаю список...</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+        <div id="totalBadge" style="display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.42); color:#6ee7b7; font-size:13px; font-weight:800;">🎵 Загружаю список...</div>
+        <div id="guestBadge" style="display:none; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.48); color:#fde68a; font-size:13px; font-weight:800; cursor:pointer;" onclick="voteFilter='guest'; document.getElementById('modeBtn').textContent='Показать: ✨ От гостей'; render();" title="Нажми, чтобы показать только треки от гостей"></div>
+      </div>
     </div>
 
     <!-- Suggest new song -->
@@ -164,8 +167,16 @@
       const guestCnt = active.filter(t => t.from_review).length;
       const badge = document.getElementById('totalBadge');
       if (badge) {
-        badge.textContent = `🎵 В плейлисте ${active.length} ${pluralTracks(active.length)}`
-          + (guestCnt ? ` • ✨ ${guestCnt} от гостей` : '');
+        badge.textContent = `🎵 В плейлисте ${active.length} ${pluralTracks(active.length)}`;
+      }
+      const gBadge = document.getElementById('guestBadge');
+      if (gBadge) {
+        if (guestCnt > 0) {
+          gBadge.style.display = 'inline-flex';
+          gBadge.textContent = `✨ По заявкам гостей добавлено: ${guestCnt} ${pluralTracks(guestCnt)}`;
+        } else {
+          gBadge.style.display = 'none';
+        }
       }
       renderChips();
       renderSuggestions();
