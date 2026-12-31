@@ -257,6 +257,54 @@ async def download_offline_bundle(pin: str = Query(...)) -> StreamingResponse:
     )
 
 
+@app.get("/api/admin/offline-update.zip")
+async def download_offline_update(pin: str = Query(...)) -> StreamingResponse:
+    """Stream a lightweight (~1-2 MB) ZIP with app code, lyrics, library.json & settings — NO MP3 media."""
+    check_admin_pin(pin, require_owner=True)
+
+    async def _zip_stream():
+        from .config import BASE_DIR, DATA_DIR
+        cmd = [
+            "python3", "-c",
+            (
+                "import sys, zipfile; from pathlib import Path; "
+                "base, data = Path(sys.argv[1]), Path(sys.argv[2]); "
+                "zf = zipfile.ZipFile(sys.stdout.buffer, 'w', compression=zipfile.ZIP_DEFLATED); "
+                "skip = {'.git', '.venv', '.venv_cal', '__pycache__', '.DS_Store', 'docs'}; "
+                "add = lambda p, arc: zf.write(p, arc) if p.is_file() else None; "
+                "[add(f, 'nyadj/' + str(f.relative_to(base))) for f in base.rglob('*') "
+                " if f.is_file() and not (set(f.parts) & skip) and not str(f.relative_to(base)).startswith('data/')]; "
+                "[add(f, 'nyadj/data/' + str(f.relative_to(data))) for f in data.rglob('*') "
+                " if f.is_file() and not str(f.relative_to(data)).startswith('media/') "
+                " and f.name != 'runtime_state.json' and '.raw.' not in f.name and '.tmp.' not in f.name]; "
+                "add(base / 'data' / 'playlist_seed.json', 'nyadj/data/playlist_seed.json'); "
+                "zf.close()"
+            ),
+            str(BASE_DIR),
+            str(DATA_DIR),
+        ]
+        proc = await asyncio.create_subprocess_exec(
+            *cmd,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.DEVNULL,
+        )
+        assert proc.stdout is not None
+        try:
+            while True:
+                chunk = await proc.stdout.read(256 * 1024)
+                if not chunk:
+                    break
+                yield chunk
+        finally:
+            await proc.wait()
+
+    return StreamingResponse(
+        _zip_stream(),
+        media_type="application/zip",
+        headers={"Content-Disposition": 'attachment; filename="nyadj-update-only.zip"'},
+    )
+
+
 def _app_version() -> str:
     from .config import BASE_DIR
     vf = BASE_DIR / "VERSION"
